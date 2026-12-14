@@ -1,5 +1,7 @@
 # jubeat 第一版训练
 
+本页记录 v1 的训练流程。使用最新模型请查看 **[v1.1 安装与复现](v11/README.md)** 和[生成参数](v11/USAGE.md)。
+
 该目录包含普通套、长押套各自的定级、排键、音频建模、生成与内部验证代码。输入一首本地歌曲，产生 BSC、ADV、EXT 三张可复核的研究事件谱。每张长押谱必须含长押。普通谱完全禁用长押。尚未进行玩家验收。
 
 **[训练报告](results/v1/REPORT.md)** · [汇总指标](results/v1/metrics.json) · [200 条手法逐档复核](results/v1/techniques.csv) · [生成器参数](USAGE.md)

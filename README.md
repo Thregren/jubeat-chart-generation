@@ -1,12 +1,39 @@
 # Jubeat 谱面生成研究
 
-研究如何从一首音乐生成一套 BSC、ADV、EXT 谱面，兼顾整套定级、特色手法与长押可玩性。v1.0.0 已公开训练与生成算法、模型权重、测试、报告和汇总数据。原曲、官方谱面和私人配置保留在本地。
+从一首音乐生成普通、长押两套谱面，每套包含 BSC、ADV、EXT 三档。**v1.1.0** 支持按难度指定 74 种手法，改进拍点对齐、重复乐句、长押时长和普通套定级。生成时只需自备音频和预训练权重，无需访问原曲库或重新训练。
 
-**[v1.0.0 完整发布](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.0.0)** · [权重安装](training/WEIGHTS.md) · [训练入口](training/README.md) · [训练报告](training/results/v1/REPORT.md) · [生成参数](training/USAGE.md)
+**[下载 v1.1.0](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.1.0)** · [安装与复现](training/v11/README.md) · [生成参数与 74 种手法](training/v11/USAGE.md) · [优化报告](training/v11/REPORT.md) · [汇总数据](training/results/v11/)
 
-生成新谱只需下载[算法包](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.0.0/Jubeat-Algorithms-v1.0.0.zip)和[推理权重](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.0.0/Jubeat-Weights-v1.0.0.zip)，合计 **23.25 MB**，另需安装运行依赖。已克隆仓库可只下载权重。研究分阶段训练时可另下[其余五阶段权重](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.0.0/Jubeat-Checkpoints-v1.0.0.zip)，三个压缩包合计 **41.58 MB**。
+## 使用 v1.1 生成新谱
 
-## 从音乐生成三档谱面
+| 下载 | 用途 |
+|---|---|
+| [算法包](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.1.0/Jubeat-Algorithms-v1.1.0.zip) | 完整训练、生成、手法识别与评估代码，含测试和研究报告。已检出 `v1.1.0` 的用户可跳过 |
+| [推理权重 · 24.38 MB](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.1.0/Jubeat-Weights-v1.1.0.zip) | 一次取得普通和长押所需的全部 18 个模型及配套文件，内含沿用的 v1 主干 |
+| [可选研究权重 · 19.83 MB](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.1.0/Jubeat-Checkpoints-v1.1.0.zip) | 长押五折独立检查点、难度倾向基线，以及 v1 的五个早期阶段模型 |
+
+先解压算法包，再把推理权重解压到含 `training/` 的项目根目录。[按安装说明](training/v11/README.md)核对摘要，准备 Python 3.13、FFmpeg 和音频依赖。随后从项目根目录运行以下命令。请替换音频路径，输出目录应尚不存在。
+
+```bash
+cd training
+unset JUBEAT_V1_RUN
+../.venv-training/bin/python -B -m v11.generate "/path/to/song.wav" "../my-first-set" --track both
+```
+
+输出位于 `my-first-set/tap/` 和 `my-first-set/hold/`。普通套三档均无长押，长押套三档均有长押。每套包含三个 300 Hz 事件谱和一份记录定级、手法与时间位置的 `set.json`。模型版本字段为 `v1.1`。
+
+## v1.1 内部开发验证
+
+| 套型 | 套数 | 起音 F1 ±10 ms（v1 → v1.1） | 八类核心手法频率差距降幅 | 三档推荐均在参考等级 ±1 内 |
+|---|---:|---:|---:|---:|
+| 普通 | 177 | 0.6250 → 0.6753 | 39.0% | 66.1% |
+| 长押 | 48 | 0.5748 → 0.6201 | 30.8% | 66.7% |
+
+这 675 张谱来自按曲族划分的内部开发折。八类手法分别按三档统计，降幅衡量生成谱与参考谱在出现频率上的差距。长押完整起止配对 F1 从 0.0434 升至 0.0606，仍需人工试听。尚未完成独立终测或玩家评审。[指标定义和局限](training/v11/REPORT.md) · [逐项对照](training/results/v11/手法对照.csv)
+
+## v1.0.0 历史版本
+
+[完整发布](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.0.0) · [权重安装](training/WEIGHTS.md) · [训练入口](training/README.md) · [训练报告](training/results/v1/REPORT.md) · [生成参数](training/USAGE.md)
 
 [v1](training/README.md) 先按音频特征估计整套等级，再共享一条音乐时间轴，逐档预测起音、同押数量和长押。因果 Transformer 负责走位，解码器处理长押占用、面板冷却和同曲乐句复用。
 
@@ -43,6 +70,7 @@
 ```sh
 python3 research_20261214/verify.py
 python3 -B training/verify_public.py
+python3 -B training/v11/verify_report.py
 python3 -B techniques/verify.py
 python3 -B -m unittest discover -s techniques
 ```

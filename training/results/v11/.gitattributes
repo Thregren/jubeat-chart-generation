@@ -1,0 +1,3 @@
+# CSV hashes in the report cover the original CRLF output of csv.writer.
+*.csv -text whitespace=cr-at-eol
+*.sha256 text eol=lf

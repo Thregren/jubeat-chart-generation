@@ -1,0 +1,14 @@
+{
+  "tap": {
+    "charts": 531,
+    "all_equal": true,
+    "base": "678c37548acc6fba95daf4dd51a7dcd94fecfea24e4278c81206befc7b26b2bd",
+    "repeat": "ece51160da133223678c27feaf80c94dfdcf096eb53f5efd65b37d227d1b0cd7"
+  },
+  "hold": {
+    "charts": 144,
+    "all_equal": true,
+    "base": "afcbc78e6b6c2909c3f536eea92de7a217264e3d29f8acdce665d9b80b7c2ed3",
+    "repeat": "63642dbdaa769b25716e606ec14c56e1cda7762c3d9687fa665484b8eaa43489"
+  }
+}

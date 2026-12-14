@@ -1,0 +1,141 @@
+{
+  "partition": "fit",
+  "charts_per_track": 84,
+  "tap": {
+    "motifs": {
+      "tried": 2604,
+      "feasible": 2060,
+      "at_location": 2019,
+      "anywhere": 2036
+    },
+    "extra": {
+      "tried": 2856,
+      "feasible": 2369,
+      "at_location": 2331,
+      "anywhere": 2332
+    }
+  },
+  "hold": {
+    "motifs": {
+      "tried": 2604,
+      "feasible": 2191,
+      "at_location": 2128,
+      "anywhere": 2154
+    },
+    "extra": {
+      "tried": 2856,
+      "feasible": 2257,
+      "at_location": 2213,
+      "anywhere": 2215
+    }
+  },
+  "arrows": {
+    "arrow_opposite": {
+      "charts": 84,
+      "baseline_present": 79,
+      "supported": 84,
+      "placed": 84,
+      "new": 5,
+      "either": 84
+    },
+    "arrow_parallel": {
+      "charts": 84,
+      "baseline_present": 84,
+      "supported": 84,
+      "placed": 84,
+      "new": 0,
+      "either": 84
+    },
+    "full_arrow": {
+      "charts": 84,
+      "baseline_present": 84,
+      "supported": 84,
+      "placed": 84,
+      "new": 0,
+      "either": 84
+    }
+  },
+  "assists": {
+    "hold_alternate": {
+      "tried": 84,
+      "fixed_success": 7,
+      "intent_success": 37,
+      "final_success": 37,
+      "final_lost": 0,
+      "new": 30,
+      "lost": 0,
+      "redirected": 31,
+      "intent_window": 35,
+      "retried": 30,
+      "fixed_window": 6
+    },
+    "hold_line": {
+      "tried": 84,
+      "fixed_success": 7,
+      "intent_success": 35,
+      "final_success": 35,
+      "final_lost": 0,
+      "new": 28,
+      "lost": 0,
+      "redirected": 31,
+      "intent_window": 35,
+      "retried": 30,
+      "fixed_window": 6
+    },
+    "hold_opposite": {
+      "tried": 84,
+      "fixed_success": 34,
+      "intent_success": 52,
+      "final_success": 53,
+      "final_lost": 0,
+      "new": 19,
+      "lost": 1,
+      "fixed_window": 14,
+      "redirected": 53,
+      "intent_window": 48,
+      "retried": 27
+    },
+    "hold_slide": {
+      "tried": 84,
+      "fixed_success": 32,
+      "intent_success": 53,
+      "final_success": 53,
+      "final_lost": 0,
+      "new": 21,
+      "lost": 0,
+      "fixed_window": 25,
+      "redirected": 36,
+      "intent_window": 49,
+      "retried": 26
+    },
+    "relay_lr": {
+      "tried": 84,
+      "fixed_success": 72,
+      "redirected": 27,
+      "intent_window": 81,
+      "intent_success": 84,
+      "retried": 12,
+      "final_success": 84,
+      "final_lost": 0,
+      "new": 12,
+      "lost": 0,
+      "fixed_window": 55
+    },
+    "two_sides": {
+      "tried": 84,
+      "fixed_success": 48,
+      "redirected": 44,
+      "intent_window": 77,
+      "intent_success": 78,
+      "retried": 30,
+      "final_success": 78,
+      "final_lost": 0,
+      "new": 30,
+      "lost": 0,
+      "fixed_window": 33
+    }
+  },
+  "controlled": 74,
+  "rows": 139,
+  "csv_sha256": "d6f0e39fb796f1c2d54d2bba08426e974ed85fa0f8f2d7ac379737c9d322a85b"
+}

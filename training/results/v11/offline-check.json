@@ -1,0 +1,198 @@
+{
+  "directed": {
+    "tap": [
+      {
+        "slot": "BSC",
+        "level": 3.0,
+        "holds": 0,
+        "heads": 64,
+        "requested": "rect"
+      },
+      {
+        "slot": "ADV",
+        "level": 6.0,
+        "holds": 0,
+        "heads": 123,
+        "requested": "knight"
+      },
+      {
+        "slot": "EXT",
+        "level": 9.3,
+        "holds": 0,
+        "heads": 173,
+        "requested": null
+      }
+    ],
+    "hold": [
+      {
+        "slot": "BSC",
+        "level": 3.0,
+        "holds": 5,
+        "heads": 63,
+        "requested": "rect"
+      },
+      {
+        "slot": "ADV",
+        "level": 6.0,
+        "holds": 10,
+        "heads": 96,
+        "requested": "knight"
+      },
+      {
+        "slot": "EXT",
+        "level": 9.3,
+        "holds": 25,
+        "heads": 168,
+        "requested": "arrow_opposite"
+      }
+    ]
+  },
+  "identical": true,
+  "no_overwrite": true,
+  "casual": {
+    "tap": [
+      {
+        "slot": "BSC",
+        "level": 1.0,
+        "holds": 0,
+        "heads": 41,
+        "requested": null
+      },
+      {
+        "slot": "ADV",
+        "level": 4.0,
+        "holds": 0,
+        "heads": 90,
+        "requested": null
+      },
+      {
+        "slot": "EXT",
+        "level": 6.0,
+        "holds": 0,
+        "heads": 140,
+        "requested": null
+      }
+    ],
+    "hold": [
+      {
+        "slot": "BSC",
+        "level": 2.0,
+        "holds": 4,
+        "heads": 45,
+        "requested": null
+      },
+      {
+        "slot": "ADV",
+        "level": 5.0,
+        "holds": 10,
+        "heads": 96,
+        "requested": null
+      },
+      {
+        "slot": "EXT",
+        "level": 7.0,
+        "holds": 18,
+        "heads": 148,
+        "requested": null
+      }
+    ]
+  },
+  "auto": {
+    "tap": [
+      {
+        "slot": "BSC",
+        "level": 2.0,
+        "holds": 0,
+        "heads": 54,
+        "requested": null
+      },
+      {
+        "slot": "ADV",
+        "level": 5.0,
+        "holds": 0,
+        "heads": 102,
+        "requested": null
+      },
+      {
+        "slot": "EXT",
+        "level": 7.0,
+        "holds": 0,
+        "heads": 148,
+        "requested": null
+      }
+    ],
+    "hold": [
+      {
+        "slot": "BSC",
+        "level": 3.0,
+        "holds": 5,
+        "heads": 61,
+        "requested": null
+      },
+      {
+        "slot": "ADV",
+        "level": 6.0,
+        "holds": 10,
+        "heads": 99,
+        "requested": null
+      },
+      {
+        "slot": "EXT",
+        "level": 9.0,
+        "holds": 23,
+        "heads": 159,
+        "requested": null
+      }
+    ]
+  },
+  "challenge": {
+    "tap": [
+      {
+        "slot": "BSC",
+        "level": 3.0,
+        "holds": 0,
+        "heads": 61,
+        "requested": null
+      },
+      {
+        "slot": "ADV",
+        "level": 6.0,
+        "holds": 0,
+        "heads": 123,
+        "requested": null
+      },
+      {
+        "slot": "EXT",
+        "level": 9.0,
+        "holds": 0,
+        "heads": 166,
+        "requested": null
+      }
+    ],
+    "hold": [
+      {
+        "slot": "BSC",
+        "level": 4.0,
+        "holds": 6,
+        "heads": 75,
+        "requested": null
+      },
+      {
+        "slot": "ADV",
+        "level": 7.0,
+        "holds": 10,
+        "heads": 110,
+        "requested": null
+      },
+      {
+        "slot": "EXT",
+        "level": 9.8,
+        "holds": 21,
+        "heads": 175,
+        "requested": null
+      }
+    ]
+  },
+  "files": 507,
+  "archive_sha": "a50c4028cb5b05f20a077a692c42762978f0427d074f785d491b82e3f6e38d4f"
+}
