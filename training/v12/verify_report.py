@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import math
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "results" / "v12"
@@ -656,6 +657,369 @@ def check_tags(folder, old, new):
             check(covered == variety, "inconsistent technique variety")
 
 
+FORM_TAGS = ("rect", "row4", "square")
+SHAPES = (*FORM_TAGS, "known", "other")
+
+
+def check_shape_band(row):
+    """Verify both distance numerators and chart coverage for one grade band."""
+    n, changed = row["charts"], row["changed_chords"]
+    edited, moved, fours = row["edited"], row["moved_panels"], row["fours"]
+    check(all(type(x) is int and x >= 0 for k, x in row.items() if k != "shapes"), "invalid totals")
+    check(n and row["heads"] >= 4 * fours, "invalid four-key count")
+    check(
+        edited <= n and edited <= changed <= min(3 * edited, fours) and changed <= moved <= changed * 2,
+        "invalid shape budget",
+    )
+    data = row["shapes"]
+    check(set(data) == set(SHAPES), "incomplete shape table")
+    for k, s in data.items():
+        check(all(type(v) is int and v >= 0 for v in s.values()), "invalid shape measure")
+        for mode in ("before", "after", "official"):
+            count, covered = s[mode], s["covered_" + mode]
+            check(covered <= min(n, count) and bool(count) == bool(covered), "shape coverage")
+            if mode == "official":
+                continue
+            d, e = s["gap_" + mode], s["error_" + mode]
+            target = s["official"]
+            check(
+                abs(count - target) <= d <= e <= count + target
+                and (count - target - d) % 2 == (count - target - e) % 2 == 0
+                and abs(covered - s["covered_official"]) <= d,
+                "invalid shape distance",
+            )
+            check(n != 1 or d == e == abs(count - target), "invalid single-chart gap")
+        sign = -1 if k == "other" else 1
+        delta = sign * (s["after"] - s["before"])
+        change = sign * (s["covered_after"] - s["covered_before"])
+        check(0 <= change <= min(edited, delta) and delta <= changed, "invalid shape change")
+        for prefix in ("gap_", "error_"):
+            check(abs(s[prefix + "before"] - s[prefix + "after"]) <= delta, "invalid error change")
+    for mode in ("before", "after", "official"):
+        count = row["reference_fours"] if mode == "official" else fours
+        covered = [data[k]["covered_" + mode] for k in FORM_TAGS]
+        check(
+            sum(data[k][mode] for k in FORM_TAGS) == data["known"][mode]
+            and data["known"][mode] + data["other"][mode] == count
+            and max(covered) <= data["known"]["covered_" + mode] <= sum(covered),
+            "invalid four-key partition",
+        )
+    check(data["known"]["after"] - data["known"]["before"] == changed, "missing shape edits")
+
+
+def check_form_run(run):
+    overall = run["overall"]
+    check_shape_band(overall)
+    totals = Counter()
+    shapes = {k: Counter() for k in SHAPES}
+    for row in run["bands"].values():
+        check_shape_band(row)
+        totals.update({k: v for k, v in row.items() if k != "shapes"})
+        for k, counts in row["shapes"].items():
+            shapes[k].update(counts)
+    check(dict(totals, shapes=shapes) == overall, "inconsistent grade totals")
+
+
+def form_csv(document):
+    """One row per shape, grade and seed. Distances are per chart, not sums."""
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    totals = "charts edited changed_chords moved_panels fours reference_fours".split()
+    counts = "before after official covered_before covered_after covered_official".split()
+    writer.writerow(
+        [
+            "track",
+            "seed",
+            "slot",
+            "grade",
+            "shape",
+            *totals,
+            *counts,
+            "gap_before",
+            "gap_after",
+            "mae_before",
+            "mae_after",
+        ]
+    )
+
+    def by_grade(name):
+        slot, level = name.split("/")
+        return SLOTS.index(slot), float(level.split("–")[0])
+
+    for run in document["runs"]:
+        for name in sorted(run["bands"], key=by_grade):
+            row = run["bands"][name]
+            for shape in SHAPES:
+                data = row["shapes"][shape]
+                metrics = (
+                    round(data[f"{key}_{mode}"] / row["charts"], 5)
+                    for key in ("gap", "error")
+                    for mode in ("before", "after")
+                )
+                writer.writerow(
+                    [
+                        run["track"],
+                        run["seed"],
+                        *name.split("/"),
+                        shape,
+                        *(row[k] for k in totals),
+                        *(data[k] for k in counts),
+                        *metrics,
+                    ]
+                )
+    return out.getvalue()
+
+
+def check_surplus(document, trial):
+    """Pair the alternative repeat policy with identical input charts and references."""
+    check(
+        trial.get("allow_surplus") is True
+        and "allow_surplus" not in document
+        and trial["version"] == document["version"],
+        "wrong four-key ablation",
+    )
+    expected = {r["seed"]: r for r in document["runs"] if r["track"] == "tap"}
+    for run in trial["runs"]:
+        check(run["track"] == "tap" and run["seed"] in expected, "unexpected surplus run")
+        check_form_run(run)
+        main = expected.pop(run["seed"])
+        check(
+            run["candidates"] == main["candidates"] and run["bands"].keys() == main["bands"].keys(),
+            "different surplus comparisons",
+        )
+        for band, item in main["bands"].items():
+            old = run["bands"][band]
+            check(
+                all(item[k] == old[k] for k in ("charts", "heads", "fours", "reference_fours")),
+                "unpaired four-key counts",
+            )
+            for k, values in item["shapes"].items():
+                check(
+                    all(
+                        n == old["shapes"][k][field]
+                        for field, n in values.items()
+                        if field.endswith(("before", "official"))
+                    ),
+                    "different surplus targets",
+                )
+            square = item["shapes"]["square"]
+            check(square["before"] == square["after"], "ordinary square count changed")
+    check(not expected, "incomplete surplus comparison")
+
+
+def check_grips(document, study):
+    """Validate the independent geometric census against the primary paired run."""
+    check(
+        study["version"] == document["version"]
+        and study["seed"] == 1412
+        and study["candidates"] == 3
+        and set(study["results"]) == {"tap", "hold"},
+        "grip study identity",
+    )
+    primary = {r["track"]: r for r in document["runs"] if r["seed"] == study["seed"]}
+    for track, rows in study["results"].items():
+        check(set(rows) == set(SLOTS), "missing grip slot")
+        for slot, row in rows.items():
+            bands = {
+                k.split("/")[1]: v
+                for k, v in primary[track]["bands"].items()
+                if k.startswith(slot + "/")
+            }
+            edits = sum(v["changed_chords"] for v in bands.values())
+            basic = sum(
+                v["changed_chords"]
+                for k, v in bands.items()
+                if slot == "BSC" or float(k.split("–")[0]) <= 5
+            )
+            check(
+                row["charts"] == sum(v["charts"] for v in bands.values())
+                and row["changed_chords"] == edits
+                and row["basic_changes"] == basic,
+                "grip and shape budgets disagree",
+            )
+            gap = row["min_gap_ticks"]
+            minimum = {"BSC": 71, "ADV": 61, "EXT": 60}[slot]
+            check(
+                (not edits and gap is None) or (edits and type(gap) is int and minimum <= gap <= 309),
+                "incorrect grip timing",
+            )
+            counts = {}
+            for cell in row["spans"]:
+                key = cell["before"], cell["after"]
+                check(
+                    key not in counts
+                    and key[0] in (1, 2, 4, 5, 8, 9, 10, 13, 18)
+                    and key[1] in (1, 4)
+                    and all(type(n) is int and n > 0 for n in cell.values()),
+                    "invalid grip span",
+                )
+                counts[key] = cell["count"]
+            check(
+                sum(counts.values()) == edits
+                and sum(n for (_, b), n in counts.items() if b == 1) >= basic,
+                "grip count mismatch",
+            )
+
+
+def check_omissions(document, result):
+    """Each suite contributes to all but one of the paired error totals."""
+    check(result["version"] == document["version"], "different omission version")
+    expected = {(r["track"], r["seed"]): r for r in document["runs"]}
+    for row in result["runs"]:
+        run = expected.pop((row["track"], row["seed"]), None)
+        check(run and row["candidates"] == run["candidates"], "unexpected omission study")
+        counts = run["overall"]
+        n = row["suites"]
+        check(
+            type(n) is int
+            and n > 1
+            and n * len(SLOTS) == counts["charts"]
+            and row["retained_charts"] == (n - 1) * len(SLOTS),
+            "incomplete suite exclusion",
+        )
+        parity = {}
+        for name in ("gap", "error"):
+            bins = row[name]
+            check(
+                all(
+                    type(delta) is int
+                    and abs(delta) <= counts["changed_chords"]
+                    and type(number) is int
+                    and number > 0
+                    for delta, number in bins
+                )
+                and [d for d, _ in bins] == sorted({d for d, _ in bins})
+                and sum(c for _, c in bins) == n,
+                "invalid omission histogram",
+            )
+            parity[name] = sum(c for d, c in bins if d % 2)
+        check(parity["gap"] == parity["error"], "inconsistent omission parity")
+        known = counts["shapes"]["known"]
+        check(
+            sum(d * c for d, c in row["error"])
+            == (n - 1) * (known["error_before"] - known["error_after"]),
+            "omission totals disagree with paired errors",
+        )
+    check(not expected, "missing omission study")
+
+
+def check_forms(folder, old, new):
+    """Reconcile the six paired comparisons with the independent study and catalog."""
+    document = read(folder / "forms.json")
+    check(document["version"] == new["version"], "shape version")
+    study = {}
+    for mode, data in (("before", old), ("after", new)):
+        repeats = read(folder.parent / data["version"] / "stability.json")["runs"]
+        study[mode] = {r["seed"]: r for r in repeats}
+    runs = {}
+    references = {}
+    for run in document["runs"]:
+        track, seed = run["track"], run["seed"]
+        key = track, seed
+        check(key not in runs and run["candidates"] == 3, "unexpected shape run")
+        check_form_run(run)
+        sizes = {name: r["charts"] for name, r in run["bands"].items()}
+        check(
+            all(
+                sum(n for k, n in sizes.items() if k.startswith(s + "/"))
+                == (48 if track == "hold" else 177)
+                for s in SLOTS
+            ),
+            "wrong track size",
+        )
+        if track == "hold":
+            check(
+                sizes == {k.replace(" ", "/"): v["charts"] for k, v in new["bands"].items()},
+                "different hold grades",
+            )
+        for name, row in run["bands"].items():
+            ref = (
+                row["charts"],
+                row["reference_fours"],
+                {k: (s["official"], s["covered_official"]) for k, s in row["shapes"].items()},
+            )
+            check(references.setdefault((track, name), ref) == ref, "inconsistent reference shapes")
+        runs[key] = run["overall"]
+    expected = {(t, s) for t in ("hold", "tap") for s in study["after"]}
+    check(expected == runs.keys(), "missing paired shape run")
+    check_surplus(document, read(folder / "surplus.json"))
+    check_grips(document, read(folder / "grips.json"))
+    check_omissions(document, read(folder / "omissions.json"))
+    check(
+        (folder / "chords.csv").read_text(encoding="utf-8") == form_csv(document),
+        "different four-key grade export",
+    )
+    catalog = Path(__file__).resolve().parents[2] / "techniques/results/catalog.csv"
+    with catalog.open(encoding="utf-8-sig", newline="") as f:
+        names = {r["ID"]: r["名称"] for r in csv.DictReader(f)}
+    check(len(names) == 200, "unexpected tag catalog")
+    tables = {k: {} for k in runs}
+    reference_tags = {}
+    with (folder / "techniques.csv").open(encoding="utf-8", newline="") as f:
+        for item in csv.DictReader(f):
+            track, k, label = item.pop("track"), item.pop("tag"), item.pop("name")
+            row = {field: int(x) for field, x in item.items()}
+            key = track, row["seed"]
+            check(key in runs and names.get(k) == label and k not in tables[key], "unexpected tag")
+            check_windows(row)
+            data = runs[key]
+            check(
+                row["control"] in (0, 1)
+                and row["candidates"] == 3
+                and all(row[q] == data[q] for q in ("charts", "edited", "heads")),
+                "incorrect shape sample",
+            )
+            check(
+                not row["lost"] or (not row["control"] and k in ("knight_in", "reach", "reach_border")),
+                "protected technique was lost",
+            )
+            identity = row["official"], row["covered_official"], row["control"]
+            check(reference_tags.setdefault((track, k), identity) == identity, "different tag targets")
+            if k in FORM_TAGS:
+                check(
+                    all(v == row[q] for q, v in data["shapes"][k].items() if not q.startswith("gap_")),
+                    "shape and catalog counts disagree",
+                )
+            tables[key][k] = row
+    for (track, seed), table in tables.items():
+        check(
+            table.keys() == names.keys() and sum(v["control"] for v in table.values()) == 74,
+            "incomplete technique library",
+        )
+        run = runs[track, seed]
+        for mode in ("before", "after", "official"):
+            reference = mode == "official"
+            check(
+                table["n4"][mode] == run["reference_fours" if reference else "fours"], "missing fours"
+            )
+            if track == "tap":
+                check(not table["hold"][mode], "hold in tap track")
+                continue
+            source = new["overall"]["official"] if reference else study[mode][seed]
+            check(table["hold"][mode] == round(144 * source["mean"]["holds"]), "hold count")
+            for k, count in source["present"].items():
+                check(
+                    table[k][mode] == round(144 * source["mean"][k])
+                    and table[k]["covered_" + mode] == count,
+                    "sustained technique changed",
+                )
+            covered = sum(t["covered_" + mode] for t in table.values() if t["control"])
+            variety = sum(round(144 * source["mean"][k]) for k in ("variety", "long_variety"))
+            check(covered == variety, "inconsistent variety")
+    for seed, before in study["before"].items():
+        after = study["after"][seed]
+        for band, row in before["bands"].items():
+            for part in ("gap", "mean", "paired_mae"):
+                check(
+                    all(
+                        v == after["bands"][band][part][k]
+                        for k, v in row[part].items()
+                        if k != "variety"
+                    ),
+                    "changed hold workload",
+                )
+
+
 def verify(root=ROOT):
     previous = read(root / "v1.2.0/baseline.json")
     check(previous["version"] == "v1.2-dev.2", "missing development baseline")
@@ -702,6 +1066,8 @@ def verify(root=ROOT):
         if folder.name == "v1.2.7":
             check_recovery(folder, previous, current)
             check_tags(folder, previous, current)
+        if folder.name == "v1.2.8":
+            check_forms(folder, previous, current)
         for key in ("seed", "candidates"):
             check(current[key] == previous[key], "incompatible comparisons")
         check(current["bands"].keys() == previous["bands"].keys(), "incompatible grades")
@@ -753,10 +1119,14 @@ def verify(root=ROOT):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--combine-seeds", type=Path, nargs="+", metavar="STUDY")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--combine-seeds", type=Path, nargs="+", metavar="STUDY")
+    mode.add_argument("--form-csv", type=Path, metavar="FORMS_JSON")
     args = cli.parse_args()
     if args.combine_seeds:
         data = combine_seeds([read(p) for p in args.combine_seeds])
         print(json.dumps(data, indent=2, allow_nan=False))
+    elif args.form_csv:
+        print(form_csv(read(args.form_csv)), end="")
     else:
         verify()

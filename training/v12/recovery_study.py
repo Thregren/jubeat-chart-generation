@@ -112,7 +112,9 @@ def study(seed, candidates, fitting=False):
     if not source or any((r["family"] in valid) == fitting for r in source):
         raise ValueError("unexpected data split")
     snapshots = {}
-    outputs = predict("hold", source, candidates, seed, match_levels=True, before_recovery=snapshots)
+    outputs = predict(
+        "hold", source, candidates, seed, match_levels=True, before_recovery=snapshots, use_forms=False
+    )
     current = {sid: c for (sid, slot), (c, _) in outputs if slot == "EXT"}
     previous = {sid: c for (sid, slot), c in snapshots.items() if slot == "EXT"}
     reference = {

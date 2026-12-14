@@ -1,0 +1,284 @@
+{
+  "version": "v1.2.8",
+  "seed": 1412,
+  "candidates": 3,
+  "results": {
+    "hold": {
+      "BSC": {
+        "charts": 48,
+        "changed_chords": 14,
+        "basic_changes": 14,
+        "min_gap_ticks": 91,
+        "spans": [
+          {
+            "before": 1,
+            "after": 1,
+            "count": 4
+          },
+          {
+            "before": 2,
+            "after": 1,
+            "count": 4
+          },
+          {
+            "before": 4,
+            "after": 1,
+            "count": 4
+          },
+          {
+            "before": 5,
+            "after": 1,
+            "count": 1
+          },
+          {
+            "before": 8,
+            "after": 1,
+            "count": 1
+          }
+        ]
+      },
+      "ADV": {
+        "charts": 48,
+        "changed_chords": 14,
+        "basic_changes": 0,
+        "min_gap_ticks": 80,
+        "spans": [
+          {
+            "before": 1,
+            "after": 1,
+            "count": 1
+          },
+          {
+            "before": 1,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 2,
+            "after": 1,
+            "count": 3
+          },
+          {
+            "before": 4,
+            "after": 1,
+            "count": 2
+          },
+          {
+            "before": 4,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 5,
+            "after": 1,
+            "count": 6
+          }
+        ]
+      },
+      "EXT": {
+        "charts": 48,
+        "changed_chords": 11,
+        "basic_changes": 0,
+        "min_gap_ticks": 65,
+        "spans": [
+          {
+            "before": 1,
+            "after": 1,
+            "count": 1
+          },
+          {
+            "before": 1,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 2,
+            "after": 1,
+            "count": 1
+          },
+          {
+            "before": 2,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 4,
+            "after": 1,
+            "count": 1
+          },
+          {
+            "before": 4,
+            "after": 4,
+            "count": 3
+          },
+          {
+            "before": 5,
+            "after": 1,
+            "count": 2
+          },
+          {
+            "before": 5,
+            "after": 4,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "tap": {
+      "BSC": {
+        "charts": 177,
+        "changed_chords": 24,
+        "basic_changes": 24,
+        "min_gap_ticks": 82,
+        "spans": [
+          {
+            "before": 1,
+            "after": 1,
+            "count": 7
+          },
+          {
+            "before": 2,
+            "after": 1,
+            "count": 13
+          },
+          {
+            "before": 4,
+            "after": 1,
+            "count": 3
+          },
+          {
+            "before": 5,
+            "after": 1,
+            "count": 1
+          }
+        ]
+      },
+      "ADV": {
+        "charts": 177,
+        "changed_chords": 69,
+        "basic_changes": 13,
+        "min_gap_ticks": 66,
+        "spans": [
+          {
+            "before": 1,
+            "after": 1,
+            "count": 11
+          },
+          {
+            "before": 2,
+            "after": 1,
+            "count": 29
+          },
+          {
+            "before": 2,
+            "after": 4,
+            "count": 3
+          },
+          {
+            "before": 4,
+            "after": 1,
+            "count": 12
+          },
+          {
+            "before": 4,
+            "after": 4,
+            "count": 2
+          },
+          {
+            "before": 5,
+            "after": 1,
+            "count": 6
+          },
+          {
+            "before": 5,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 8,
+            "after": 1,
+            "count": 3
+          },
+          {
+            "before": 8,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 9,
+            "after": 1,
+            "count": 1
+          }
+        ]
+      },
+      "EXT": {
+        "charts": 177,
+        "changed_chords": 109,
+        "basic_changes": 3,
+        "min_gap_ticks": 60,
+        "spans": [
+          {
+            "before": 1,
+            "after": 1,
+            "count": 14
+          },
+          {
+            "before": 1,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 2,
+            "after": 1,
+            "count": 34
+          },
+          {
+            "before": 2,
+            "after": 4,
+            "count": 2
+          },
+          {
+            "before": 4,
+            "after": 1,
+            "count": 17
+          },
+          {
+            "before": 4,
+            "after": 4,
+            "count": 10
+          },
+          {
+            "before": 5,
+            "after": 1,
+            "count": 16
+          },
+          {
+            "before": 5,
+            "after": 4,
+            "count": 7
+          },
+          {
+            "before": 8,
+            "after": 1,
+            "count": 4
+          },
+          {
+            "before": 9,
+            "after": 1,
+            "count": 2
+          },
+          {
+            "before": 9,
+            "after": 4,
+            "count": 1
+          },
+          {
+            "before": 13,
+            "after": 1,
+            "count": 1
+          }
+        ]
+      }
+    }
+  }
+}

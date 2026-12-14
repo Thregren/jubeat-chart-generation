@@ -102,6 +102,8 @@ def predict(
     reservations=None,
     expressions=None,
     before_recovery=None,
+    before_forms=None,
+    use_forms=True,
 ):
     features = records()
     models = read_models(track, "cpu")
@@ -121,7 +123,11 @@ def predict(
                     chart = proposals[j]["chart"]
                     key = record["sid"], chart["slot"]
                     before_recovery[key] = dict(chart, notes=[list(n) for n in chart["notes"]])
-            PIPELINE.finalize(options, proposals, selected)
+            previous = [] if before_forms is not None else None
+            PIPELINE.finalize(options, proposals, selected, previous=previous, use_forms=use_forms)
+            if previous is not None:
+                for plan, row in previous:
+                    before_forms[record["sid"], plan["slot"]] = plan, row
             order = set_consistency([options[j] for j in selected])
             if not (order["event_ordered"] and order["head_ordered"]):
                 raise ValueError("unordered generated suite")

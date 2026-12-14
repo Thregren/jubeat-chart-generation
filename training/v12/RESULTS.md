@@ -2,6 +2,7 @@
 
 | 正式版 | 研究主题 | 数据 |
 | --- | --- | --- |
+| [v1.2.8](../results/v12/v1.2.8/report.md) | 四押重音的形状与手法位置保护 | [四押逐级表](../results/v12/v1.2.8/chords.csv) · [完整数据](../results/v12/v1.2.8/forms.json) · [双手跨度](../results/v12/v1.2.8/grips.json) · [重复试验](../results/v12/v1.2.8/surplus.json) · [手法位置](../results/v12/v1.2.8/techniques.csv) · [长押逐级](../results/v12/v1.2.8/grades.csv) · [长押总表](../results/v12/v1.2.8/study.json) · [逐曲误差](../results/v12/v1.2.8/composition.json) · [乐句](../results/v12/v1.2.8/figures.json) · [三次复核](../results/v12/v1.2.8/stability.json) · [自动定级](../results/v12/v1.2.8/benchmark.json) |
 | [v1.2.7](../results/v12/v1.2.7/report.md) | 松手余量与快速接键，保护已选手法 | [收尾前后对照](../results/v12/v1.2.7/recovery.json) · [19 档比较](../results/v12/v1.2.7/grades.csv) · [长押](../results/v12/v1.2.7/study.json) · [上版分级](../results/v12/v1.2.7/previous-study.json) · [逐曲误差](../results/v12/v1.2.7/composition.json) · [上版误差](../results/v12/v1.2.7/previous-composition.json) · [乐句](../results/v12/v1.2.7/figures.json) · [上版乐句](../results/v12/v1.2.7/previous-figures.json) · [三次复核](../results/v12/v1.2.7/stability.json) · [自动定级](../results/v12/v1.2.7/benchmark.json) |
 | [v1.2.6](../results/v12/v1.2.6/report.md) | 按本曲收尾预测调整伴奏，保护长押乐句 | [19 档比较](../results/v12/v1.2.6/grades.csv) · [长押](../results/v12/v1.2.6/study.json) · [上版分级](../results/v12/v1.2.6/previous-study.json) · [逐曲误差](../results/v12/v1.2.6/composition.json) · [上版误差](../results/v12/v1.2.6/previous-composition.json) · [乐句](../results/v12/v1.2.6/figures.json) · [上版乐句](../results/v12/v1.2.6/previous-figures.json) · [三次复核](../results/v12/v1.2.6/stability.json) · [自动定级](../results/v12/v1.2.6/benchmark.json) |
 | [v1.2.5](../results/v12/v1.2.5/report.md) | 高等级长押强度、每级的分布差与逐曲误差 | [19 档比较](../results/v12/v1.2.5/grades.csv) · [长押](../results/v12/v1.2.5/study.json) · [上版分级复算](../results/v12/v1.2.5/previous-study.json) · [逐曲误差](../results/v12/v1.2.5/composition.json) · [上版误差](../results/v12/v1.2.5/previous-composition.json) · [乐句](../results/v12/v1.2.5/figures.json) · [上版乐句](../results/v12/v1.2.5/previous-figures.json) · [三次复核](../results/v12/v1.2.5/stability.json) · [自动定级](../results/v12/v1.2.5/benchmark.json) |
@@ -10,6 +11,39 @@
 | [v1.2.2](../results/v12/v1.2.2/report.md) | 延音、长押组数、共同收尾和起音预留 | [19 档比较](../results/v12/v1.2.2/grades.csv) · [长押](../results/v12/v1.2.2/study.json) · [逐曲误差](../results/v12/v1.2.2/composition.json) · [上版复算](../results/v12/v1.2.2/previous-composition.json) · [乐句](../results/v12/v1.2.2/figures.json) · [三次复核](../results/v12/v1.2.2/stability.json) · [自动定级](../results/v12/v1.2.2/benchmark.json) |
 | [v1.2.1](../results/v12/v1.2.1/report.md) | 长押交替和直线、乐句复现、交叠与箭头方向 | [19 档比较](../results/v12/v1.2.1/grades.csv) · [长押](../results/v12/v1.2.1/study.json) · [乐句](../results/v12/v1.2.1/figures.json) · [三次复核](../results/v12/v1.2.1/stability.json) · [自动定级](../results/v12/v1.2.1/benchmark.json) |
 | [v1.2.0](../results/v12/v1.2.0/report.md) | 同级长押负担、连续分手、低等级同押和普通谱补拍 | [19 档比较](../results/v12/v1.2.0/grades.csv) · [长押](../results/v12/v1.2.0/study.json) · [自动定级](../results/v12/v1.2.0/benchmark.json) |
+
+## 已有四押的形状
+
+[v1.2.8 四押分级对照](../results/v12/v1.2.8/forms.json)按套型和种子分别报告。每轮用相同的 531 张普通谱和 144 张长押谱，三轮合计仍只有 675 张不同的参考谱。两次编排共用音频、等级、随机种子、全部候选和选出的那条排键路径。比较端点是松手调整后和四押整理后。官方谱只提供目标等级和评估参照。
+
+- `fours` 和 `reference_fours` 分别统计生成谱和官方谱中同一时刻落下四个新键的组数，包含长押起点。持续中的键和松手不算新键。`edited` 是实际改动的谱面张数。`changed_chords` 统计改动的四押组数，`moved_panels` 统计换掉几个原键，保留原键的重排不计。
+- `rect` 表示矩形四角，排除相邻两行两列组成的 `square`。整条横排记为 `row4`。这三类互斥，合计记为 `known`。其余四押记为 `other`，其中也有刻意编排的菱形、对角线等图形。目标是改善三类图形的分布，其他四押无需全部替换。
+- `bands` 以 BSC、ADV、EXT 分档，9 级以下逐级统计，9 级及以上按半级合并。`before`、`after` 和 `official` 是组数，`covered_*` 是出现过这一类图形的谱面张数。`error_*` 先求同曲同档的组数绝对差，`gap_*` 先在每档每级中排序再求绝对差。两列都保存绝对差的整数和。除以该行谱面数分别得到逐曲 MAE 和分组内的一维 Wasserstein 距离。`overall` 先对各组分子求和，除以该套型总张数可得按样本量加权的结果。
+- [手法位置表](../results/v12/v1.2.8/techniques.csv)沿用下节的时点口径，另加 `track` 区分普通和长押。每轮每类各 200 行，包括零次命中。四押整理保留 74 项可指定手法的全部原始窗口。复合桂马押、偏侧出张和分工临界三种伴随标记允许减少。这里只认定同一标签在相同起止时刻仍能检出，没有比较检测器描述字符串。
+
+[逐级 CSV](../results/v12/v1.2.8/chords.csv)包含两种套型、三个种子、共 43 个难度分组和五行形状统计，每个种子每组五行。建议先选 `seed=1412`、`shape=known` 看三类合计，再按形状细分。每行的谱面总数、四押总数和调整总数在同组重复，不能跨形状相加。CSV 中的 `gap_*` 和 `mae_*` 已除以该组张数，保留五位小数。
+
+### 逐首排除
+
+[整套排除对照](../results/v12/v1.2.8/omissions.json)只看三类四押的合计。每次从调整前、调整后和官方三方同时移除一首歌的三档，再在各分组内重新排序和配对。每轮普通套有 177 种排除方式，长押套有 48 种。分组只剩一首歌时，排除这首歌后该组贡献为零。三轮沿用同一批歌曲。
+
+`gap` 和 `error` 分别统计分布差与逐曲误差的变化。每个二元组的第一项是调整前的绝对差总和减去调整后的总和，第二项是得到这一差值的排除次数。第一项除以 `retained_charts` 即为每谱的平均改善量，负数表示变差。逐曲误差中各首歌都恰好保留了 `suites - 1` 次，可据此核对原表。分布差要重新配对，不能直接套用这个等式。
+
+### 两手各按两键的跨度
+
+[主轮跨度表](../results/v12/v1.2.8/grips.json)只统计换过键的四押。四个键有三种两两配对方式，每种方案取两对中较远的一对，最后选最小的值。距离按面板中心计算，相邻两格的中心距记作 1。表里的 `before`、`after` 保存距离平方，1 表示相邻，2 表示斜向相邻，4 表示隔着一格。`count` 是这类变化的组数。全部原始配对都参与计算，不用分手模型先筛掉难按的组合。
+
+`basic_changes` 统计 BSC 或等级不超过 5 的改动。它们整理后都能分成两对相邻键。`min_gap_ticks` 是本档所有改动与前后起音的最小间隔，300 tick 为一秒，边界缺失的一侧按 309 tick 计。此表只描述单个四押，不考虑手指选择、前后移动，也不能说明真人一定会采用两手各按两键的分配。
+
+### 图形频率的计算
+
+[汇总表](form_rates.json)只使用拟合组。这里的 `free` 是由四个点按组成且离上一次长押结束至少 200 毫秒的四押数，`active` 是有这种四押的谱面数。它们只用来计算可用的总量。实际选位还要排除快速换位、已锁定乐句、原有规则图形和同格冲突。
+
+每个套型、档位和图形分别计算两种缺口。先把官方图形次数乘以生成与官方的 `free` 之比，比例上限为 1，再减去已有次数。出现过该图形的谱面数同理，用 `active` 之比。两个缺口都取非负值。首次出现的目标量取两种缺口和可首次加入的谱面数 `first` 中最小的一个。次数缺口还有剩余时，才分给已经出现过该图形的谱，至多分到可重复次数 `repeat`。两项各除以相应机会数得到选择比例，无机会时为零。
+
+当生成谱的覆盖张数超过按比例折算的官方目标，且超出量大于生成端 `active` 的平方根时，暂停追加该图形。平方根是随样本量增长的容差，用来区分小幅波动和大面积过量，未作显著性检验。当前拟合数据中，普通谱三档的小方块均超过该容差。普通 EXT 的整横排仅多两张，仍保留可重复机会。[关闭此限制的对照](../results/v12/v1.2.8/surplus.json)使用相同的三个种子和全部 531 张普通谱。
+
+生成时按已有图形分别使用首次比例或重复比例。用音频标识、套型和图形生成稳定的取整偏移。不同图形可能竞争同一位置，最终复核还可能退回原排法，因此表中的目标量不会强制填满。这里没有拿同曲官方的图形数指导生成。
 
 ## 全部标签的时点复核
 

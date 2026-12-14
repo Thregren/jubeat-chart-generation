@@ -15,11 +15,13 @@ from v12.budget import allocate, chord_room, limit, prepare_holds
 from v12.chains import prepare, variation
 from v12.duets import cues
 from v12.expression import policies
+from v12.forms import finish as finish_forms
 from v12.hands import audit
 from v12.motion import layout, steer
 from v12.phrasing import arrange, group_accents
 from v12.pulse import timing
-from v12.recovery import eligible, finalize
+from v12.recovery import eligible
+from v12.recovery import finalize as finish_releases
 
 
 def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
@@ -93,6 +95,15 @@ def verify(plan, chart):
 def option(plan, candidate, key, seed, decorate):
     p = variation(plan, candidate, key, seed, decorate)
     return dict(p, duet_cues=cues(p)) if p["track"] == "hold" else p
+
+
+def finalize(options, rows, selected, *, previous=None, use_forms=True):
+    """Keep the release and chord decisions separate for paired evaluation."""
+    finish_releases(options, rows, selected)
+    if previous is not None:
+        previous.extend((options[j], rows[j]) for j in selected)
+    if use_forms:
+        finish_forms(options, rows, selected)
 
 
 PIPELINE = base.Pipeline(

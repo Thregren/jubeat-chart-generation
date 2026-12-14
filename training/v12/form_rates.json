@@ -1,0 +1,205 @@
+{
+  "candidates": 3,
+  "profiles": {
+    "hold-ADV": {
+      "charts": 169,
+      "first": {
+        "rect": 36,
+        "row4": 25,
+        "square": 31
+      },
+      "generated": {
+        "active": 136,
+        "free": 308,
+        "rect": 6,
+        "rect_charts": 5,
+        "row4": 17,
+        "row4_charts": 16,
+        "square": 55,
+        "square_charts": 41
+      },
+      "official": {
+        "active": 115,
+        "free": 486,
+        "rect": 81,
+        "rect_charts": 44,
+        "row4": 114,
+        "row4_charts": 53,
+        "square": 123,
+        "square_charts": 56
+      },
+      "repeat": {
+        "rect": 0,
+        "row4": 2,
+        "square": 6
+      }
+    },
+    "hold-BSC": {
+      "charts": 169,
+      "first": {
+        "rect": 25,
+        "row4": 16,
+        "square": 26
+      },
+      "generated": {
+        "active": 91,
+        "free": 146,
+        "rect": 2,
+        "rect_charts": 2,
+        "row4": 19,
+        "row4_charts": 15,
+        "square": 41,
+        "square_charts": 37
+      },
+      "official": {
+        "active": 98,
+        "free": 331,
+        "rect": 45,
+        "rect_charts": 26,
+        "row4": 160,
+        "row4_charts": 60,
+        "square": 106,
+        "square_charts": 52
+      },
+      "repeat": {
+        "rect": 0,
+        "row4": 2,
+        "square": 7
+      }
+    },
+    "hold-EXT": {
+      "charts": 169,
+      "first": {
+        "rect": 28,
+        "row4": 10,
+        "square": 19
+      },
+      "generated": {
+        "active": 152,
+        "free": 507,
+        "rect": 4,
+        "rect_charts": 4,
+        "row4": 17,
+        "row4_charts": 14,
+        "square": 34,
+        "square_charts": 30
+      },
+      "official": {
+        "active": 145,
+        "free": 870,
+        "rect": 181,
+        "rect_charts": 79,
+        "row4": 90,
+        "row4_charts": 43,
+        "square": 61,
+        "square_charts": 41
+      },
+      "repeat": {
+        "rect": 0,
+        "row4": 1,
+        "square": 3
+      }
+    },
+    "tap-ADV": {
+      "charts": 748,
+      "first": {
+        "rect": 237,
+        "row4": 89,
+        "square": 99
+      },
+      "generated": {
+        "active": 742,
+        "free": 4980,
+        "rect": 361,
+        "rect_charts": 244,
+        "row4": 860,
+        "row4_charts": 433,
+        "square": 1449,
+        "square_charts": 541
+      },
+      "official": {
+        "active": 645,
+        "free": 5364,
+        "rect": 584,
+        "rect_charts": 250,
+        "row4": 1552,
+        "row4_charts": 446,
+        "square": 2148,
+        "square_charts": 378
+      },
+      "repeat": {
+        "rect": 161,
+        "row4": 157,
+        "square": 263
+      }
+    },
+    "tap-BSC": {
+      "charts": 748,
+      "first": {
+        "rect": 104,
+        "row4": 74,
+        "square": 49
+      },
+      "generated": {
+        "active": 542,
+        "free": 1479,
+        "rect": 114,
+        "rect_charts": 91,
+        "row4": 361,
+        "row4_charts": 252,
+        "square": 606,
+        "square_charts": 396
+      },
+      "official": {
+        "active": 412,
+        "free": 1809,
+        "rect": 219,
+        "rect_charts": 94,
+        "row4": 865,
+        "row4_charts": 266,
+        "square": 645,
+        "square_charts": 269
+      },
+      "repeat": {
+        "rect": 22,
+        "row4": 42,
+        "square": 82
+      }
+    },
+    "tap-EXT": {
+      "charts": 748,
+      "first": {
+        "rect": 248,
+        "row4": 127,
+        "square": 111
+      },
+      "generated": {
+        "active": 748,
+        "free": 9053,
+        "rect": 505,
+        "rect_charts": 303,
+        "row4": 652,
+        "row4_charts": 362,
+        "square": 819,
+        "square_charts": 445
+      },
+      "official": {
+        "active": 719,
+        "free": 9356,
+        "rect": 1473,
+        "rect_charts": 461,
+        "row4": 1546,
+        "row4_charts": 360,
+        "square": 935,
+        "square_charts": 374
+      },
+      "repeat": {
+        "rect": 267,
+        "row4": 158,
+        "square": 303
+      }
+    }
+  },
+  "seed": 1412,
+  "version": "v1.2.8"
+}

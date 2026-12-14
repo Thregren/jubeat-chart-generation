@@ -1,13 +1,13 @@
-# jubeat v1.2.7 谱面生成
+# jubeat v1.2.8 谱面生成
 
-[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.7) · [研究报告](../results/v12/v1.2.7/report.md) · [分级数据](../results/v12/v1.2.7/grades.csv)
+[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.8) · [研究报告](../results/v12/v1.2.8/report.md) · [分级数据](../results/v12/v1.2.8/grades.csv)
 
 ## 安装与生成
 
 从空目录开始。已检出对应版本源码时只需下载并校验推理权重，解压到包含 `training/` 的项目根目录。现有 v1.1 权重通过下面的文件清单校验后可以直接沿用。研究检查点用于复现，不参与新曲生成。
 
 ```bash
-version=v1.2.7
+version=v1.2.8
 base=https://github.com/Thregren/jubeat-chart-generation/releases/download/$version
 curl -fLO "$base/SHA256SUMS.txt" &&
   curl -fLO "$base/Jubeat-Algorithms-$version.zip" &&
@@ -114,6 +114,15 @@ v1.2.7 在三档都选好后，单独复核全自动生成的长押 EXT 10.0～1
 3. 用原键位和新收尾重算整段分手。按音乐时点统计一次，再把手指一直算到松手后 40 毫秒（含边界）统计一次。两个口径的快速接键时点都必须减少，且都不得出现新的快速接键时点。检查按住手动作数、整谱手位代价、峰值和高负担时点数均未增加。
 4. 要求长押交替、直线、交接、滑动、对侧接键和长押中的同押仍在相同位置检出，长押中的连续双押对数保持不变。每谱最多调整两组。原有按键位置、起音、长押头、同押大小和箭头全部保留，重新估计难度但不重选候选。
 
+### 四押重音的形状
+
+v1.2.8 在整套选定、长押收尾确定后，检查普通谱和长押谱已有的四押。只重新安排部分点按的位置，起音、每次按几键、总键数、长押起止与箭头全部固定。任何一档有手动指定的手法时，整套跳过这一步。
+
+1. **找可用重音**。只看四个点按同时落下的时刻。遇到持续中的长押、最近 200 毫秒内尚未松开的长押、引导键、重复乐句或应答就跳过。相邻起音距离下限在 BSC、ADV、EXT 分别为 71、61、60 tick。每秒 300 tick。
+2. **挑选图形**。保留已有矩形、方块、整排、整列、对角线、菱形和板面对称形状。其余四押尝试 17 种矩形、9 种相邻小方块和 4 种整横排。每个图形都可用两只手各按两键。至少保留两个原键，每个移动的键与原键的坐标距离平方不超过 5。BSC 或 5 级及以下只用一行或相邻两行。前后 309 tick 内的同格冲突会排除该选项。
+3. **决定用几次**。读取[拟合组汇总](form_rates.json)，按套型和档位分开估计三种图形首次出现和重复的机会。考虑现有图形、可用四押数、音频重音和相邻起音距离。每谱最多调整三组，同时不超过脱离长押的四押组数的一半向上取整。多组一起选时再次检查同格冲突。
+4. **复核完整谱面**。对改过的键位重新做连续分手、快速换位、重复乐句和手法位置检查。若按住手接键等负荷变化、手位代价上升或受保护的手法消失，整张谱恢复原排法。只允许复合桂马押、偏侧出张及分工临界三种标记减少。手动可指定的 74 种手法全部受保护。最终重新评估难度，不改变选好的三档。
+
 ## 检查
 
 在 `training` 下运行。单元测试使用合成片段，不要求曲库或已训练权重。
@@ -126,7 +135,7 @@ python -B v12/verify_report.py
 
 本地配好权重和音频依赖后，可运行 `python -B -m v12.smoke`。它在临时目录里合成音频、生成两套六张谱并重新读取导出的事件，检查三档顺序、指定手法和双手分配。完成后会自动清理临时文件。
 
-配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，其余只把同曲官方三档等级作为难度输入。官方键位仅用于评估。各命令只向标准输出写汇总统计。具体口径见[本轮对照](RESULTS.md)。
+配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，其余只把同曲官方三档等级作为难度输入。官方键位仅用于评估。程序输出汇总统计，具体口径见[本轮对照](RESULTS.md)。
 
 ```bash
 python -B -m v12.benchmark --official --track hold
@@ -138,7 +147,21 @@ python -B -m v12.composition --candidates 3 --seed 1412
 python -B -m v12.recovery_study --candidates 3 --seed 1412
 python -B -m v12.recovery_study --candidates 3 --seed 1412 --fitting
 python -B -m v12.tag_study --candidates 3 --seed 1412 2718 5099
+python -B -m v12.grip_study --seed 1412 --candidates 3 > grips.json
+python -B -m v12.form_omission --seed 1412 2718 5099 --candidates 3 > omissions.json
+python -B -m v12.form_study --track tap --allow-surplus --seed 1412 2718 5099 > surplus.json
+python -B -m v12.form_study --candidates 3 --seed 1412 2718 5099 --tags techniques.csv > forms.json
 ```
+
+最后一条在指定的新文件中写入[四押分级对照](../results/v12/v1.2.8/forms.json)和[手法位置复核](../results/v12/v1.2.8/techniques.csv)。使用空的输出位置。可通过 `--track tap` 或 `--track hold` 单独复核一类。前后对照取自同一次选中的排键，基线已包含 v1.2.7 的松手调整。`recovery_study` 和 `tag_study` 跳过新增的图形整理，可单独复核 v1.2.7 的松手调整。
+
+倒数第二条只对普通谱关闭图形覆盖限制，复现[重复频率试验](../results/v12/v1.2.8/surplus.json)。初次出现与重复出现仍分开计算，选位和手法保护不变。该开关只在研究脚本中提供。
+
+`form_omission` 每次排除同一首歌的三张谱面，重新计算[三种图形合计的分布差和逐曲误差](../results/v12/v1.2.8/omissions.json)。`grip_study` 对每个换过键的四押枚举三种两两配对方式，比较[两手各按两键时的最小跨度](../results/v12/v1.2.8/grips.json)。它只测量这一瞬间的几何跨度，连续换位和按住手负担另行检查。
+
+仅需查看或导出[普通与长押的逐级四押表](../results/v12/v1.2.8/chords.csv)时，可以直接使用公开汇总。运行 `python -B v12/verify_report.py --form-csv results/v12/v1.2.8/forms.json > chords.csv` 即可，不需要曲库。
+
+要从拟合组重新计算四押的频率表，可在上述环境运行 `python -B -m v12.form_fit > rebuilt-rates.json`，再用 `cmp rebuilt-rates.json v12/form_rates.json` 核对。该命令关闭四押整理，只统计音频与曲库记录一致的 748 套普通谱和 169 套长押谱。拟合组有一套普通谱的音频摘要不符，沿用音频训练的数据划分将其排除。它只写汇总，不更新模型权重。直接生成不需要拟合组或开发组。
 
 从 v1.2.2 起，`composition.json` 报告逐曲误差。使用上一版源码和相同的本地数据复算对照时，在本版 `training` 下运行 `PYTHONPATH="/previous-source/training:." python -B -P v12/composition.py`，替换为真实路径。模块搜索顺序保证使用上版生成器。
 

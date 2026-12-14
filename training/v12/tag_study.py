@@ -30,6 +30,28 @@ def counts(hits):
     return result
 
 
+def record_windows(values, old, new, ref, shifted):
+    """Count placements per song before combining their errors and coverage."""
+    a = windows(old)
+    b = windows(new) if shifted else a
+    x, y, z = counts(a), counts(b), counts(windows(ref))
+    lost, added = counts(a - b), counts(b - a)
+    for k in x.keys() | y.keys() | z.keys():
+        values[k].update(
+            before=x[k],
+            after=y[k],
+            official=z[k],
+            covered_before=int(bool(x[k])),
+            covered_after=int(bool(y[k])),
+            covered_official=int(bool(z[k])),
+            lost=lost[k],
+            added=added[k],
+            changed=int(bool(added[k] or lost[k])),
+            error_before=abs(x[k] - z[k]),
+            error_after=abs(y[k] - z[k]),
+        )
+
+
 def compare(before, after, official):
     """Compare within each chart before aggregating. A moved window counts on both sides."""
     if not after or before.keys() != after.keys() or after.keys() != official.keys():
@@ -50,24 +72,7 @@ def compare(before, after, official):
             raise ValueError("changed outside the intended grade")
         changes += shifted
         heads += len(new["notes"])
-        a = windows(old)
-        b = windows(new) if shifted else a
-        x, y, z = counts(a), counts(b), counts(windows(ref))
-        lost, added = counts(a - b), counts(b - a)
-        for k in x.keys() | y.keys() | z.keys():
-            values[k].update(
-                before=x[k],
-                after=y[k],
-                official=z[k],
-                covered_before=int(bool(x[k])),
-                covered_after=int(bool(y[k])),
-                covered_official=int(bool(z[k])),
-                lost=lost[k],
-                added=added[k],
-                changed=int(bool(added[k] or lost[k])),
-                error_before=abs(x[k] - z[k]),
-                error_after=abs(y[k] - z[k]),
-            )
+        record_windows(values, old, new, ref, shifted)
     return dict(charts=len(after), edited=changes, heads=heads, tags=values)
 
 
@@ -110,7 +115,9 @@ def study(seed, candidates):
     if not source or any(r["family"] not in valid for r in source):
         raise ValueError("expected internal development recordings only")
     before = {}
-    outputs = predict("hold", source, candidates, seed, match_levels=True, before_recovery=before)
+    outputs = predict(
+        "hold", source, candidates, seed, match_levels=True, before_recovery=before, use_forms=False
+    )
     after = {k: c for k, (c, _) in outputs}
     expected = {(r["sid"], slot) for r in source for slot in SLOTS}
     if len(expected) != len(source) * len(SLOTS) or expected != after.keys():
