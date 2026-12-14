@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from v12.accompaniment import potential, preference
+from v12.accompaniment import expert_adjustment, potential, preference
 
 
 class SupportTests(unittest.TestCase):
@@ -57,7 +57,7 @@ class PreferenceTests(unittest.TestCase):
             self.assertAlmostEqual(dense, 0.6)
             self.assertEqual(preference(slot, level, 150, 120, 22, 1), 0.25)
 
-    def test_entry_levels_and_expert_policy_are_unchanged(self):
+    def test_quiet_song_signal_skips_entry_levels_and_expert(self):
         for slot, level in (("BSC", 1), ("BSC", 3), ("ADV", 3), ("EXT", 7), ("EXT", 10.6)):
             for amount in (0, 10, 120):
                 self.assertEqual(preference(slot, level, amount, 120, 22, 1.7), 1.7)
@@ -78,6 +78,36 @@ class PreferenceTests(unittest.TestCase):
         self.assertGreater(penalty(8), penalty(7))
         self.assertAlmostEqual(penalty(7.999999), penalty(8.000001), places=4)
         self.assertAlmostEqual(preference("BSC", 3.5, 0, 90, 10, 2), 4.5)
+
+
+class ExpertCurveTests(unittest.TestCase):
+    def test_preserve_lower_grades_and_non_expert_slots(self):
+        for slot, level in (("BSC", 4), ("ADV", 10), ("EXT", 9.5), ("EXT", 9.6), ("EXT", 10.4)):
+            self.assertEqual(expert_adjustment(slot, level, 120, 48), (1, 0, 0))
+
+    def test_budget_reduction_depends_on_density_and_is_bounded(self):
+        def ratio(seconds, groups):
+            return expert_adjustment("EXT", 10, seconds, groups)[0]
+
+        self.assertEqual(ratio(120, 18), 1)
+        self.assertAlmostEqual(ratio(120, 28), 0.92)
+        self.assertAlmostEqual(ratio(120, 100), 0.84)
+        self.assertEqual(ratio(120, 28), ratio(60, 14))
+        self.assertEqual(ratio(15, 9), ratio(45, 9))
+        self.assertAlmostEqual(expert_adjustment("EXT", 10.2, 120, 40)[0], 0.92)
+
+    def test_more_room_for_accompaniment_at_the_top_without_extra_heads(self):
+        self.assertEqual(expert_adjustment("EXT", 10, 120, 50), (0.84, 0.25, 0.07))
+        ratio, cost, boost = expert_adjustment("EXT", 10.5, 120, 50)
+        self.assertEqual(ratio, 1)
+        self.assertAlmostEqual(cost, -0.4)
+        self.assertAlmostEqual(boost, 0.05)
+        self.assertEqual(expert_adjustment("EXT", 10.9, 120, 50), (1, -1, 0.125))
+
+    def test_continuous_at_the_grade_knots(self):
+        for level in (9.6, 10.0, 10.4, 10.65):
+            sides = [expert_adjustment("EXT", level + delta, 120, 35) for delta in (-1e-6, 1e-6)]
+            np.testing.assert_allclose(*sides, atol=1e-5)
 
 
 if __name__ == "__main__":

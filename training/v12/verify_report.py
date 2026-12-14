@@ -20,6 +20,54 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def check_distances(rows, reference, totals, gaps):
+    """Validate grade errors in a full study or a compact repeat."""
+    check(rows.keys() == reference.keys(), "different grade bands")
+    count = sum(row["charts"] for row in reference.values())
+    summed = dict.fromkeys(gaps, 0)
+    errors = dict.fromkeys(gaps, 0)
+    for name, row in rows.items():
+        source = reference[name]
+        n = source["charts"]
+        official = source["official"]["mean"]
+        check(
+            all(key in row and row[key].keys() == gaps.keys() for key in ("mean", "gap", "paired_mae")),
+            "missing grade error metrics",
+        )
+        for k, avg in row["mean"].items():
+            gap, paired = row["gap"][k], row["paired_mae"][k]
+            for value in (avg, gap, paired):
+                check(
+                    type(value) in (int, float)
+                    and math.isfinite(value)
+                    and value >= 0
+                    and abs(value * n - round(value * n)) <= 0.0000051 * n,
+                    "invalid grade value",
+                )
+            # All three sums are integers. The optimal one-dimensional
+            # matching is at least as good as keeping the musical pairs.
+            a, b = round(avg * n), round(official[k] * n)
+            d, e = round(gap * n), round(paired * n)
+            check(abs(a - b) <= d <= e <= a + b, "inconsistent grade errors")
+            check((a - b - d) % 2 == (a - b - e) % 2 == 0, "invalid absolute differences")
+            check(n != 1 or d == e == abs(a - b), "unpaired singleton")
+            summed[k] += a
+            errors[k] += d
+    for k in gaps:
+        check(round(totals[k] * count) == summed[k], "incorrect grade total")
+        check(round(errors[k] / count, 5) == gaps[k], "incorrect weighted grade gap")
+
+
+def distances(study):
+    compact = {}
+    for band, row in study["bands"].items():
+        check("gap" in row and "paired_mae" in row, "missing grade errors")
+        compact[band] = dict(
+            mean=row["generated"]["mean"], gap=row["gap"], paired_mae=row["paired_mae"]
+        )
+    return compact
+
+
 def check_study(study):
     """Check recomposition across bands, including medians and technique incidence."""
     count = study["overall"]["charts"]
@@ -63,6 +111,8 @@ def check_study(study):
             for row in groups.values()
         )
         check(math.isfinite(gap) and gap + 0.00002 >= bound / count, "impossible gap for " + k)
+    if any("gap" in row or "paired_mae" in row for row in groups.values()):
+        check_distances(distances(study), groups, study["overall"]["generated"]["mean"], metrics)
 
 
 def grade_csv(previous, current):
@@ -71,13 +121,18 @@ def grade_csv(previous, current):
     writer = csv.writer(target, lineterminator="\n")
     names = ("previous", "generated", "official")
     modes = ("mean", "median", "present")
-    writer.writerow(["slot", "grade", "charts", "metric", *(n + "_" + m for m in modes for n in names)])
+    detailed = "gap" in next(iter(current["bands"].values()))
+    errors = ("gap", "paired_mae") if detailed else ()
+    columns = [n + "_" + m for m in modes for n in names]
+    columns += [n + "_" + m for m in errors for n in names[:2]]
+    writer.writerow(["slot", "grade", "charts", "metric", *columns])
     for grade, row in current["bands"].items():
         before = previous["bands"][grade]
         check(before["official"] == row["official"] and before["charts"] == row["charts"], grade)
         triples = (before["generated"], row["generated"], row["official"])
         for k in current["within_grade_gap"]:
             values = [item[mode].get(k, "") for mode in modes for item in triples]
+            values += [item.get(field, {}).get(k, "") for field in errors for item in (before, row)]
             writer.writerow([*grade.split(), row["charts"], k, *values])
     return target.getvalue()
 
@@ -188,6 +243,9 @@ def check_composition(study, data):
     check(set(sections) == {*SLOTS, "all"}, "composition slots")
     total_fields = sections["all"].keys()
     for slot, values in sections.items():
+        bands = [
+            row for name, row in study["bands"].items() if slot == "all" or name.startswith(slot + " ")
+        ]
         check(values.keys() == total_fields, "incomplete paired metrics")
         check(("activity" in values) == ("during_rank" in values), "incomplete accompaniment data")
         ref = study["overall"] if slot == "all" else study["slots"][slot]
@@ -242,6 +300,9 @@ def check_composition(study, data):
         )
         for key, value in values["mae"].items():
             check(math.isfinite(value) and value >= 0, "invalid song-level error")
+            if "paired_mae" in bands[0]:
+                total_error = sum(round(b["paired_mae"][key] * b["charts"]) for b in bands)
+                check(round(total_error / n, 5) == value, "incorrect grade pairing " + key)
             if slot == "all":
                 check(value + 0.00002 >= study["within_grade_gap"][key], "invalid paired gap")
     total = sections["all"]
@@ -261,12 +322,15 @@ def check_composition(study, data):
 def seed_row(study):
     """Keep all metrics, without repeating reference distributions for each seed."""
     row = study["overall"]["generated"]
-    return dict(
+    result = dict(
         seed=study["seed"],
         mean=row["mean"],
         present=row["present"],
         within_grade_gap=study["within_grade_gap"],
     )
+    if "gap" in next(iter(study["bands"].values())):
+        result["bands"] = distances(study)
+    return result
 
 
 def check_seeds(study, repeated):
@@ -279,6 +343,7 @@ def check_seeds(study, repeated):
     check(len({row["seed"] for row in samples}) == len(samples), "duplicate seed")
     for row in samples:
         check(type(row["seed"]) is int and row["seed"] >= 0, "invalid seed")
+        check(row.keys() == samples[0].keys(), "different seed fields")
         for key in ("mean", "present", "within_grade_gap"):
             check(row[key].keys() == samples[0][key].keys(), "seed metrics differ")
             check(all(math.isfinite(v) and v >= 0 for v in row[key].values()), "invalid seed metric")
@@ -289,6 +354,8 @@ def check_seeds(study, repeated):
         for key, gap in row["within_grade_gap"].items():
             lower = abs(row["mean"][key] - study["overall"]["official"]["mean"][key])
             check(gap + 0.00002 >= lower, "inconsistent seed gap")
+        if "bands" in row:
+            check_distances(row["bands"], study["bands"], row["mean"], row["within_grade_gap"])
 
 
 def combine_seeds(studies):
@@ -333,6 +400,15 @@ def verify(root=ROOT):
         current = read(folder / "study.json")
         check(current["version"] == folder.name, "version mismatch")
         check_study(current)
+        if int(folder.suffix[1:]) >= 5:
+            replay = read(folder / "previous-study.json")
+            check_extension(previous, replay, "study")
+            check_study(replay)
+            check("gap" in next(iter(replay["bands"].values())), "missing earlier grade gaps")
+            check("gap" in next(iter(current["bands"].values())), "missing grade gaps")
+            for name in ("stability.json", "benchmark.json"):
+                check((folder / name).is_file(), "missing " + name)
+            previous = replay
         if int(folder.suffix[1:]) >= 4:
             for prefix in ("", "previous-"):
                 figures = read(folder / (prefix + "figures.json"))

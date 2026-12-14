@@ -1,6 +1,6 @@
 """Hold-aware generator. Shares the frozen v1.1 inference weights."""
 
-VERSION = "v1.2.4"
+VERSION = "v1.2.5"
 # At 300 ticks/s, reserve the releasing hand for an additional 40 ms.
 # This is a design margin, independent of the game's judgement window.
 GRACE = 12

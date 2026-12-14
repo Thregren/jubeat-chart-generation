@@ -1,13 +1,13 @@
-# jubeat v1.2.4 谱面生成
+# jubeat v1.2.5 谱面生成
 
-[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.4) · [研究报告](../results/v12/v1.2.4/report.md) · [分级数据](../results/v12/v1.2.4/grades.csv)
+[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.5) · [研究报告](../results/v12/v1.2.5/report.md) · [分级数据](../results/v12/v1.2.5/grades.csv)
 
 ## 安装与生成
 
 从空目录开始。已检出对应版本源码时只需下载并校验推理权重，解压到包含 `training/` 的项目根目录。现有 v1.1 权重通过下面的文件清单校验后可以直接沿用。研究检查点用于复现，不参与新曲生成。
 
 ```bash
-version=v1.2.4
+version=v1.2.5
 base=https://github.com/Thregren/jubeat-chart-generation/releases/download/$version
 curl -fLO "$base/SHA256SUMS.txt" &&
   curl -fLO "$base/Jubeat-Algorithms-$version.zip" &&
@@ -64,7 +64,11 @@ python -B -m v12.generate "/path/to/music.wav" "../new-set" --track both
 
 同一级的谱面有时把长音放在休止处，有时需要另一只手继续打节奏。生成器先看一遍原始模型最看好的长押起点，只在合法收尾中按概率计算每根长押可能覆盖几次新起音。离松手不超过 10 毫秒的交接不计入。多个候选可能覆盖同一个时点，实际工作量在成谱后另算。
 
-对 BSC 和 ADV，用每两分钟和每根候选的起音量调整跨过下一次起音的代价。证据偏弱时，优先在下一次起音之前或同时松手。证据偏强时，允许跨过下一次起音，仍受同级负担与手位限制。短于 45 秒的片段按 45 秒折算，防止几个起音把估计拉得过高。3 级及以下和 EXT 沿用原有的分级收尾代价。这个步骤不增删起音，也不改变合法收尾的位置。
+对 3 级以上的 BSC 和 ADV，用每两分钟和每根候选的起音量调整跨过下一次起音的代价。证据偏弱时，优先在下一次起音之前或同时松手。证据偏强时，允许跨过下一次起音，仍受同级负担与手位限制。3 级及以下沿用原有的分级收尾代价。
+
+高等级 EXT 单独考虑长押密度。9.6 到 10.4 之间，在 10.0 附近最容易出现密集长押。预估每两分钟至多 18 组时保留组数预算，18～38 组逐步收紧，最多减少 16%。这段等级轻微提高跨过下一个起音的代价，同时允许在空隙里延音。超过 10.4 后保留组数预算，逐渐放宽长押中继续演奏的限制，至 10.65 后不再放宽。等级间连续过渡，原有的乐句、手位和快速接键检查仍然生效。
+
+以上密度均将短于 45 秒的片段按 45 秒折算。调整发生在选长押乐句之前，不移动起音或合法收尾位置。诊断字段 `grade_budget_factor` 是组数预算乘数，`grade_tail_shift` 是时长评分增量，`accompaniment_shift` 是跨过后续起音的代价变化。最终选了几根、覆盖多少起音仍看成谱。
 
 ## 长押乐句
 
@@ -120,6 +124,8 @@ python -B -m v12.composition --candidates 3 --seed 1412
 
 从 v1.2.3 起，`figures.json` 还报告长押下连续双押的形状和分手。按照相同方法执行 `PYTHONPATH="/previous-source/training:." python -B -P v12/figures.py` 可复算 `previous-figures.json`。
 
+从 v1.2.5 起，`study.json` 保存每档每级的分布差和逐曲误差。执行 `PYTHONPATH="/previous-source/training:." python -B -P v12/study.py` 可用相同口径复算 `previous-study.json`。分布差只比较各自排好序的值，逐曲误差保留歌曲之间的对应关系。
+
 从 v1.2.1 起，`stability.json` 用三个种子复核同一批开发曲。以下命令在临时目录写入本地汇总文件。每次都是 144 张，三次包含相同的歌曲。
 
 ```bash
@@ -151,6 +157,7 @@ python -B v12/verify_report.py --combine-seeds "$out/1412.json" "$out/2718.json"
 | `rapid_allowance`、`rapid_excess` | 候选评分中按住手快速接键的容许量和超出次数 |
 | `recovered_attacks`、`chord_reduction` | 补拍新增的单点时刻数、按等级和风格收敛同押时去掉的额外键数 |
 | `expected_groups`、`effective_heads`、`target_groups` | 等级先验给出的长押组数、模型概率的有效起音数、音乐调整后的目标组数 |
+| `grade_budget_factor`、`grade_tail_shift` | 按等级与长押密度调整的组数预算乘数，以及长押时长倾向的评分增量 |
 | `expected_accompaniment`、`accompaniment_shift` | 长押候选可能覆盖的起音次数之和，以及跨过下一次起音的额外代价。正值偏向提早收尾，负值偏向保留伴奏 |
 | `measured_phrases`、`half_beat_phrases` | 按键分配前选中的等间隔乐句数，其中每半拍一步的乐句数 |
 | `phrase_heads`、`additional_groups` | 这些乐句总计建议的长押起点数，以及为此增加的组数目标。成谱中的数量由时间和手位约束决定 |

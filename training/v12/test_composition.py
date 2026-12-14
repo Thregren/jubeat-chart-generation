@@ -7,6 +7,8 @@ from core import SLOTS
 
 from v11.test_v11 import chart
 from v12.composition import accompaniment, alignment, correlation, spread, summarize, sustained
+from v12.study import compare, measure
+from v12.verify_report import check_composition
 
 
 class CompositionTests(unittest.TestCase):
@@ -71,6 +73,18 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(row["group_rank"], -1)
         self.assertEqual(output["suite_rank"]["generated"]["BSC_EXT"], 1)
         self.assertEqual(output["by_slot"]["all"]["charts"], 6)
+
+    def test_independent_paired_summary_must_match_the_grade_totals(self):
+        opts = dict(version="example", seed=1412, candidates=3)
+        generated = {(3 - song, slot): c for (song, slot), c in self.suites.items()}
+        paired = dict(**opts, **summarize(generated, self.suites))
+        data = [(measure(c), measure(self.suites[k])) for k, c in generated.items()]
+        study = dict(**opts, **compare(data))
+        check_composition(study, paired)
+        first = next(iter(study["bands"].values()))
+        first["paired_mae"]["groups"] = 0
+        with self.assertRaisesRegex(ValueError, "grade pairing"):
+            check_composition(study, paired)
 
     def test_reject_unpaired_or_incompatible_data(self):
         samples = deepcopy(self.suites)

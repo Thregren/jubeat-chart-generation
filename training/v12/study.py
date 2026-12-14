@@ -114,10 +114,17 @@ def compare(pairs):
     gaps = Counter()
     for slot, band in sorted(buckets, key=band_order):
         items = buckets[slot, band]
-        result[f"{slot} {band}"] = stats(items)
+        row = stats(items)
+        result[f"{slot} {band}"] = row
+        row.update(gap={}, paired_mae={})
         for k in metrics:
+            # Keep the original pairing before sorting. A distribution can
+            # match perfectly while the hard passage goes to the wrong song.
+            row["paired_mae"][k] = round(mean(abs(a[k] - b[k]) for a, b in items), 5)
             a, b = (sorted(p[i][k] for p in items) for i in range(2))
-            gaps[k] += sum(abs(x - y) for x, y in zip(a, b, strict=True))
+            total = sum(abs(x - y) for x, y in zip(a, b, strict=True))
+            row["gap"][k] = round(total / len(items), 5)
+            gaps[k] += total
     slots = {
         s: stats([p for p in pairs if p[0]["slot"] == s])
         for s in SLOTS

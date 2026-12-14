@@ -30,7 +30,7 @@ def preference(slot, level, expected, seconds, groups, cost):
     The unfiltered candidate rate is higher than the realized workload.
     Use separate centers for that rate and for attacks per candidate.
     Only BSC and ADV have frequent completely quiet arrangements in
-    the fitting set. EXT keeps its original grade and voice policy.
+    the fitting set. Upper EXT uses a separate density curve below.
     """
     if slot == "EXT" or level <= 3 or groups <= 0:
         return float(cost)
@@ -47,3 +47,20 @@ def preference(slot, level, expected, seconds, groups, cost):
     # because the grade and hand solvers still have to place the new work.
     delta = (5.0 * max(-signal, 0) - 1.4 * max(signal, 0)) * min(1.0, level - 3)
     return float(max(0.25, cost + delta))
+
+
+def expert_adjustment(slot, level, seconds, groups):
+    """Return the budget factor, crossing cost delta and duration boost.
+
+    Around EXT 10 the grade prior can select too many heads in a dense
+    arrangement. Leave sparse material alone and spend some of the saved
+    budget on longer rests. Above 10.4 the underlying crossing penalty has
+    already saturated. Allow more accompaniment without adding heads.
+    """
+    if slot != "EXT" or level <= 9.6:
+        return 1.0, 0.0, 0.0
+    middle = max(0.0, min((level - 9.6) / (10.0 - 9.6), (10.4 - level) / (10.4 - 10.0)))
+    high = min(1.0, max(0.0, (level - 10.4) / (10.65 - 10.4)))
+    rate = groups * 120.0 / max(45.0, seconds)
+    dense = min(1.0, max(0.0, (rate - 18.0) / 20.0))
+    return 1 - 0.16 * middle * dense, 0.25 * middle - high, 0.07 * middle + 0.125 * high

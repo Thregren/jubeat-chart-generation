@@ -4,7 +4,13 @@ import unittest
 from copy import deepcopy
 
 from v12.study import GESTURES, LOAD, compare
-from v12.verify_report import check_extension, check_study, grade_csv
+from v12.verify_report import (
+    check_extension,
+    check_seeds,
+    check_study,
+    combine_seeds,
+    grade_csv,
+)
 
 
 def sample():
@@ -44,6 +50,69 @@ class StudyIntegrityTests(unittest.TestCase):
         table = grade_csv(pair, pair)
         self.assertEqual(len(table.splitlines()), 1 + 3 * len(pair["within_grade_gap"]))
         self.assertIn("EXT,10.0–10.4,2,during,0.5,0.5,1.5", table)
+        self.assertTrue(
+            table.splitlines()[0].endswith(
+                "previous_gap,generated_gap,previous_paired_mae,generated_paired_mae"
+            )
+        )
+
+    def test_rank_matching_can_be_perfect_for_the_wrong_songs(self):
+        pairs = []
+        for slot, level in (("BSC", 4), ("ADV", 7), ("EXT", 10.2)):
+            for i in (0, 1):
+                a = dict.fromkeys((*LOAD, *GESTURES, "variety", "long_variety"), 0)
+                a.update(slot=slot, level=level, groups=1, holds=1, during=i)
+                pairs.append((a, dict(a, during=1 - i)))
+        data = dict(version="test", seed=1, candidates=3, **compare(pairs))
+        check_study(data)
+        self.assertEqual(data["within_grade_gap"]["during"], 0)
+        for row in data["bands"].values():
+            self.assertEqual(row["gap"]["during"], 0)
+            self.assertEqual(row["paired_mae"]["during"], 1)
+
+    def test_older_tables_keep_their_original_columns(self):
+        current = sample()
+        old = deepcopy(current)
+        for row in old["bands"].values():
+            del row["gap"], row["paired_mae"]
+        check_extension(old, current)
+        check_study(old)
+        self.assertNotIn("previous_gap", grade_csv(old, old))
+        self.assertIn("previous_gap", grade_csv(old, current))
+
+    def test_grade_measurements_must_be_possible_integer_totals(self):
+        for field, value in (
+            ("gap", -1),
+            ("gap", 0.4),
+            ("paired_mae", 0.5),
+            ("paired_mae", 1.5),
+            ("paired_mae", 3),
+            ("paired_mae", True),
+            ("gap", None),
+            ("paired_mae", float("inf")),
+        ):
+            with self.subTest(field=field, value=value):
+                data = sample()
+                data["bands"]["ADV 7"][field]["during"] = value
+                with self.assertRaises(ValueError):
+                    check_study(data)
+        incomplete = sample()
+        del incomplete["bands"]["BSC 4"]["gap"]
+        with self.assertRaisesRegex(ValueError, "missing grade"):
+            check_study(incomplete)
+
+    def test_repeated_measurements_validate_per_grade_and_pooled_errors(self):
+        study = sample()
+        series = combine_seeds([study, dict(sample(), seed=789)])
+        row = series["runs"][1]
+        self.assertEqual(row["bands"]["ADV 7"]["paired_mae"]["during"], 1)
+        row["within_grade_gap"]["during"] = 1.25
+        with self.assertRaisesRegex(ValueError, "weighted grade gap"):
+            check_seeds(study, series)
+        row["within_grade_gap"]["during"] = 1
+        del row["bands"]["ADV 7"]
+        with self.assertRaisesRegex(ValueError, "grade bands"):
+            check_seeds(study, series)
 
     def test_changed_reference_is_not_a_comparison(self):
         old = sample()

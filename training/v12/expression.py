@@ -8,7 +8,7 @@ from scipy.special import expit, logsumexp, softmax
 from core import SLOTS
 
 from v11.hold_features import BEATS
-from v12.accompaniment import potential, preference
+from v12.accompaniment import expert_adjustment, potential, preference
 from v12.curve import release_policy
 from v12.resolution import coordinate
 from v12.sequences import HALF, emphasize, select
@@ -65,7 +65,11 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
         # Let plan_holds explain the absence of legal intervals.
         return h, d, settings
     scale, effective = group_budget(expit(h[eligible, 0]), expected)
-    groups = min(max(1, round(expected * scale)), max(1, len(t) // 3))
+    limit = max(1, len(t) // 3)
+    initial = min(max(1, round(expected * scale)), limit)
+    factor, crossing, duration_shift = expert_adjustment(SLOTS[s], level, seconds, initial)
+    scale *= factor
+    groups = min(max(1, round(expected * scale)), limit)
     ahead = np.diff(np.r_[t, end]) / period
     spacing = settings["space"] * np.clip(np.log2(ahead + 0.016), -2, 2.8)
     rank = h[:, 0] + spacing
@@ -87,6 +91,7 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
     length = float((duration @ BEATS).mean() * period / 300)
     boost = (
         settings["tail_boost"]
+        + duration_shift
         + (-0.20, 0.15, -0.03)[s]
         + 0.40 * np.clip(-np.log2(scale), -1, 1)
         + 0.50 * np.clip(np.log2(length / typical), -1, 1)
@@ -111,11 +116,14 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
     # Measure the original prediction. The newly emphasized notes must
     # not act as extra evidence for their own accompaniment.
     activity = potential(t, h[:, 0], d, ends, valid, groups + extra)
-    cost = preference(SLOTS[s], level, activity, seconds, groups + extra, settings["crush_cost"])
+    base_cost = max(0.25, settings["crush_cost"] + crossing)
+    cost = preference(SLOTS[s], level, activity, seconds, groups + extra, base_cost)
     details[s] = dict(
         expected_groups=round(float(expected), 2),
         effective_heads=round(effective, 2),
         target_groups=groups + extra,
+        grade_budget_factor=round(float(factor), 4),
+        grade_tail_shift=round(float(duration_shift), 4),
         expected_accompaniment=round(activity, 3),
         accompaniment_shift=round(float(cost - settings["crush_cost"]), 3),
         measured_phrases=len(parts),
