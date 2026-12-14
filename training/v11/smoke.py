@@ -40,9 +40,9 @@ def waveform(path):
     wavfile.write(path, sr, (x * 13500).astype("int16"))
 
 
-def verify_set(folder, digest, track):
+def verify_set(folder, digest, track, version=VERSION):
     m = json.loads((folder / "set.json").read_text())
-    if m["version"] != VERSION or m["audio_sha256"] != digest or m["track"] != track:
+    if m["version"] != version or m["audio_sha256"] != digest or m["track"] != track:
         raise ValueError("wrong input")
     result = []
     for s, c, detail in zip(SLOTS, m["charts"], m["motion_details"], strict=True):

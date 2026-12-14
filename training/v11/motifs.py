@@ -5,11 +5,11 @@ import numpy as np
 from core import SEED, TAGS
 
 from geometry import D4, SMALL, SOURCE_STENCILS
-from phrase_control import TEMPLATES, feasible, gesture
+from phrase_control import TEMPLATES, gesture
 from v11.accents import EXPLICIT, draw_extra, restrict
 from v11.phrases import answers, select
 from v11.style import prior
-from v11.texture import vary
+from v11.texture import feasible, vary
 
 # Size, number of panels per attack, largest interval, auxiliary prediction.
 BANK = {k: (m, k2, dt, k) for k, (m, k2, dt) in TEMPLATES.items()}
@@ -174,6 +174,8 @@ def eligible(plan, k, h, free, key, explicit):
     window = roll(k, m)
     damage = abs(window - count).sum(1)
     ok = roll(free & (h == 0), m).all(1)
+    if "hand_room" in plan:
+        ok &= roll(np.asarray(plan["hand_room"]) >= count, m).all(1)
     if not explicit:
         # Preserve dense multi-panel accents. Moving some doubles between
         # adjacent passages is allowed if the new envelope is feasible.
@@ -241,6 +243,7 @@ def draft(plan, k, free, h, settings, rng, request=None):
         explicit = request == key
         goals = settings[key] if key in BANK else (0.0, 0.0)
         avg = goals[0] * n / 1000 * SCALE.get(key, 0.0)
+        avg *= plan.get("motif_gain", {}).get(key, 1.0)
         if explicit:
             want = 1
         elif budget < m or avg <= 0:
@@ -322,7 +325,7 @@ def adjacent(plan, k, h, frozen, rng):
         k[:] = test
 
 
-def decorate(plan, request=None, seed=SEED):
+def decorate(plan, request=None, seed=SEED, reinforce=None):
     rng = np.random.default_rng([seed, plan.get("noise_id", plan["id"]), plan.get("candidate", 0), 71])
     settings = prior(plan)
     k = np.array(plan["counts"], int)
@@ -334,7 +337,10 @@ def decorate(plan, request=None, seed=SEED):
     if request:
         free[:] = True
     hits = draft(plan, k, free, h, settings, rng, request=request)
-    adjacent(plan, k, h, ~free, rng)
+    if reinforce is None:
+        adjacent(plan, k, h, ~free, rng)
+    else:
+        plan = dict(plan, grouped_accents=reinforce(plan, k, h, ~free, settings))
     accepted = []
     for i, j, n, sim in pairs:
         if request and not free[j : j + n].all():

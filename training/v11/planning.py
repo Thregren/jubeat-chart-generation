@@ -17,13 +17,31 @@ RELEASE_POLICY = dict(
 )
 
 
-def plan_suite(pred, ctx, x, flux, levels, track, uid, max_tick, seed=SEED, models=None, policy=None):
+def plan_suite(
+    pred,
+    ctx,
+    x,
+    flux,
+    levels,
+    track,
+    uid,
+    max_tick,
+    seed=SEED,
+    models=None,
+    policy=None,
+    balance=None,
+    scheduler=None,
+):
     if track not in ("tap", "hold") or len(levels) != 3 or not all(1 <= v <= 10.9 for v in levels):
         raise ValueError("invalid track or difficulty range")
     if np.any(np.diff(levels) < 0):
         raise ValueError("unordered levels")
     grid = improve_grid(pred, flux)
-    frames, times = schedule(pred, x, grid, track, levels, max_tick)
+    if scheduler is None:
+        frames, times = schedule(pred, x, grid, track, levels, max_tick)
+        revisions = {}
+    else:
+        frames, times, revisions = scheduler(pred, x, flux, grid, track, levels, max_tick)
     plans = []
     traces = [{}, {}, {}]
     for s, slot in enumerate(SLOTS):
@@ -31,8 +49,11 @@ def plan_suite(pred, ctx, x, flux, levels, track, uid, max_tick, seed=SEED, mode
         ff, t = frames[s], times[s]
         pr = profile(track, slot, float(levels[s]))
         k = choose_sizes(pred[s, ff], pr["counts"], levels[s], rng)
+        if s in revisions:
+            ff, t, k, pickups = revisions[s](k)
         releases = [[] for _ in t]
         if track == "hold":
+            settings = policy(slot, float(levels[s])) if callable(policy) else policy
             releases = infer(
                 t,
                 ff,
@@ -47,7 +68,7 @@ def plan_suite(pred, ctx, x, flux, levels, track, uid, max_tick, seed=SEED, mode
                 rng,
                 models,
                 trace=traces[s],
-                **(RELEASE_POLICY if policy is None else policy),
+                **(RELEASE_POLICY if settings is None else settings),
             )
         time, counts, ends, keep = budget_capacity(t, k, releases)
         if not time or (track == "hold") != any(ends):
@@ -70,7 +91,13 @@ def plan_suite(pred, ctx, x, flux, levels, track, uid, max_tick, seed=SEED, mode
         )
         if ctx is not None:
             item["context"] = ctx[s, ids].astype("f")
+        if s in revisions:
+            if len(time) != len(t):
+                raise ValueError("a timing repair displaced another attack")
+            item["pickups"] = pickups
         plans.append(item)
     if track == "hold":
         align(plans, traces, 0.25)
+        if balance is not None:
+            plans = [balance(p, trace) for p, trace in zip(plans, traces, strict=True)]
     return plans

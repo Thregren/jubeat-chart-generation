@@ -2,6 +2,37 @@
 
 import numpy as np
 
+from phrase_control import feasible as base_feasible
+
+
+def feasible(plan, counts):
+    """Keep the optional hand budget through copies, replies and accents."""
+    if "hand_room" not in plan:
+        return base_feasible(plan, counts)
+    if not plan.get("requested") and any(counts[i] != 2 for i in plan.get("paired_accents", ())):
+        return False
+    if "chord_limits" in plan and any(
+        np.count_nonzero(counts >= size) > quota for size, quota in plan["chord_limits"].items()
+    ):
+        return False
+    if np.any(counts > plan["hand_room"]) or any(
+        len(row) > n for row, n in zip(plan["releases"], counts, strict=True)
+    ):
+        return False
+    return capacity(plan, counts).min() >= 0
+
+
+def capacity(plan, counts):
+    times = np.asarray(plan["times"])
+    extra = plan["release_grace"] + 1
+    expiry = np.repeat(times + 309, counts)
+    off = np.cumsum(counts) - counts
+    for j, row in enumerate(plan["releases"]):
+        for i, end in enumerate(row):
+            k = off[j] + i
+            expiry[k] = max(expiry[k], end + extra)
+    return 16 - counts.cumsum() + np.searchsorted(np.sort(expiry), times, side="right")
+
 
 def space(t, k, releases, cooldown=309):
     # Each existing head occupies its panel for the larger of its cooldown
@@ -28,7 +59,11 @@ def vary(plan, k, h):
     if not variant:
         return
     t = np.asarray(plan["times"])
-    budget = round(min(0.066 * len(t), 0.20 * int((k - 1).sum())))
+    budget = (
+        plan["accent_budgets"][variant - 1]
+        if "accent_budgets" in plan
+        else round(min(0.066 * len(t), 0.20 * int((k - 1).sum())))
+    )
     if not budget:
         return
     seed = plan.get("noise_id", plan["id"])
@@ -43,16 +78,30 @@ def vary(plan, k, h):
         + 0.21 * rng.gumbel(size=len(t))
     )
     if variant == 1:
-        ix = np.flatnonzero((h == 0) & (k == 2))
+        removable = (h == 0) & (k == 2)
+        if plan.get("paired_accents") and not plan.get("requested"):
+            removable[plan["paired_accents"]] = False
+        if "accent_space" in plan:
+            # Preserve connected doubles as one rhythmic figure, even
+            # if the requested reduction exceeds the isolated accents.
+            chain = (np.diff(t) <= 95) & (k[:-1] >= 2) & (k[1:] >= 2)
+            removable &= ~(np.r_[False, chain] | np.r_[chain, False])
+        ix = np.flatnonzero(removable)
         changes = ix[np.argsort(strength[ix], kind="stable")[:budget]]
         k[changes] -= 1
         return
     ends = np.sort([u for rel in plan["releases"] for u in rel])
     held = h.cumsum() - np.searchsorted(ends, t, side="right")
     possible = (h == 0) & (k == 1) & (held <= 1)
+    if "accent_space" in plan:
+        possible &= plan["accent_space"]
     if plan["slot"] == "BSC":
         possible &= held == 0
-    slack = space(t, k, plan["releases"])
+    if "hand_room" in plan:
+        possible &= k < plan["hand_room"]
+        slack = capacity(plan, k)
+    else:
+        slack = space(t, k, plan["releases"])
     strength -= 0.7 * held + 0.25 * np.maximum(0, 5 - slack)
     ix = np.flatnonzero(possible)
     for i in ix[np.argsort(-strength[ix], kind="stable")]:

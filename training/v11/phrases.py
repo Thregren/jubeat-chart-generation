@@ -174,7 +174,7 @@ def bar_links(plan, x):
 
 
 def answers(plan, settings, k, free, pairs, rng):
-    from phrase_control import feasible
+    from v11.texture import feasible
 
     n = len(k)
     ban = ~free

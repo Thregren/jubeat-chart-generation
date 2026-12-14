@@ -4,7 +4,10 @@ import argparse
 import json
 import tempfile
 from collections import Counter
+from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
+from typing import Callable
 
 import torch
 
@@ -30,6 +33,20 @@ TRACKS = ("tap", "hold")
 CONTROLS = set(CONTROLLED) | LONG_CONTROLS
 
 
+@dataclass(frozen=True)
+class Pipeline:
+    """Optional policy hooks. The frozen v1.1 entry point needs no newer modules."""
+
+    version: str
+    balance: Callable
+    arrange: Callable
+    reinforce: Callable
+    steer: Callable
+    layout: Callable
+    verify: Callable
+    plan: Callable | None = None
+
+
 def requests(tokens):
     slots = {}
     for token in tokens:
@@ -50,15 +67,19 @@ def requests(tokens):
     return slots
 
 
-def optional_controls(plans, count, controls, seed, route):
+def optional_controls(plans, count, controls, seed, route, pipeline=None):
+    propose = decorate
+    if pipeline:
+        plans = [pipeline.arrange(dict(p, requested=controls.get(p["slot"]))) for p in plans]
+        propose = partial(decorate, reinforce=pipeline.reinforce)
     options = []
     for k in range(count):
         for p in plans:
             key = controls.get(p["slot"])
-            v = decorate(dict(p, candidate=k), request=key if key in CONTROLLED else None, seed=seed)
+            v = propose(dict(p, candidate=k), request=key if key in CONTROLLED else None, seed=seed)
             options.append(guide(v, key, seed) if key in LONG_CONTROLS else v)
-    charts, debug = batched(options, route, seed=seed)
-    rows = refine(options, charts)
+    charts, debug = batched(options, route, seed=seed, steer=pipeline.steer if pipeline else None)
+    rows = refine(options, charts, layout=pipeline.layout if pipeline else None)
     for p, r in zip(options, rows, strict=True):
         target = controls.get(p["slot"])
         if target:
@@ -69,9 +90,10 @@ def optional_controls(plans, count, controls, seed, route):
     return options, rows, debug
 
 
-def select_controls(plans, count, controls, seed, route, pred, x, strict):
+def select_controls(plans, count, controls, seed, route, pred, x, strict, pipeline=None):
     """Keep satisfied choices. A retry can only add candidates for missed hold requests."""
-    options, rows, debug = optional_controls(plans, count, controls, seed, route)
+    propose = partial(optional_controls, pipeline=pipeline) if pipeline else optional_controls
+    options, rows, debug = propose(plans, count, controls, seed, route)
     for row in rows:
         if strict and row["missing"]:
             row["cost"] += 1000
@@ -87,9 +109,11 @@ def select_controls(plans, count, controls, seed, route, pred, x, strict):
     changed = [p for p in prepare(plans, missing, pred, x) if "hold_intent" in p]
     if not changed:
         return options, rows, first, debug
+    if pipeline:
+        changed = [pipeline.balance(p) for p in changed]
     for p in changed:
         p.update(link_pool=links(p, x), bar_pool=bar_links(p, x))
-    extra, attempts, details = optional_controls(changed, count, controls, seed, route)
+    extra, attempts, details = propose(changed, count, controls, seed, route)
     debug = dict(Counter(debug) + Counter(details))
     debug["extra_candidates"] = len(extra)
     return *merge_choices(options, rows, first, extra, attempts), debug
@@ -144,6 +168,7 @@ def make_suite(
     device="cpu",
     strict=False,
     original_levels=False,
+    pipeline=None,
 ):
     if tr not in TRACKS or not 1 <= count <= 8 or seed < 0:
         raise ValueError("invalid suite request")
@@ -154,11 +179,17 @@ def make_suite(
     override = levels is not None
     levels = list(levels) if levels is not None else ranks[0]
     pred, ctx = listen(net, x, levels)
-    plans = plan_suite(pred, ctx, x, flux, levels, tr, int(digest[:7], 16), end, seed=seed)
+    character = describe(tr, stats, x)
+    args = pred, ctx, x, flux, levels, tr, int(digest[:7], 16), end
+    if pipeline and pipeline.plan:
+        plans = pipeline.plan(*args, seed=seed, character=character)
+        character["decision"] = plans[0].get("character_use", character["decision"])
+    else:
+        plans = plan_suite(*args, seed=seed, balance=pipeline.balance if pipeline else None)
     for p in plans:
         p.update(link_pool=links(p, x), bar_pool=bar_links(p, x))
     options, rows, indices, debug = select_controls(
-        plans, count, controls, seed, route, pred, x, strict
+        plans, count, controls, seed, route, pred, x, strict, pipeline=pipeline
     )
     selected = [options[i] for i in indices]
     picked = [rows[i] for i in indices]
@@ -181,6 +212,8 @@ def make_suite(
         actual = sorted((a, e) for a, _, e, _ in c["notes"] if e)
         if actual != expected:
             raise ValueError("release changed during routing")
+        if pipeline:
+            pipeline.verify(p, c)
     g = selected[0]["grid"]
     info = dict(
         audio_sha256=digest,
@@ -192,14 +225,14 @@ def make_suite(
         acoustic_regression=regression,
         suggested_levels=ranks,
         chosen_levels=levels,
-        audio_character=describe(tr, stats, x),
+        audio_character=character,
         movement_requests=controls,
         estimated_bpm=round(g["bpm"], 3),
         pulse_coherence=round(g["coherence"], 4),
         refined_grid=bool(g.get("refined", False)),
         motion_details=motions,
         decoder_all_candidates=debug,
-        version=VERSION,
+        version=pipeline.version if pipeline else VERSION,
         candidates=count,
         shared_holds=shared(selected) if tr == "hold" else None,
         accepted_by_playtest=False,
@@ -233,7 +266,7 @@ def generate(audio, output, track, **kwargs):
             save(
                 stage / "suites.json",
                 dict(
-                    version=VERSION,
+                    version=result["hold"]["version"],
                     audio_sha256=inputs[-1],
                     sets={tr: f"{tr}/set.json" for tr in TRACKS},
                 ),
@@ -244,7 +277,7 @@ def generate(audio, output, track, **kwargs):
     return result
 
 
-def main():
+def main(pipeline=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("audio", type=Path)
     cli.add_argument("output", type=Path)
@@ -288,6 +321,7 @@ def main():
             count=args.candidates,
             seed=args.seed,
             device=args.device,
+            pipeline=pipeline,
         )
     except (ValueError, FileExistsError) as ex:
         cli.error(str(ex))

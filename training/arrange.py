@@ -112,7 +112,7 @@ def pick_times(scores, n, min_gap, extra=None):
     return np.array(sorted(keep), int)
 
 
-def schedule(pred, x, grid, track, levels, max_tick):
+def schedule(pred, x, grid, track, levels, max_tick, *, basic_picker=None):
     """Given local learned probabilities and fit-only difficulty priors, choose shared anchors."""
     n = len(x)
     energy = uniform_filter1d(x[:, 124].astype("f"), 13)
@@ -145,7 +145,8 @@ def schedule(pred, x, grid, track, levels, max_tick):
         sc = 0.80 * score[s] + 0.20 * shared if s == 2 else score[s].copy()
         centers = frames[2] if s < 2 else None
         gap = max(2, int(round(10.5 - 0.76 * levels[s])))
-        ff = pick_times(sc, budget, gap, centers)
+        picker = basic_picker if s == 0 and basic_picker is not None else pick_times
+        ff = picker(sc, budget, gap, centers)
         if not len(ff):
             raise ValueError("empty timing plan")
         t = snap(ff * 6 + 3 * np.tanh(pred[s, ff, 2]), grid)

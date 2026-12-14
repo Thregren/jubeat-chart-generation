@@ -35,6 +35,7 @@ def schedule_hints(plans, values, initial, cooldown):
         # note whose end lands on the motif. Include such chords too.
         ends = np.repeat([max(r, default=-1) for r in p["releases"]], p["counts"])
         held = np.flatnonzero(ends >= 0)
+        ends[held] += p.get("release_grace", 0)
         for j, key in p.get("guide", {}).items():
             reserve[i, start(i, j) : j, key] = True
             if len(held):
@@ -77,7 +78,7 @@ def draw_roles(
 
 
 @torch.inference_mode()
-def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incremental=None):
+def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incremental=None, steer=None):
     if not options or model.training:
         raise ValueError("empty request or non-evaluation network")
     track = options[0]["track"]
@@ -92,6 +93,10 @@ def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incrementa
     creation, reserve, priority = schedule_hints(options, values, wanted, cooldown)
     is_guide = wanted >= 0
     slots = np.asarray([SLOTS.index(p["slot"]) for p in options])
+    side_bias = None
+    if steer is not None and all("side_bias" in p for p in options):
+        side_bias = np.asarray([p["side_bias"] for p in options])
+    margins = np.asarray([p.get("release_grace", -1) for p in options])[:, None]
     ids = np.arange(b)
     history = np.zeros((b, 3, 16), "f")
     partial = np.zeros((b, 16), "f")
@@ -118,7 +123,9 @@ def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incrementa
         age = t[:, None] - last
         # Require spare keys for the rest of the unordered chord. Avoid
         # striking a panel directly on its own release when alternatives exist.
-        strict = allowed(active | (age < cooldown), prev, k - r)
+        reserved = (deadline > 0) & (deadline + margins >= t[:, None])
+        busy = reserved | (age < cooldown)
+        strict = allowed(busy, prev, k - r)
         if (live & ~strict.any(1)).any():
             raise ValueError("insufficient cooldown capacity")
         pos = MEM + j % SPAN
@@ -155,7 +162,27 @@ def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incrementa
             scores[second] += 0.42 * OPPOSITE[prev[second]]
         # Choose the first panel such that *all* remaining presses can
         # still avoid future reservations in ascending panel order.
-        busy = active | (age < cooldown)
+        if steer is not None:
+            # At the second finger of a pure pair, the first finger already
+            # has the shared end. Expose its overlap with the next attack.
+            context = {}
+            if side_bias is not None:
+                context["side_bias"] = side_bias
+            if track == "hold" and j + 1 < m:
+                # A staggered solo head can share the existing anchor's hand
+                # if both must still be down when the next note arrives.
+                overlap_solo = (h == 1) & (k == 1) & active.any(1) & valid[:, j + 1]
+                if side_bias is not None and overlap_solo.any():
+                    common = np.zeros(b, dtype=int)
+                    for i in np.flatnonzero(overlap_solo):
+                        end = options[i]["releases"][frame[i]][0]
+                        common[i] = min(end, deadline[i].max()) - values[0, i, j + 1]
+                    context["common_gap"] = common
+                pair = second & (h == 2) & valid[:, j + 1]
+                if pair.any():
+                    overlap = pending[ids, prev] - values[0, :, j + 1]
+                    context["pair_gap"] = np.where(pair, overlap, 0)
+            steer(scores, age, reserved, partial, history[:, 0], slots, k, final, **context)
         chord = allowed(busy | priority[:, j], prev, k - r)
         chord = np.where(chord.any(1)[:, None], chord, strict)
         clear = allowed(busy | reserve[:, j], prev, k - r)

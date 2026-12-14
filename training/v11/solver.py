@@ -21,7 +21,7 @@ def proposals(plans, count, request=None, seed=SEED):
     ]
 
 
-def batched(options, route, seed=SEED, batch_size=56, callback=None):
+def batched(options, route, seed=SEED, batch_size=56, callback=None, steer=None):
     """Keep a stable per-song RNG even if batches are packed differently."""
     ordered = sorted(range(len(options)), key=lambda i: sum(options[i]["counts"]))
     output = [None] * len(ordered)
@@ -29,7 +29,7 @@ def batched(options, route, seed=SEED, batch_size=56, callback=None):
     for j in range(0, len(ordered), batch_size):
         ids = ordered[j : j + batch_size]
         batch = [options[i] for i in ids]
-        raw, summary = decode(batch, route, seed=seed)
+        raw, summary = decode(batch, route, seed=seed, steer=steer)
         diagnostics.update(summary)
         for i, notes in zip(ids, raw, strict=True):
             output[i] = result_chart(options[i], notes)
@@ -38,10 +38,10 @@ def batched(options, route, seed=SEED, batch_size=56, callback=None):
     return output, dict(diagnostics)
 
 
-def refine(options, raw, request=None):
+def refine(options, raw, request=None, layout=None):
     candidates = []
     for p, c in zip(options, raw, strict=True):
-        chart, checks = finish(c)
+        chart, checks = finish(c) if layout is None else layout(c, p)
         styles = metrics(chart, set())
         if checks["unresolved"] or checks["equal_release"]:
             checks["imperfect"] = True
@@ -69,6 +69,7 @@ def objective(p, row):
     # the soft style terms. The rating model cannot see reference charts.
     hard = (checks["unresolved"] + checks["equal_release"]) * 100
     risk = 0.032 * checks["reach"] + 0.048 * checks["hold_reach"] + 0.03 * checks.get("near_tip", 0)
+    risk += checks.get("motion_penalty", 0.0)
     expected = prior(p)
     repeats = row["stats"]["repeated8"] / max(row["stats"]["windows8"], 1)
     lack = max(0.0, expected["r8"] - repeats)
@@ -113,5 +114,5 @@ def choose(options, rows):
     groups = product(*(range(s, len(rows), 3) for s in range(3)))
     selection = list(min(groups, key=cost))
     if any(rows[i]["checks"].get("imperfect") for i in selection):
-        raise ValueError("unresolved static layout risk, try a different seed")
+        raise ValueError("unresolved layout risk, try a different seed")
     return selection

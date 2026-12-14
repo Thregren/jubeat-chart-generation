@@ -1,0 +1,105 @@
+# jubeat v1.2.0 谱面生成
+
+[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.0) · [研究报告](../results/v12/v1.2.0/report.md) · [分级数据](../results/v12/v1.2.0/grades.csv)
+
+## 安装与生成
+
+从空目录开始。已检出对应版本源码时只需下载并校验推理权重，解压到包含 `training/` 的项目根目录。现有 v1.1 权重通过下面的文件清单校验后可以直接沿用。研究检查点用于复现，不参与新曲生成。
+
+```bash
+version=v1.2.0
+base=https://github.com/Thregren/jubeat-chart-generation/releases/download/$version
+curl -fLO "$base/SHA256SUMS.txt" &&
+  curl -fLO "$base/Jubeat-Algorithms-$version.zip" &&
+  curl -fLO "$base/Jubeat-Weights-$version.zip" &&
+  grep -E '  Jubeat-(Algorithms|Weights)-.*[.]zip$' SHA256SUMS.txt | shasum -a 256 -c - &&
+  unzip -n "Jubeat-Algorithms-$version.zip" &&
+  unzip -n "Jubeat-Weights-$version.zip" -d "Jubeat-$version" &&
+  cd "Jubeat-$version" &&
+  shasum -a 256 -c training/results/v11/weights.sha256
+```
+
+以下命令在项目根目录执行。已在 Apple Silicon Mac、Python 3.13 和 CPU 推理下验证。系统需可直接调用 `ffmpeg`。首次安装需要联网。`get_transcriber.py` 从 PyPI 下载并核对 Spotify Basic Pitch 0.4.0 和 ONNX Runtime 所需的 wheel。装好后保留 `training/local/wheels` 和 `training/local/vendor`，即可离线生成。
+
+```bash
+python3.13 -m venv .venv-training
+.venv-training/bin/python -m pip install -r training/requirements.txt
+.venv-training/bin/python -B training/get_transcriber.py
+.venv-training/bin/python -m pip install --no-deps --no-index \
+  --target training/local/vendor --find-links training/local/wheels \
+  onnxruntime==1.23.2 flatbuffers==25.9.23 protobuf==6.33.2 \
+  coloredlogs==15.0.1 humanfriendly==10.0
+```
+
+激活环境后以自备音频生成。长押三档都会保留长押，普通三档不含长押。生成时无需原始曲库。请替换音频路径。
+
+```bash
+source .venv-training/bin/activate
+unset JUBEAT_V1_RUN
+cd training
+python -B -m v12.generate "/path/to/music.wav" "../new-set" --track both
+```
+
+输出目录须尚未存在。普通套用 `--track tap`，长押套用 `--track hold`。每套仍输出 BSC、ADV、EXT。保留 [v1.1 的手法、难度和种子参数](../v11/USAGE.md)。需要原生成策略时使用 `python -B -m v11.generate`。
+
+## 编排
+
+- **低等级选拍**　BSC 1～3 级优先选择间隔宽松的起音。候选数量不足、需要补入低置信度弱音时，逐步放宽间隔。此时尚未决定哪些键要长押。
+- **入门长押节奏**　对于 1～2 级的长押 BSC，若至少五个连续起音间隔规整且强弱交替明显，可以成组省略弱拍，留下重拍和首尾。整段无法按这个方式处理时保留原句。对短间隔的零散弱音，只有两侧仍有按键且不会拉出长空白时才留空。此步保护强起音和长押概率达到一半的候选，最多减少 15% 的候选起音。此后才分配长押。
+- **普通谱补拍**　6 级起，先检查整体拍速稳定性和模型预测的起音总量。再核对连续乐句和重新进入前的引子，结合音频瞬态、当前难度的起音预测、邻近时间的预测和前后节奏。重复出现的八分音空位优先留空。每次补完整短句，新增时点只允许单点。BSC、ADV、EXT 的补点上限分别按原起音数的 1.2%、6.4%、6% 取整。长押套不走这一步。
+- **同押**　自动编排时，低于 8 级最多四键同押，快速段把可选同押收紧到两键，已安排的长押起点优先。轻松曲 1～3 级可进一步限制为双押。6 级附近会按轻松曲的置信度减少弱重音上的同押，进入 7～8 级时逐步保留构成节奏声部的双押。用户明确指定的大图形可单独预留空间，仍受双手跨度、同键间隔及前后空隙限制。
+- **分级长押**　用 169 首拟合曲、507 张谱按 BSC、ADV、EXT 分别估计负担。每档按实际等级做局部加权统计，小数级在线性插值后参与编排。低于本档常见区间时逐渐过渡到下一档位的同级参数。只随源码分发汇总数据 `hold_curves.json`。长押时长与持续期间的起音数分开处理，允许安静处的延音，也给高难谱保留带旋律的长音。
+- **收尾和交接**　根据单根长押的内含起音、八秒窗口和多指并按情况选择收尾。模型也支持下一个长音起点时，允许把相邻两根接起来，既可以提早松手也可以延长。负担超出目标时优先在模型认可的时点中选较早的结尾，必要时把双长押中一指改为点按。始终保留每组的起音和至少一个长押。重排指定手法时会重新检查可用手位。
+- **长押中的双押**　只从编排原本提出的同押中选择。8 级起，若两个连续重音都有间隔和手位空间，且间隔吻合拍速，可成对保留。每个重音各占一个双押名额。
+
+## 排键和复核
+
+- **占手侧**　左两列和右两列用于估计常用手位。按住一侧时优先让对侧接键。双长押期间有其他起音时，优先把两指摆在同侧相邻格。松手当拍若还有普通点按，尝试由空闲侧接手，保留指定手法和复现乐句，并重算整段双手负担。
+- **占手时的快速接键**　沿可行分手路径，跟踪每一个持续中的长押。按住它的手在 200 毫秒内接第二次，或在 450 毫秒内接第三次，都会提高候选代价。每个时点至多记一次，同格新长押重新计数。各等级按参考范围和曲长给出容许量。超过参考范围时，可把未被保护的单点移到相邻格交给空闲手。只有分手路径证实占手动作减少，且整段姿势代价不增加，才接受换位。这些阈值供生成器比较候选，属于编排偏好。
+- **双手**　从按下到收尾，同一个长押归同一只手。收尾当拍和随后 12 tick 仍保留原手位。新键和仍占用的按键合计通常最多四格，BSC 在旧长押仍持续时最多三格。箭头端点不占手指。每手最多五格，手内任意两格的网格距离平方不超过 5。算法枚举分手方案，用动态规划检查整段，允许交叉和左右手越过中线。无解时尝试连同前后受影响的键一起换位。修复失败的候选不参与导出。
+- **普通谱**　高速段里孤立的弱拍双押可以和附近较宽松的重拍单点交换。轻伴奏候选会保留紧密相连的双押。五键及以上和弦要给进出手留时间。手法插入、乐句复用和最后验收都受同押上限约束。
+- **伴奏**　按谱面类型、难度和曲中起音数计算伴奏的疏密范围。参考同难度谱面的连续和弦比例，允许在八拍左右的范围内移动孤立双押，和附近的双押组成短句。这一步保留起音、和弦大小分布和总键数，避开指定的手法和持续中的长押。
+- **快速换位**　短时间内难以连续够到的键位会增加候选代价。如果相邻两拍相隔不超过 120 毫秒，修正器可以把未受保护的点按移到相邻格，前提是不会引入新的同格冲突，也能兼顾前后手位。指定手法和复现乐句不参与这一步。快速换位属于软约束。
+- **重复乐句**　用本曲的音频特征、相对时序和长押结构寻找复现位置。在添加装饰、复现和应答时重新检查可用手位与同格冷却。严格指定的手法须能从最终事件中检出。
+- **验收**　导出前复核时间、和弦大小、长押起止、箭头冲突、同键间隔、三档顺序和连续分手。生成器只使用输入音频、本地模型和已有统计。
+
+## 检查
+
+在 `training` 下运行。单元测试使用合成片段，不要求曲库或已训练权重。
+
+```bash
+python -B -m unittest discover -s v12 -t .
+python -B -m unittest discover -s v11 -t .
+python -B v12/verify_report.py
+```
+
+本地配好权重和音频依赖后，可运行 `python -B -m v12.smoke`。它在临时目录里合成音频、生成两套六张谱并重新读取导出的事件，检查三档顺序、指定手法和双手分配。完成后会自动清理临时文件。
+
+配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，后两条只把同曲官方三档等级作为难度输入。官方键位仅用于评估。各命令只向标准输出写汇总统计。具体口径见[本轮对照](RESULTS.md)。
+
+```bash
+python -B -m v12.benchmark --official --track hold
+python -B -m v12.benchmark --track both --candidates 3 --seed 1412
+python -B -m v12.benchmark --track hold --match-levels --candidates 3 --seed 1412
+python -B -m v12.study --candidates 3 --seed 1412
+```
+
+重建参考曲线需要配置好本地拟合集，在源码副本中运行 `python -B -m v12.collect`。这一步会重写本地 `v12/hold_curves.json`。日常生成直接读取随包附带的文件。
+
+在 `set.json` 的 `motion_details[].checks` 中可以查到下列统计。
+
+| 字段 | 含义 |
+| --- | --- |
+| `during`、`same_side`、`both_sides` | 长押持续中有新起音、该起音碰到占用侧、起音时两侧都被占用的时点数 |
+| `same_hand` | 求解得到的可行分手方案里，有手还按住旧键时又要接新键的时点数 |
+| `rapid_same_hand` | 同一只手持续按住同一个长押时，快速连续接键的时点数 |
+| `release_side`、`release_handoffs` | 收尾前后 10 毫秒内同侧接键的时点数，以及修正器移交空闲侧的次数 |
+| `pairs_with_work`、`same_side_pairs` | 两键均为长押且共同持续期间有新起音的组数，以及其中起点落在同一半区的组数 |
+| `peak_inside_keys`、`peak_same_side` | 任意八秒内持续期间的新键数峰值，以及单根长押期间同侧新起音次数峰值 |
+| `eased_groups`、`shorter_groups`、`mean_hold_ms` | 编排提前结束的长押组数、物理约束再次缩短的组数、长押平均毫秒数 |
+| `linked_doubles`、`shared_taps` | 同一持续键下相隔不超过 450 毫秒的连续两次纯双押，以及整段分手复核后由另一只手接走的单点数 |
+| `recovered_attacks`、`chord_reduction` | 补拍新增的单点时刻数、按等级和风格收敛同押时去掉的额外键数 |
+
+`set.json` 中的 `motion_details[].checks` 会记录 `path_faults`、`fast_travel`、`rapid_travel` 和编排改动。`grouped_accents` 统计重音编排时的移位次数，`soft_landings` 统计快速换位修正次数。需要复查录入事件时，`v12.hands.audit(notes)` 返回冲突时刻，或每个起音的左右手位掩码及代价。位 0 到 15 从左上至右下按行排列。时间单位为 1/300 秒。
+
+40 毫秒余量、跨度和快速移动代价都是生成策略参数。分手检查没有模拟具体指长、手腕姿势、遮挡或玩家习惯，也不依赖中途换手接管长押。通过检查仍需要真人试打，文件里的 `accepted_by_playtest` 保持为 `false`。
