@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "charts": 651,
+    "holds": 22809,
+    "phrases": 12450,
+    "included_holds": 22809,
+    "stable_common_all_penalties": 15,
+    "stable_possible_all_penalties": 26
+  },
+  "penalty": {
+    "3": {
+      "comparable_phrases": 12450,
+      "comparable_holds": 22809,
+      "improved_phrases": 89,
+      "swap_path": 74,
+      "swap_option": 58,
+      "union": 132
+    },
+    "6": {
+      "comparable_phrases": 12450,
+      "comparable_holds": 22809,
+      "improved_phrases": 38,
+      "swap_path": 27,
+      "swap_option": 25,
+      "union": 52
+    },
+    "9": {
+      "comparable_phrases": 12450,
+      "comparable_holds": 22809,
+      "improved_phrases": 20,
+      "swap_path": 16,
+      "swap_option": 10,
+      "union": 26
+    }
+  }
+}

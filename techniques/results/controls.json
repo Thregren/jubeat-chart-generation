@@ -1,0 +1,266 @@
+{
+  "n": 926,
+  "seed": 20261214,
+  "counts": {
+    "four_h": {
+      "actual": 3085,
+      "shuffled": [
+        56,
+        61,
+        54,
+        41
+      ],
+      "mean": 53
+    },
+    "four_v": {
+      "actual": 1286,
+      "shuffled": [
+        29,
+        27,
+        30,
+        23
+      ],
+      "mean": 27.25
+    },
+    "four_d": {
+      "actual": 498,
+      "shuffled": [
+        22,
+        23,
+        21,
+        27
+      ],
+      "mean": 23.25
+    },
+    "double_four": {
+      "actual": 327,
+      "shuffled": [
+        33,
+        18,
+        18,
+        32
+      ],
+      "mean": 25.25
+    },
+    "box_turn": {
+      "actual": 719,
+      "shuffled": [
+        395,
+        382,
+        362,
+        363
+      ],
+      "mean": 375.5
+    },
+    "ring8": {
+      "actual": 105,
+      "shuffled": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "mean": 1
+    },
+    "ring12": {
+      "actual": 89,
+      "shuffled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": 0
+    },
+    "lr_alt": {
+      "actual": 6205,
+      "shuffled": [
+        2615,
+        2611,
+        2619,
+        2596
+      ],
+      "mean": 2610.25
+    },
+    "scatter": {
+      "actual": 28249,
+      "shuffled": [
+        32665,
+        32378,
+        32478,
+        32545
+      ],
+      "mean": 32516.5
+    },
+    "point_run": {
+      "actual": 430,
+      "shuffled": [
+        16,
+        10,
+        4,
+        9
+      ],
+      "mean": 9.75
+    },
+    "point_alternate": {
+      "actual": 2215,
+      "shuffled": [
+        1547,
+        1467,
+        1465,
+        1486
+      ],
+      "mean": 1491.25
+    },
+    "mirror_alternate": {
+      "actual": 10426,
+      "shuffled": [
+        1967,
+        1913,
+        1965,
+        1980
+      ],
+      "mean": 1956.25
+    },
+    "side_rush": {
+      "actual": 1888,
+      "shuffled": [
+        2336,
+        2403,
+        2299,
+        2328
+      ],
+      "mean": 2341.5
+    },
+    "mix_side": {
+      "actual": 8509,
+      "shuffled": [
+        2380,
+        2288,
+        2332,
+        2331
+      ],
+      "mean": 2332.75
+    },
+    "mix_rail": {
+      "actual": 4997,
+      "shuffled": [
+        988,
+        941,
+        987,
+        979
+      ],
+      "mean": 973.75
+    },
+    "bar_reprise": {
+      "actual": 9420,
+      "shuffled": [
+        471,
+        487,
+        476,
+        475
+      ],
+      "mean": 477.25
+    },
+    "repeat_unit": {
+      "actual": 472,
+      "shuffled": [
+        43,
+        46,
+        32,
+        42
+      ],
+      "mean": 40.75
+    },
+    "all16": {
+      "actual": 5164,
+      "shuffled": [
+        977,
+        967,
+        986,
+        990
+      ],
+      "mean": 980
+    },
+    "two_lines": {
+      "actual": 1131,
+      "shuffled": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "mean": 0.25
+    },
+    "sweep_reverse": {
+      "actual": 231,
+      "shuffled": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "mean": 0.25
+    },
+    "parallel": {
+      "actual": 871,
+      "shuffled": [
+        206,
+        197,
+        185,
+        177
+      ],
+      "mean": 191.25
+    },
+    "mix_side_long": {
+      "actual": 2074,
+      "shuffled": [
+        138,
+        154,
+        156,
+        144
+      ],
+      "mean": 148
+    },
+    "mix_rail_long": {
+      "actual": 1238,
+      "shuffled": [
+        60,
+        60,
+        61,
+        60
+      ],
+      "mean": 60.25
+    },
+    "weave4": {
+      "actual": 616,
+      "shuffled": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "mean": 0.25
+    },
+    "chord_weave": {
+      "actual": 120,
+      "shuffled": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "mean": 0.25
+    },
+    "weave_chord": {
+      "actual": 231,
+      "shuffled": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "mean": 0.25
+    }
+  }
+}

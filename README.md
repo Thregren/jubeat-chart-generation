@@ -2,12 +2,19 @@
 
 研究如何从一首音乐生成一套 BSC、ADV、EXT 谱面，兼顾整套定级、特色手法与长押可玩性。目前处于算法选型阶段，尚未发布生成器或模型权重。
 
-**[阅读完整研究报告](research_20261214/README.md)** · [定级实验设计](research_20261214/design.md)
+**[特色手法研究](techniques/README.md)** · [下载离线图鉴](https://github.com/Thregren/jubeat-chart-generation/releases/download/v0.2.0/Jubeat-Atlas-v0.2.0.html) · [下载手法库与报告](https://github.com/Thregren/jubeat-chart-generation/releases/download/v0.2.0/Jubeat-Techniques-v0.2.0.zip) · [初版算法选型](research_20261214/README.md)
 
-## 研究产物
+## 特色手法库
+
+[v0.2.0](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v0.2.0) 以 1,143 套、3,429 张官方街机谱为分析样本，整理了 [200 条规则](techniques/results/catalog.csv)，其中 189 条有命中。另收录 [1,455 种跨曲复现的八起音句式](techniques/results/phrases.csv)和 [52 条换手复核记录](techniques/results/handoff_review.csv)。本轮未训练模型。
+
+下载公开版 HTML 后，在浏览器中打开即可搜索手法、对比三档覆盖和查找面板图形。若要识别自备的事件谱或重建逐谱图鉴，请参阅[复现方法](techniques/METHODS.md)。
+
+## 初版研究产物
 
 | 主题 | 数据与结果 |
 |---|---|
+| 定级实验设计 | [实验假设、分组和对照](research_20261214/design.md) |
 | 曲库与三档定级 | [曲库统计](research_20261214/inventory.json) · [按套分布](research_20261214/sets.json) · [事件分析](research_20261214/training_stats.json) |
 | 连续手法 | [重排对照](research_20261214/motifs.json) · [按键历史实验](research_20261214/continuation.json) · [规则与频次模型](research_20261214/pattern_results.json) |
 | 音频与难度 | [声学特征表](research_20261214/acoustic_features.jsonl) · [分组交叉验证](research_20261214/style_results.json) |
@@ -20,6 +27,8 @@
 
 ```sh
 python3 research_20261214/verify.py
+python3 -B techniques/verify.py
+python3 -B -m unittest discover -s techniques
 ```
 
 如需用随附的特征表复算定级对照，可在 Python 3.13 虚拟环境中执行以下命令。复算会更新 style_results.json。

@@ -1,0 +1,979 @@
+﻿套型,低档,高档,ID,手法,低档有,高档有,两档均有,至少一处同tick起始,低档不同起点数,两档相同起点数
+hold,ADV,EXT,abab_slow,两格慢速交替,0,0,0,0,0,0
+hold,ADV,EXT,adj_h,相邻横双押,217,217,217,201,7930,1247
+hold,ADV,EXT,adj_v,相邻竖双押,179,202,170,38,1823,99
+hold,ADV,EXT,all16,全盘十六连,69,96,58,41,806,182
+hold,ADV,EXT,arrow_opposite,等长反向箭头,118,149,99,63,511,112
+hold,ADV,EXT,arrow_parallel,平行同长箭头,161,163,137,88,871,261
+hold,ADV,EXT,bar_copy,相邻小节再现,50,63,34,22,132,45
+hold,ADV,EXT,bar_ends6,满行接两端双押,1,1,0,0,1,0
+hold,ADV,EXT,bar_mid6,满行接中间双押,0,4,0,0,0,0
+hold,ADV,EXT,bar_mirror,镜像变奏,193,155,147,74,919,166
+hold,ADV,EXT,bar_reprise,跨段复现,202,198,188,154,2089,973
+hold,ADV,EXT,bar_reroute,同节奏换位,216,216,216,215,5300,3264
+hold,ADV,EXT,bar_retime,同走位变时值,6,3,0,0,9,0
+hold,ADV,EXT,bar_rotate,旋转变奏,56,24,9,1,88,1
+hold,ADV,EXT,beat,四分连续型,173,141,131,97,760,210
+hold,ADV,EXT,bend,直角转折,81,124,56,8,498,14
+hold,ADV,EXT,block5,2×3 缺角五押,2,6,0,0,15,0
+hold,ADV,EXT,block6,2×3 满块,3,6,0,0,5,0
+hold,ADV,EXT,block8,2×4 满块,1,3,0,0,2,0
+hold,ADV,EXT,block_bar8,方块接长线八押,0,3,0,0,0,0
+hold,ADV,EXT,box_turn,2×2 小方框绕行,48,66,19,2,155,2
+hold,ADV,EXT,bracket5,短括号五押,1,1,0,0,1,0
+hold,ADV,EXT,chord_rush,同押串,171,204,167,124,963,355
+hold,ADV,EXT,chord_single,单押与同押交替,56,172,51,16,206,40
+hold,ADV,EXT,chord_weave,同押起手接交织双线,33,12,3,0,50,0
+hold,ADV,EXT,col3,竖三押,13,36,4,0,34,0
+hold,ADV,EXT,col4,整列四押,4,17,0,0,20,0
+hold,ADV,EXT,columns,纵同押走四列,40,47,17,6,85,6
+hold,ADV,EXT,corner,对角双押,76,150,65,10,278,23
+hold,ADV,EXT,cross5,斜十字,6,13,2,0,8,0
+hold,ADV,EXT,density_down,小节起音减半,67,148,66,54,180,98
+hold,ADV,EXT,density_up,小节起音翻倍,65,149,63,49,192,93
+hold,ADV,EXT,diag,相邻斜双押,176,216,176,90,3087,445
+hold,ADV,EXT,diagline,斜线同押,20,55,7,2,42,2
+hold,ADV,EXT,diamond4,菱形四押,6,20,1,1,11,3
+hold,ADV,EXT,dot16,附点十六分连续型,1,1,1,1,2,1
+hold,ADV,EXT,dot8,附点八分连续型,62,57,46,40,289,142
+hold,ADV,EXT,double_four,同步双线四连,42,28,9,6,96,8
+hold,ADV,EXT,eighth,八分连续型,198,209,193,165,2039,975
+hold,ADV,EXT,embedded,夹同押三连线,111,191,105,35,498,94
+hold,ADV,EXT,end_h,横跨两端,207,211,203,110,2955,356
+hold,ADV,EXT,end_v,纵跨两端,10,87,9,2,98,16
+hold,ADV,EXT,far13,远距双押 1×3,84,189,76,21,434,62
+hold,ADV,EXT,far22,斜跨双押 2×2,42,151,36,6,170,21
+hold,ADV,EXT,far23,远距双押 2×3,43,135,31,5,138,8
+hold,ADV,EXT,far_relay,远距长押接力,101,117,81,52,410,162
+hold,ADV,EXT,fast_burst,高速密集段,94,172,94,85,648,464
+hold,ADV,EXT,four_d,斜扫四连,42,68,23,6,93,7
+hold,ADV,EXT,four_h,横扫四连 · 横スライド,138,156,116,47,1200,126
+hold,ADV,EXT,four_v,纵扫四连 · 縦スライド,45,113,36,11,173,16
+hold,ADV,EXT,full_arrow,贯穿箭头,189,201,184,149,1327,616
+hold,ADV,EXT,gallop,长短拍 3∶1,9,17,9,9,27,24
+hold,ADV,EXT,hold,长押单元,217,217,217,216,5784,4904
+hold,ADV,EXT,hold_alternate,长押头左右交替,48,66,25,17,288,87
+hold,ADV,EXT,hold_busy,长押中多次点按,79,176,79,73,241,204
+hold,ADV,EXT,hold_chord,按住时出现同押,32,140,30,19,55,29
+hold,ADV,EXT,hold_line,长押头三连线,16,27,9,8,66,19
+hold,ADV,EXT,hold_opposite,按住一侧，另侧点按,56,90,35,11,130,23
+hold,ADV,EXT,hold_pair,多长押同起,181,191,171,152,1464,745
+hold,ADV,EXT,hold_reach,拘束下同侧远击,16,100,14,9,28,10
+hold,ADV,EXT,hold_rest,独立延音,215,211,209,199,4718,2474
+hold,ADV,EXT,hold_slide,按住时走直线,14,87,10,5,28,11
+hold,ADV,EXT,hold_stack,三格以上持续,83,110,60,49,179,70
+hold,ADV,EXT,hold_tap,长押中点按,129,202,129,114,959,768
+hold,ADV,EXT,hold_travel,按住时横跨全盘,15,98,11,7,35,11
+hold,ADV,EXT,hourglass6,沙漏形六押,1,10,0,0,1,0
+hold,ADV,EXT,jump_hold,大跳接长押,49,111,44,23,117,41
+hold,ADV,EXT,knight,桂马押 · 桂馬押し,94,208,93,30,747,120
+hold,ADV,EXT,knight_in,复合桂马押,82,197,79,34,362,76
+hold,ADV,EXT,knight_rush,桂马连段,25,76,12,1,42,1
+hold,ADV,EXT,l5,L 形五押,0,2,0,0,0,0
+hold,ADV,EXT,ladder6,平行三格双线,2,2,0,0,2,0
+hold,ADV,EXT,late_peak,尾段密度突增 · ラス殺し候选,13,12,4,4,15,4
+hold,ADV,EXT,long_hold,持续长押,186,195,183,178,1003,815
+hold,ADV,EXT,lr_alt,左右交互 · 左右交互連打,190,193,175,80,1491,164
+hold,ADV,EXT,mini_l,小 L,14,64,9,3,30,5
+hold,ADV,EXT,mirror_alternate,镜像交替,190,196,182,80,3107,384
+hold,ADV,EXT,mirror_chord,同押镜像应答,185,197,174,83,1384,199
+hold,ADV,EXT,mirror_run,左右对称同押串,67,35,14,8,290,23
+hold,ADV,EXT,missing_step,缺一格的四连,26,46,8,1,69,1
+hold,ADV,EXT,mix_rail,单行或单列混合节奏,137,171,123,44,552,104
+hold,ADV,EXT,mix_rail_long,连续两小节固定行列混合节奏,28,62,16,5,79,13
+hold,ADV,EXT,mix_side,分区混合节奏 · 混フレ,173,201,163,100,1176,306
+hold,ADV,EXT,mix_side_long,连续两小节分区混合节奏,75,87,47,20,296,37
+hold,ADV,EXT,mixed_head,普通押与长押同起,57,177,52,33,269,149
+hold,ADV,EXT,multi_hold_tap,多格持续与点按,44,125,36,19,394,173
+hold,ADV,EXT,multi_ring,连续回转,2,1,1,0,2,0
+hold,ADV,EXT,n2,双押,217,217,217,216,19556,11259
+hold,ADV,EXT,n3,三押,81,194,78,38,496,124
+hold,ADV,EXT,n4,四押,174,194,158,102,769,227
+hold,ADV,EXT,n5,五押,10,40,6,1,25,1
+hold,ADV,EXT,n6plus,六押及以上,13,63,6,3,20,4
+hold,ADV,EXT,nested,长押内嵌长押,13,42,7,7,44,15
+hold,ADV,EXT,notches6,双行错缺六押,0,11,0,0,0,0
+hold,ADV,EXT,offbeat,连续反拍,77,76,65,57,355,234
+hold,ADV,EXT,one_side_span,偏侧纵跨,16,123,15,7,175,34
+hold,ADV,EXT,opposed,反向双扫,7,15,1,1,21,4
+hold,ADV,EXT,oval6,六格椭圆,2,4,1,1,2,1
+hold,ADV,EXT,overlap,长押错时叠加,41,82,33,26,165,69
+hold,ADV,EXT,pairs_run,四对邻格连打,127,141,101,49,1132,134
+hold,ADV,EXT,parallel,同向双扫,52,58,21,12,190,26
+hold,ADV,EXT,peak4,局部密度峰,57,84,31,13,123,17
+hold,ADV,EXT,plus5,正十字,0,1,0,0,0,0
+hold,ADV,EXT,point_alternate,点对称交替,104,126,73,5,401,9
+hold,ADV,EXT,point_chord,同押中心应答,199,205,188,79,1535,175
+hold,ADV,EXT,point_run,点对称四对连打,10,27,3,0,31,0
+hold,ADV,EXT,rapid_four,高速四连,47,117,46,45,1612,1462
+hold,ADV,EXT,reach,偏侧出张 · 出張,34,174,31,15,260,51
+hold,ADV,EXT,reach_border,分工临界,98,208,97,26,697,77
+hold,ADV,EXT,reach_hold,长押参与出张,21,133,17,5,91,7
+hold,ADV,EXT,rect,长方形四角,77,110,46,16,161,19
+hold,ADV,EXT,relay,长押接力,130,154,121,111,944,716
+hold,ADV,EXT,relay_lr,跨侧长押接力,126,143,112,95,833,444
+hold,ADV,EXT,relay_swap,同侧远距交接,4,18,0,0,4,0
+hold,ADV,EXT,release_chord,多放接多押,69,112,48,31,175,73
+hold,ADV,EXT,release_follow,放开后紧接单点或同押,138,185,137,115,779,502
+hold,ADV,EXT,release_gap,短间隔长押接力,112,146,99,90,662,482
+hold,ADV,EXT,release_h,松键拼 H,0,1,0,0,0,0
+hold,ADV,EXT,release_pair,多长押同放,185,194,177,149,1516,679
+hold,ADV,EXT,release_shape,释放拼图,9,35,4,1,9,1
+hold,ADV,EXT,release_tap,松键接点按,180,209,178,155,1187,705
+hold,ADV,EXT,repeat_unit,短句立即复读,44,38,20,12,115,15
+hold,ADV,EXT,reverse_gallop,短长拍 1∶3,6,17,6,6,24,23
+hold,ADV,EXT,ring12,外圈大回转 · 大回転,4,8,0,0,6,0
+hold,ADV,EXT,ring12_arc,外圈局部弧线,12,20,2,2,19,2
+hold,ADV,EXT,ring8,八格回转 · 回転,8,4,2,0,13,0
+hold,ADV,EXT,ring8_arc,八环局部弧线,10,23,1,1,13,1
+hold,ADV,EXT,roll3,短促邻格滚奏,44,127,43,42,1307,649
+hold,ADV,EXT,rotate_chord,旋转同押串,7,6,1,0,10,0
+hold,ADV,EXT,row3,横三押,37,73,17,6,87,13
+hold,ADV,EXT,row4,整行四押,90,68,36,12,183,16
+hold,ADV,EXT,rows,横同押走四行,111,67,42,16,419,34
+hold,ADV,EXT,same_chord_slow,同押原位再现,3,1,0,0,4,0
+hold,ADV,EXT,same_key_slow,同格回押 · 縦連,4,2,1,0,5,0
+hold,ADV,EXT,scatter,等距散打 · 乱打候选,153,186,147,114,5638,2033
+hold,ADV,EXT,sext,二十四分 · 一拍六连细分连续型,12,58,11,11,78,71
+hold,ADV,EXT,shift_chord,同形平移,211,214,209,176,5135,1134
+hold,ADV,EXT,short_hold,短长押,51,97,46,40,405,244
+hold,ADV,EXT,side_rush,偏侧连打,51,147,37,7,151,11
+hold,ADV,EXT,sixteenth,十六分连续型,77,167,76,64,489,370
+hold,ADV,EXT,skip_h,隔格横双押,125,193,115,26,1109,90
+hold,ADV,EXT,skip_v,隔格竖双押,112,199,107,21,787,61
+hold,ADV,EXT,split_chords,左右双押交替,110,129,74,15,288,24
+hold,ADV,EXT,square,小方块,86,62,41,15,174,19
+hold,ADV,EXT,stagger_end,先放一部分,22,64,15,13,66,27
+hold,ADV,EXT,stagger_pair,同起错放,3,14,1,1,4,1
+hold,ADV,EXT,stair,阶梯四连,16,29,6,0,54,0
+hold,ADV,EXT,swap_hint,换手候选 · 持ち替え,3,27,1,1,7,1
+hold,ADV,EXT,swap_option,换手候选 · 存在等价方案,0,8,0,0,0,0
+hold,ADV,EXT,swap_path,换手候选 · 多种手距下一致,1,12,0,0,3,0
+hold,ADV,EXT,sweep16,四组覆盖十六格,1,5,0,0,1,0
+hold,ADV,EXT,sweep_corner,两扫换轴,6,8,1,1,7,1
+hold,ADV,EXT,sweep_repeat,连续同向扫,71,80,42,17,359,45
+hold,ADV,EXT,sweep_reverse,连续反向扫,23,28,4,0,47,0
+hold,ADV,EXT,swing,长短拍 2∶1,4,9,4,4,10,10
+hold,ADV,EXT,switch_34,三连转十六分,4,13,3,3,5,3
+hold,ADV,EXT,switch_43,十六分转三连,3,12,3,3,4,3
+hold,ADV,EXT,sym_180,中心对称 · 点対称,170,213,167,77,1296,264
+hold,ADV,EXT,sym_90,四向对称,73,61,31,10,115,10
+hold,ADV,EXT,sym_lr,左右镜像,217,217,217,195,7710,1910
+hold,ADV,EXT,sym_run,中心对称同押串,19,28,3,1,65,1
+hold,ADV,EXT,sym_ud,上下镜像,165,193,153,48,1082,134
+hold,ADV,EXT,t5,T 形五押,0,9,0,0,0,0
+hold,ADV,EXT,tail_tap,箭尾格再利用,36,110,30,18,102,31
+hold,ADV,EXT,tempo_change,变速节点,14,14,14,14,105,105
+hold,ADV,EXT,third2,二拍三连细分连续型,31,37,30,29,96,69
+hold,ADV,EXT,thirtytwo,三十二分连续型,6,39,6,6,10,10
+hold,ADV,EXT,three_d,斜向三连,105,155,84,22,583,58
+hold,ADV,EXT,three_h,横向三连,174,196,164,82,3575,432
+hold,ADV,EXT,three_v,纵向三连,108,172,94,30,768,91
+hold,ADV,EXT,together,同起同放,180,191,171,152,1460,737
+hold,ADV,EXT,tresillo,3+3+2 节奏,53,50,39,36,239,100
+hold,ADV,EXT,triangle,等腰三角,20,82,11,4,67,9
+hold,ADV,EXT,triple_rush,多押连段,22,99,15,8,44,10
+hold,ADV,EXT,triplet,十二分 · 一拍三连连续型,41,79,40,38,203,159
+hold,ADV,EXT,two_lines,连续两次四连扫,83,89,48,21,413,55
+hold,ADV,EXT,two_sides,两侧长押错起,38,67,23,18,94,34
+hold,ADV,EXT,ud_alt,上下交互,75,126,56,8,185,16
+hold,ADV,EXT,v5,V 形五押,1,4,0,0,1,0
+hold,ADV,EXT,weave,交织双线,63,79,36,11,521,42
+hold,ADV,EXT,weave4,交织双线八连,79,54,31,8,226,12
+hold,ADV,EXT,weave_chord,交织双线接同押收尾,33,22,3,0,62,0
+hold,ADV,EXT,wide_jump,大跨度连跳,164,183,153,28,917,39
+hold,ADV,EXT,wide_l,大直角三押,9,72,6,1,27,1
+hold,ADV,EXT,zig_pair6,三对错位六押,0,3,0,0,0,0
+hold,BSC,ADV,abab_slow,两格慢速交替,5,0,0,0,13,0
+hold,BSC,ADV,adj_h,相邻横双押,217,217,217,195,7329,1319
+hold,BSC,ADV,adj_v,相邻竖双押,95,179,88,21,835,48
+hold,BSC,ADV,all16,全盘十六连,15,69,14,7,48,13
+hold,BSC,ADV,arrow_opposite,等长反向箭头,91,118,75,44,299,91
+hold,BSC,ADV,arrow_parallel,平行同长箭头,151,161,132,95,627,201
+hold,BSC,ADV,bar_copy,相邻小节再现,22,50,12,6,59,13
+hold,BSC,ADV,bar_ends6,满行接两端双押,0,1,0,0,0,0
+hold,BSC,ADV,bar_mirror,镜像变奏,174,193,154,71,778,122
+hold,BSC,ADV,bar_reprise,跨段复现,163,202,157,113,1467,622
+hold,BSC,ADV,bar_reroute,同节奏换位,192,216,192,181,3054,1599
+hold,BSC,ADV,bar_retime,同走位变时值,3,6,0,0,5,0
+hold,BSC,ADV,bar_rotate,旋转变奏,87,56,27,3,199,3
+hold,BSC,ADV,beat,四分连续型,186,173,150,56,1071,87
+hold,BSC,ADV,bend,直角转折,5,81,4,1,15,1
+hold,BSC,ADV,block5,2×3 缺角五押,0,2,0,0,0,0
+hold,BSC,ADV,block6,2×3 满块,1,3,0,0,2,0
+hold,BSC,ADV,block8,2×4 满块,2,1,0,0,2,0
+hold,BSC,ADV,box_turn,2×2 小方框绕行,4,48,2,0,4,0
+hold,BSC,ADV,bracket5,短括号五押,0,1,0,0,0,0
+hold,BSC,ADV,chord_rush,同押串,61,171,59,36,235,73
+hold,BSC,ADV,chord_single,单押与同押交替,6,56,4,0,16,0
+hold,BSC,ADV,chord_weave,同押起手接交织双线,8,33,0,0,9,0
+hold,BSC,ADV,col3,竖三押,1,13,0,0,1,0
+hold,BSC,ADV,col4,整列四押,0,4,0,0,0,0
+hold,BSC,ADV,columns,纵同押走四列,16,40,8,1,56,2
+hold,BSC,ADV,corner,对角双押,11,76,6,3,26,4
+hold,BSC,ADV,cross5,斜十字,1,6,0,0,2,0
+hold,BSC,ADV,density_down,小节起音减半,1,67,1,1,1,1
+hold,BSC,ADV,density_up,小节起音翻倍,1,65,1,1,3,1
+hold,BSC,ADV,diag,相邻斜双押,60,176,56,18,442,51
+hold,BSC,ADV,diagline,斜线同押,0,20,0,0,0,0
+hold,BSC,ADV,diamond4,菱形四押,1,6,0,0,1,0
+hold,BSC,ADV,dot16,附点十六分连续型,0,1,0,0,0,0
+hold,BSC,ADV,dot8,附点八分连续型,21,62,20,20,100,75
+hold,BSC,ADV,double_four,同步双线四连,36,42,16,3,83,3
+hold,BSC,ADV,eighth,八分连续型,50,198,48,30,302,67
+hold,BSC,ADV,embedded,夹同押三连线,10,111,9,3,20,4
+hold,BSC,ADV,end_h,横跨两端,205,207,196,115,2867,360
+hold,BSC,ADV,end_v,纵跨两端,0,10,0,0,0,0
+hold,BSC,ADV,far13,远距双押 1×3,13,84,8,2,48,3
+hold,BSC,ADV,far22,斜跨双押 2×2,5,42,1,1,15,1
+hold,BSC,ADV,far23,远距双押 2×3,2,43,1,0,4,0
+hold,BSC,ADV,far_relay,远距长押接力,56,101,44,27,204,76
+hold,BSC,ADV,fast_burst,高速密集段,6,94,6,4,32,17
+hold,BSC,ADV,four_d,斜扫四连,3,42,1,0,10,0
+hold,BSC,ADV,four_h,横扫四连 · 横スライド,31,138,30,11,145,23
+hold,BSC,ADV,four_v,纵扫四连 · 縦スライド,5,45,3,1,16,1
+hold,BSC,ADV,full_arrow,贯穿箭头,148,189,140,105,711,332
+hold,BSC,ADV,gallop,长短拍 3∶1,0,9,0,0,0,0
+hold,BSC,ADV,hold,长押单元,217,217,217,214,3626,2667
+hold,BSC,ADV,hold_alternate,长押头左右交替,10,48,7,5,34,9
+hold,BSC,ADV,hold_busy,长押中多次点按,25,79,22,17,56,27
+hold,BSC,ADV,hold_chord,按住时出现同押,9,32,6,5,15,8
+hold,BSC,ADV,hold_line,长押头三连线,5,16,3,1,27,8
+hold,BSC,ADV,hold_opposite,按住一侧，另侧点按,20,56,9,4,41,5
+hold,BSC,ADV,hold_pair,多长押同起,174,181,160,140,938,465
+hold,BSC,ADV,hold_reach,拘束下同侧远击,3,16,1,1,5,1
+hold,BSC,ADV,hold_rest,独立延音,217,215,215,205,3356,2025
+hold,BSC,ADV,hold_slide,按住时走直线,0,14,0,0,0,0
+hold,BSC,ADV,hold_stack,三格以上持续,57,83,45,35,107,46
+hold,BSC,ADV,hold_tap,长押中点按,50,129,45,38,227,141
+hold,BSC,ADV,hold_travel,按住时横跨全盘,1,15,1,0,1,0
+hold,BSC,ADV,hourglass6,沙漏形六押,0,1,0,0,0,0
+hold,BSC,ADV,jump_hold,大跳接长押,2,49,2,2,3,2
+hold,BSC,ADV,knight,桂马押 · 桂馬押し,12,94,10,2,67,5
+hold,BSC,ADV,knight_in,复合桂马押,21,82,14,6,30,6
+hold,BSC,ADV,knight_rush,桂马连段,2,25,1,0,3,0
+hold,BSC,ADV,ladder6,平行三格双线,0,2,0,0,0,0
+hold,BSC,ADV,late_peak,尾段密度突增 · ラス殺し候选,1,13,0,0,1,0
+hold,BSC,ADV,long_hold,持续长押,188,186,179,170,1014,653
+hold,BSC,ADV,lr_alt,左右交互 · 左右交互連打,83,190,81,20,370,26
+hold,BSC,ADV,mini_l,小 L,4,14,3,0,11,0
+hold,BSC,ADV,mirror_alternate,镜像交替,136,190,130,50,1387,202
+hold,BSC,ADV,mirror_chord,同押镜像应答,76,185,74,30,430,78
+hold,BSC,ADV,mirror_run,左右对称同押串,41,67,18,8,241,13
+hold,BSC,ADV,missing_step,缺一格的四连,3,26,0,0,19,0
+hold,BSC,ADV,mix_rail,单行或单列混合节奏,33,137,29,9,110,13
+hold,BSC,ADV,mix_rail_long,连续两小节固定行列混合节奏,1,28,1,0,1,0
+hold,BSC,ADV,mix_side,分区混合节奏 · 混フレ,41,173,38,22,229,69
+hold,BSC,ADV,mix_side_long,连续两小节分区混合节奏,17,75,9,4,57,6
+hold,BSC,ADV,mixed_head,普通押与长押同起,17,57,9,5,40,7
+hold,BSC,ADV,multi_hold_tap,多格持续与点按,9,44,6,5,93,17
+hold,BSC,ADV,multi_ring,连续回转,0,2,0,0,0,0
+hold,BSC,ADV,n2,双押,217,217,217,215,12128,5398
+hold,BSC,ADV,n3,三押,18,81,14,5,86,7
+hold,BSC,ADV,n4,四押,134,174,119,79,466,137
+hold,BSC,ADV,n5,五押,1,10,0,0,2,0
+hold,BSC,ADV,n6plus,六押及以上,3,13,0,0,4,0
+hold,BSC,ADV,nested,长押内嵌长押,7,13,2,2,10,3
+hold,BSC,ADV,offbeat,连续反拍,21,77,18,12,56,32
+hold,BSC,ADV,one_side_span,偏侧纵跨,0,16,0,0,0,0
+hold,BSC,ADV,opposed,反向双扫,0,7,0,0,0,0
+hold,BSC,ADV,oval6,六格椭圆,0,2,0,0,0,0
+hold,BSC,ADV,overlap,长押错时叠加,20,41,12,9,55,19
+hold,BSC,ADV,pairs_run,四对邻格连打,31,127,28,12,137,30
+hold,BSC,ADV,parallel,同向双扫,7,52,6,3,15,4
+hold,BSC,ADV,peak4,局部密度峰,2,57,0,0,6,0
+hold,BSC,ADV,point_alternate,点对称交替,35,104,26,0,94,0
+hold,BSC,ADV,point_chord,同押中心应答,134,199,129,45,818,97
+hold,BSC,ADV,point_run,点对称四对连打,0,10,0,0,0,0
+hold,BSC,ADV,rapid_four,高速四连,1,47,1,1,31,15
+hold,BSC,ADV,reach,偏侧出张 · 出張,4,34,2,1,7,2
+hold,BSC,ADV,reach_border,分工临界,13,98,11,3,64,6
+hold,BSC,ADV,reach_hold,长押参与出张,4,21,1,1,7,2
+hold,BSC,ADV,rect,长方形四角,37,77,20,2,63,2
+hold,BSC,ADV,relay,长押接力,79,130,68,58,364,220
+hold,BSC,ADV,relay_lr,跨侧长押接力,79,126,65,54,346,184
+hold,BSC,ADV,relay_swap,同侧远距交接,2,4,0,0,2,0
+hold,BSC,ADV,release_chord,多放接多押,27,69,18,10,42,11
+hold,BSC,ADV,release_follow,放开后紧接单点或同押,83,138,81,47,276,116
+hold,BSC,ADV,release_gap,短间隔长押接力,62,112,54,45,269,184
+hold,BSC,ADV,release_pair,多长押同放,176,185,166,142,950,398
+hold,BSC,ADV,release_shape,释放拼图,1,9,1,1,1,1
+hold,BSC,ADV,release_tap,松键接点按,108,180,104,65,396,151
+hold,BSC,ADV,repeat_unit,短句立即复读,30,44,16,5,58,7
+hold,BSC,ADV,reverse_gallop,短长拍 1∶3,0,6,0,0,0,0
+hold,BSC,ADV,ring12,外圈大回转 · 大回転,5,4,0,0,5,0
+hold,BSC,ADV,ring12_arc,外圈局部弧线,10,12,0,0,17,0
+hold,BSC,ADV,ring8,八格回转 · 回転,9,8,1,1,12,1
+hold,BSC,ADV,ring8_arc,八环局部弧线,11,10,0,0,18,0
+hold,BSC,ADV,roll3,短促邻格滚奏,1,44,1,1,19,4
+hold,BSC,ADV,rotate_chord,旋转同押串,0,7,0,0,0,0
+hold,BSC,ADV,row3,横三押,13,37,3,1,59,1
+hold,BSC,ADV,row4,整行四押,84,90,47,22,219,28
+hold,BSC,ADV,rows,横同押走四行,59,111,43,7,291,10
+hold,BSC,ADV,same_chord_slow,同押原位再现,12,3,1,1,18,2
+hold,BSC,ADV,same_key_slow,同格回押 · 縦連,5,4,0,0,8,0
+hold,BSC,ADV,scatter,等距散打 · 乱打候选,32,153,30,22,628,208
+hold,BSC,ADV,sext,二十四分 · 一拍六连细分连续型,0,12,0,0,0,0
+hold,BSC,ADV,shift_chord,同形平移,149,211,148,111,2830,527
+hold,BSC,ADV,short_hold,短长押,19,51,17,13,111,86
+hold,BSC,ADV,side_rush,偏侧连打,3,51,1,0,9,0
+hold,BSC,ADV,sixteenth,十六分连续型,2,77,2,1,5,2
+hold,BSC,ADV,skip_h,隔格横双押,46,125,35,6,387,9
+hold,BSC,ADV,skip_v,隔格竖双押,15,112,15,0,108,0
+hold,BSC,ADV,split_chords,左右双押交替,27,110,20,5,83,11
+hold,BSC,ADV,square,小方块,80,86,44,16,155,20
+hold,BSC,ADV,stagger_end,先放一部分,13,22,5,4,26,4
+hold,BSC,ADV,stagger_pair,同起错放,3,3,0,0,4,0
+hold,BSC,ADV,stair,阶梯四连,1,16,1,0,1,0
+hold,BSC,ADV,swap_hint,换手候选 · 持ち替え,1,3,1,1,1,1
+hold,BSC,ADV,swap_option,换手候选 · 存在等价方案,2,0,0,0,3,0
+hold,BSC,ADV,swap_path,换手候选 · 多种手距下一致,0,1,0,0,0,0
+hold,BSC,ADV,sweep16,四组覆盖十六格,0,1,0,0,0,0
+hold,BSC,ADV,sweep_corner,两扫换轴,0,6,0,0,0,0
+hold,BSC,ADV,sweep_repeat,连续同向扫,12,71,10,3,30,4
+hold,BSC,ADV,sweep_reverse,连续反向扫,4,23,1,0,5,0
+hold,BSC,ADV,swing,长短拍 2∶1,0,4,0,0,0,0
+hold,BSC,ADV,switch_34,三连转十六分,0,4,0,0,0,0
+hold,BSC,ADV,switch_43,十六分转三连,0,3,0,0,0,0
+hold,BSC,ADV,sym_180,中心对称 · 点対称,103,170,87,30,368,58
+hold,BSC,ADV,sym_90,四向对称,68,73,34,7,117,7
+hold,BSC,ADV,sym_lr,左右镜像,217,217,217,208,7941,2181
+hold,BSC,ADV,sym_run,中心对称同押串,2,19,1,0,4,0
+hold,BSC,ADV,sym_ud,上下镜像,112,165,95,24,489,32
+hold,BSC,ADV,tail_tap,箭尾格再利用,5,36,5,4,8,5
+hold,BSC,ADV,tempo_change,变速节点,14,14,14,14,103,103
+hold,BSC,ADV,third2,二拍三连细分连续型,12,31,10,9,30,13
+hold,BSC,ADV,thirtytwo,三十二分连续型,0,6,0,0,0,0
+hold,BSC,ADV,three_d,斜向三连,8,105,3,0,44,0
+hold,BSC,ADV,three_h,横向三连,45,174,44,21,449,83
+hold,BSC,ADV,three_v,纵向三连,16,108,10,3,116,10
+hold,BSC,ADV,together,同起同放,174,180,160,140,934,464
+hold,BSC,ADV,tresillo,3+3+2 节奏,13,53,10,10,53,22
+hold,BSC,ADV,triangle,等腰三角,4,20,2,1,6,1
+hold,BSC,ADV,triple_rush,多押连段,7,22,3,1,9,2
+hold,BSC,ADV,triplet,十二分 · 一拍三连连续型,4,41,4,4,24,21
+hold,BSC,ADV,two_lines,连续两次四连扫,14,83,10,4,35,7
+hold,BSC,ADV,two_sides,两侧长押错起,20,38,10,8,34,10
+hold,BSC,ADV,ud_alt,上下交互,13,75,7,0,26,0
+hold,BSC,ADV,v5,V 形五押,0,1,0,0,0,0
+hold,BSC,ADV,weave,交织双线,11,63,9,1,58,2
+hold,BSC,ADV,weave4,交织双线八连,35,79,21,5,98,9
+hold,BSC,ADV,weave_chord,交织双线接同押收尾,16,33,3,0,38,0
+hold,BSC,ADV,wide_jump,大跨度连跳,40,164,40,4,146,6
+hold,BSC,ADV,wide_l,大直角三押,0,9,0,0,0,0
+hold,BSC,EXT,abab_slow,两格慢速交替,5,0,0,0,13,0
+hold,BSC,EXT,adj_h,相邻横双押,217,217,217,171,7329,802
+hold,BSC,EXT,adj_v,相邻竖双押,95,202,93,11,835,25
+hold,BSC,EXT,all16,全盘十六连,15,96,15,5,48,7
+hold,BSC,EXT,arrow_opposite,等长反向箭头,91,149,74,34,299,54
+hold,BSC,EXT,arrow_parallel,平行同长箭头,151,163,124,65,627,160
+hold,BSC,EXT,bar_copy,相邻小节再现,22,63,11,3,59,11
+hold,BSC,EXT,bar_ends6,满行接两端双押,0,1,0,0,0,0
+hold,BSC,EXT,bar_mid6,满行接中间双押,0,4,0,0,0,0
+hold,BSC,EXT,bar_mirror,镜像变奏,174,155,120,32,778,54
+hold,BSC,EXT,bar_reprise,跨段复现,163,198,153,97,1467,480
+hold,BSC,EXT,bar_reroute,同节奏换位,192,216,192,179,3054,1427
+hold,BSC,EXT,bar_retime,同走位变时值,3,3,0,0,5,0
+hold,BSC,EXT,bar_rotate,旋转变奏,87,24,10,0,199,0
+hold,BSC,EXT,beat,四分连续型,186,141,118,22,1071,29
+hold,BSC,EXT,bend,直角转折,5,124,4,0,15,0
+hold,BSC,EXT,block5,2×3 缺角五押,0,6,0,0,0,0
+hold,BSC,EXT,block6,2×3 满块,1,6,0,0,2,0
+hold,BSC,EXT,block8,2×4 满块,2,3,0,0,2,0
+hold,BSC,EXT,block_bar8,方块接长线八押,0,3,0,0,0,0
+hold,BSC,EXT,box_turn,2×2 小方框绕行,4,66,3,0,4,0
+hold,BSC,EXT,bracket5,短括号五押,0,1,0,0,0,0
+hold,BSC,EXT,chord_rush,同押串,61,204,60,30,235,56
+hold,BSC,EXT,chord_single,单押与同押交替,6,172,6,0,16,0
+hold,BSC,EXT,chord_weave,同押起手接交织双线,8,12,0,0,9,0
+hold,BSC,EXT,col3,竖三押,1,36,0,0,1,0
+hold,BSC,EXT,col4,整列四押,0,17,0,0,0,0
+hold,BSC,EXT,columns,纵同押走四列,16,47,4,1,56,1
+hold,BSC,EXT,corner,对角双押,11,150,8,0,26,0
+hold,BSC,EXT,cross5,斜十字,1,13,0,0,2,0
+hold,BSC,EXT,density_down,小节起音减半,1,148,1,0,1,0
+hold,BSC,EXT,density_up,小节起音翻倍,1,149,1,1,3,2
+hold,BSC,EXT,diag,相邻斜双押,60,216,60,18,442,42
+hold,BSC,EXT,diagline,斜线同押,0,55,0,0,0,0
+hold,BSC,EXT,diamond4,菱形四押,1,20,0,0,1,0
+hold,BSC,EXT,dot16,附点十六分连续型,0,1,0,0,0,0
+hold,BSC,EXT,dot8,附点八分连续型,21,57,16,12,100,31
+hold,BSC,EXT,double_four,同步双线四连,36,28,4,0,83,0
+hold,BSC,EXT,eighth,八分连续型,50,209,46,27,302,52
+hold,BSC,EXT,embedded,夹同押三连线,10,191,10,2,20,3
+hold,BSC,EXT,end_h,横跨两端,205,211,199,72,2867,176
+hold,BSC,EXT,end_v,纵跨两端,0,87,0,0,0,0
+hold,BSC,EXT,far13,远距双押 1×3,13,189,12,0,48,0
+hold,BSC,EXT,far22,斜跨双押 2×2,5,151,4,0,15,0
+hold,BSC,EXT,far23,远距双押 2×3,2,135,2,0,4,0
+hold,BSC,EXT,far_relay,远距长押接力,56,117,43,27,204,71
+hold,BSC,EXT,fast_burst,高速密集段,6,172,6,4,32,16
+hold,BSC,EXT,four_d,斜扫四连,3,68,1,0,10,0
+hold,BSC,EXT,four_h,横扫四连 · 横スライド,31,156,26,2,145,3
+hold,BSC,EXT,four_v,纵扫四连 · 縦スライド,5,113,5,0,16,0
+hold,BSC,EXT,full_arrow,贯穿箭头,148,201,141,99,711,323
+hold,BSC,EXT,gallop,长短拍 3∶1,0,17,0,0,0,0
+hold,BSC,EXT,hold,长押单元,217,217,217,213,3626,2743
+hold,BSC,EXT,hold_alternate,长押头左右交替,10,66,6,3,34,11
+hold,BSC,EXT,hold_busy,长押中多次点按,25,176,24,19,56,29
+hold,BSC,EXT,hold_chord,按住时出现同押,9,140,8,5,15,6
+hold,BSC,EXT,hold_line,长押头三连线,5,27,1,1,27,2
+hold,BSC,EXT,hold_opposite,按住一侧，另侧点按,20,90,10,1,41,1
+hold,BSC,EXT,hold_pair,多长押同起,174,191,158,126,938,399
+hold,BSC,EXT,hold_reach,拘束下同侧远击,3,100,2,1,5,1
+hold,BSC,EXT,hold_rest,独立延音,217,211,211,182,3356,1223
+hold,BSC,EXT,hold_slide,按住时走直线,0,87,0,0,0,0
+hold,BSC,EXT,hold_stack,三格以上持续,57,110,45,27,107,34
+hold,BSC,EXT,hold_tap,长押中点按,50,202,49,41,227,152
+hold,BSC,EXT,hold_travel,按住时横跨全盘,1,98,1,1,1,1
+hold,BSC,EXT,hourglass6,沙漏形六押,0,10,0,0,0,0
+hold,BSC,EXT,jump_hold,大跳接长押,2,111,2,2,3,2
+hold,BSC,EXT,knight,桂马押 · 桂馬押し,12,208,12,3,67,3
+hold,BSC,EXT,knight_in,复合桂马押,21,197,21,5,30,8
+hold,BSC,EXT,knight_rush,桂马连段,2,76,1,0,3,0
+hold,BSC,EXT,l5,L 形五押,0,2,0,0,0,0
+hold,BSC,EXT,ladder6,平行三格双线,0,2,0,0,0,0
+hold,BSC,EXT,late_peak,尾段密度突增 · ラス殺し候选,1,12,0,0,1,0
+hold,BSC,EXT,long_hold,持续长押,188,195,182,169,1014,656
+hold,BSC,EXT,lr_alt,左右交互 · 左右交互連打,83,193,82,16,370,19
+hold,BSC,EXT,mini_l,小 L,4,64,2,0,11,0
+hold,BSC,EXT,mirror_alternate,镜像交替,136,196,133,26,1387,48
+hold,BSC,EXT,mirror_chord,同押镜像应答,76,197,73,19,430,38
+hold,BSC,EXT,mirror_run,左右对称同押串,41,35,6,0,241,0
+hold,BSC,EXT,missing_step,缺一格的四连,3,46,1,0,19,0
+hold,BSC,EXT,mix_rail,单行或单列混合节奏,33,171,30,6,110,7
+hold,BSC,EXT,mix_rail_long,连续两小节固定行列混合节奏,1,62,1,0,1,0
+hold,BSC,EXT,mix_side,分区混合节奏 · 混フレ,41,201,39,22,229,47
+hold,BSC,EXT,mix_side_long,连续两小节分区混合节奏,17,87,9,4,57,4
+hold,BSC,EXT,mixed_head,普通押与长押同起,17,177,15,9,40,17
+hold,BSC,EXT,multi_hold_tap,多格持续与点按,9,125,7,4,93,13
+hold,BSC,EXT,multi_ring,连续回转,0,1,0,0,0,0
+hold,BSC,EXT,n2,双押,217,217,217,215,12128,5604
+hold,BSC,EXT,n3,三押,18,194,15,5,86,11
+hold,BSC,EXT,n4,四押,134,194,122,66,466,104
+hold,BSC,EXT,n5,五押,1,40,0,0,2,0
+hold,BSC,EXT,n6plus,六押及以上,3,63,0,0,4,0
+hold,BSC,EXT,nested,长押内嵌长押,7,42,1,1,10,1
+hold,BSC,EXT,notches6,双行错缺六押,0,11,0,0,0,0
+hold,BSC,EXT,offbeat,连续反拍,21,76,17,8,56,17
+hold,BSC,EXT,one_side_span,偏侧纵跨,0,123,0,0,0,0
+hold,BSC,EXT,opposed,反向双扫,0,15,0,0,0,0
+hold,BSC,EXT,oval6,六格椭圆,0,4,0,0,0,0
+hold,BSC,EXT,overlap,长押错时叠加,20,82,15,12,55,19
+hold,BSC,EXT,pairs_run,四对邻格连打,31,141,26,5,137,7
+hold,BSC,EXT,parallel,同向双扫,7,58,3,0,15,0
+hold,BSC,EXT,peak4,局部密度峰,2,84,0,0,6,0
+hold,BSC,EXT,plus5,正十字,0,1,0,0,0,0
+hold,BSC,EXT,point_alternate,点对称交替,35,126,27,0,94,0
+hold,BSC,EXT,point_chord,同押中心应答,134,205,131,25,818,33
+hold,BSC,EXT,point_run,点对称四对连打,0,27,0,0,0,0
+hold,BSC,EXT,rapid_four,高速四连,1,117,1,1,31,22
+hold,BSC,EXT,reach,偏侧出张 · 出張,4,174,4,1,7,2
+hold,BSC,EXT,reach_border,分工临界,13,208,13,2,64,2
+hold,BSC,EXT,reach_hold,长押参与出张,4,133,4,1,7,2
+hold,BSC,EXT,rect,长方形四角,37,110,24,6,63,7
+hold,BSC,EXT,relay,长押接力,79,154,71,57,364,226
+hold,BSC,EXT,relay_lr,跨侧长押接力,79,143,68,48,346,155
+hold,BSC,EXT,relay_swap,同侧远距交接,2,18,0,0,2,0
+hold,BSC,EXT,release_chord,多放接多押,27,112,18,6,42,9
+hold,BSC,EXT,release_follow,放开后紧接单点或同押,83,185,82,42,276,102
+hold,BSC,EXT,release_gap,短间隔长押接力,62,146,59,48,269,185
+hold,BSC,EXT,release_h,松键拼 H,0,1,0,0,0,0
+hold,BSC,EXT,release_pair,多长押同放,176,194,163,117,950,300
+hold,BSC,EXT,release_shape,释放拼图,1,35,1,0,1,0
+hold,BSC,EXT,release_tap,松键接点按,108,209,107,62,396,136
+hold,BSC,EXT,repeat_unit,短句立即复读,30,38,10,1,58,2
+hold,BSC,EXT,reverse_gallop,短长拍 1∶3,0,17,0,0,0,0
+hold,BSC,EXT,ring12,外圈大回转 · 大回転,5,8,0,0,5,0
+hold,BSC,EXT,ring12_arc,外圈局部弧线,10,20,2,0,17,0
+hold,BSC,EXT,ring8,八格回转 · 回転,9,4,1,0,12,0
+hold,BSC,EXT,ring8_arc,八环局部弧线,11,23,1,0,18,0
+hold,BSC,EXT,roll3,短促邻格滚奏,1,127,1,1,19,3
+hold,BSC,EXT,rotate_chord,旋转同押串,0,6,0,0,0,0
+hold,BSC,EXT,row3,横三押,13,73,5,1,59,1
+hold,BSC,EXT,row4,整行四押,84,68,29,8,219,12
+hold,BSC,EXT,rows,横同押走四行,59,67,16,0,291,0
+hold,BSC,EXT,same_chord_slow,同押原位再现,12,1,1,1,18,1
+hold,BSC,EXT,same_key_slow,同格回押 · 縦連,5,2,0,0,8,0
+hold,BSC,EXT,scatter,等距散打 · 乱打候选,32,186,31,18,628,144
+hold,BSC,EXT,sext,二十四分 · 一拍六连细分连续型,0,58,0,0,0,0
+hold,BSC,EXT,shift_chord,同形平移,149,214,149,81,2830,255
+hold,BSC,EXT,short_hold,短长押,19,97,16,12,111,75
+hold,BSC,EXT,side_rush,偏侧连打,3,147,2,0,9,0
+hold,BSC,EXT,sixteenth,十六分连续型,2,167,2,1,5,3
+hold,BSC,EXT,skip_h,隔格横双押,46,193,46,5,387,7
+hold,BSC,EXT,skip_v,隔格竖双押,15,199,15,2,108,4
+hold,BSC,EXT,split_chords,左右双押交替,27,129,24,6,83,9
+hold,BSC,EXT,square,小方块,80,62,28,7,155,9
+hold,BSC,EXT,stagger_end,先放一部分,13,64,6,5,26,5
+hold,BSC,EXT,stagger_pair,同起错放,3,14,0,0,4,0
+hold,BSC,EXT,stair,阶梯四连,1,29,0,0,1,0
+hold,BSC,EXT,swap_hint,换手候选 · 持ち替え,1,27,1,1,1,1
+hold,BSC,EXT,swap_option,换手候选 · 存在等价方案,2,8,0,0,3,0
+hold,BSC,EXT,swap_path,换手候选 · 多种手距下一致,0,12,0,0,0,0
+hold,BSC,EXT,sweep16,四组覆盖十六格,0,5,0,0,0,0
+hold,BSC,EXT,sweep_corner,两扫换轴,0,8,0,0,0,0
+hold,BSC,EXT,sweep_repeat,连续同向扫,12,80,8,1,30,1
+hold,BSC,EXT,sweep_reverse,连续反向扫,4,28,0,0,5,0
+hold,BSC,EXT,swing,长短拍 2∶1,0,9,0,0,0,0
+hold,BSC,EXT,switch_34,三连转十六分,0,13,0,0,0,0
+hold,BSC,EXT,switch_43,十六分转三连,0,12,0,0,0,0
+hold,BSC,EXT,sym_180,中心对称 · 点対称,103,213,102,34,368,60
+hold,BSC,EXT,sym_90,四向对称,68,61,28,6,117,7
+hold,BSC,EXT,sym_lr,左右镜像,217,217,217,192,7941,1255
+hold,BSC,EXT,sym_run,中心对称同押串,2,28,0,0,4,0
+hold,BSC,EXT,sym_ud,上下镜像,112,193,104,22,489,32
+hold,BSC,EXT,t5,T 形五押,0,9,0,0,0,0
+hold,BSC,EXT,tail_tap,箭尾格再利用,5,110,5,3,8,3
+hold,BSC,EXT,tempo_change,变速节点,14,14,14,14,103,103
+hold,BSC,EXT,third2,二拍三连细分连续型,12,37,10,8,30,12
+hold,BSC,EXT,thirtytwo,三十二分连续型,0,39,0,0,0,0
+hold,BSC,EXT,three_d,斜向三连,8,155,5,0,44,0
+hold,BSC,EXT,three_h,横向三连,45,196,41,7,449,10
+hold,BSC,EXT,three_v,纵向三连,16,172,15,5,116,6
+hold,BSC,EXT,together,同起同放,174,191,158,126,934,392
+hold,BSC,EXT,tresillo,3+3+2 节奏,13,50,8,6,53,10
+hold,BSC,EXT,triangle,等腰三角,4,82,1,1,6,1
+hold,BSC,EXT,triple_rush,多押连段,7,99,3,1,9,2
+hold,BSC,EXT,triplet,十二分 · 一拍三连连续型,4,79,4,3,24,20
+hold,BSC,EXT,two_lines,连续两次四连扫,14,89,9,1,35,1
+hold,BSC,EXT,two_sides,两侧长押错起,20,67,12,7,34,10
+hold,BSC,EXT,ud_alt,上下交互,13,126,9,0,26,0
+hold,BSC,EXT,v5,V 形五押,0,4,0,0,0,0
+hold,BSC,EXT,weave,交织双线,11,79,7,0,58,0
+hold,BSC,EXT,weave4,交织双线八连,35,54,12,0,98,0
+hold,BSC,EXT,weave_chord,交织双线接同押收尾,16,22,3,0,38,0
+hold,BSC,EXT,wide_jump,大跨度连跳,40,183,39,3,146,3
+hold,BSC,EXT,wide_l,大直角三押,0,72,0,0,0,0
+hold,BSC,EXT,zig_pair6,三对错位六押,0,3,0,0,0,0
+tap,ADV,EXT,abab_slow,两格慢速交替,6,0,0,0,13,0
+tap,ADV,EXT,adj_h,相邻横双押,923,923,921,846,38948,6917
+tap,ADV,EXT,adj_v,相邻竖双押,574,791,529,162,7023,484
+tap,ADV,EXT,all16,全盘十六连,203,342,145,84,2469,482
+tap,ADV,EXT,bar_copy,相邻小节再现,226,283,144,112,639,258
+tap,ADV,EXT,bar_ends6,满行接两端双押,4,33,1,1,5,1
+tap,ADV,EXT,bar_mid6,满行接中间双押,16,42,3,3,27,9
+tap,ADV,EXT,bar_mirror,镜像变奏,741,575,519,304,3217,678
+tap,ADV,EXT,bar_reprise,跨段复现,896,866,851,743,11873,5984
+tap,ADV,EXT,bar_reroute,同节奏换位,920,923,920,916,19825,12532
+tap,ADV,EXT,bar_retime,同走位变时值,45,29,7,2,62,2
+tap,ADV,EXT,bar_rotate,旋转变奏,211,121,48,18,352,23
+tap,ADV,EXT,beat,四分连续型,725,588,557,445,3402,1092
+tap,ADV,EXT,bend,直角转折,287,473,208,50,2414,154
+tap,ADV,EXT,block5,2×3 缺角五押,15,41,7,3,21,3
+tap,ADV,EXT,block6,2×3 满块,6,15,1,1,8,1
+tap,ADV,EXT,block8,2×4 满块,5,22,1,1,7,1
+tap,ADV,EXT,block_bar8,方块接长线八押,0,31,0,0,0,0
+tap,ADV,EXT,box_turn,2×2 小方框绕行,177,235,77,11,582,21
+tap,ADV,EXT,bracket5,短括号五押,3,19,1,1,4,1
+tap,ADV,EXT,chord_rush,同押串,664,878,652,516,3628,1575
+tap,ADV,EXT,chord_single,单押与同押交替,164,588,148,61,519,127
+tap,ADV,EXT,chord_weave,同押起手接交织双线,114,72,20,9,191,11
+tap,ADV,EXT,col3,竖三押,91,136,20,8,179,12
+tap,ADV,EXT,col4,整列四押,9,54,2,2,22,2
+tap,ADV,EXT,columns,纵同押走四列,141,189,45,9,399,17
+tap,ADV,EXT,corner,对角双押,225,547,175,34,1016,114
+tap,ADV,EXT,cross5,斜十字,4,39,0,0,7,0
+tap,ADV,EXT,density_down,小节起音减半,119,530,109,68,247,110
+tap,ADV,EXT,density_up,小节起音翻倍,127,551,113,84,266,123
+tap,ADV,EXT,diag,相邻斜双押,640,889,626,282,9078,1286
+tap,ADV,EXT,diagline,斜线同押,51,344,29,13,149,20
+tap,ADV,EXT,diamond4,菱形四押,13,103,6,2,24,2
+tap,ADV,EXT,dot16,附点十六分连续型,0,2,0,0,0,0
+tap,ADV,EXT,dot8,附点八分连续型,147,151,120,110,727,342
+tap,ADV,EXT,double_four,同步双线四连,182,151,55,20,413,33
+tap,ADV,EXT,eighth,八分连续型,761,834,755,688,8277,4582
+tap,ADV,EXT,embedded,夹同押三连线,368,742,351,129,1825,404
+tap,ADV,EXT,end_h,横跨两端,908,902,888,628,18349,3005
+tap,ADV,EXT,end_v,纵跨两端,13,162,6,2,106,3
+tap,ADV,EXT,far13,远距双押 1×3,294,655,252,55,1674,196
+tap,ADV,EXT,far22,斜跨双押 2×2,169,513,93,21,1135,48
+tap,ADV,EXT,far23,远距双押 2×3,126,509,84,16,516,52
+tap,ADV,EXT,fast_burst,高速密集段,204,663,204,179,1145,854
+tap,ADV,EXT,four_d,斜扫四连,108,183,42,8,275,16
+tap,ADV,EXT,four_h,横扫四连 · 横スライド,435,549,317,106,3068,279
+tap,ADV,EXT,four_v,纵扫四连 · 縦スライド,163,315,89,20,549,42
+tap,ADV,EXT,gallop,长短拍 3∶1,14,33,9,9,51,42
+tap,ADV,EXT,h8,H 形八押,0,2,0,0,0,0
+tap,ADV,EXT,hourglass6,沙漏形六押,6,45,2,2,9,3
+tap,ADV,EXT,knight,桂马押 · 桂馬押し,305,776,283,68,2366,368
+tap,ADV,EXT,knight_in,复合桂马押,388,863,374,222,1458,484
+tap,ADV,EXT,knight_rush,桂马连段,65,306,31,6,171,12
+tap,ADV,EXT,l5,L 形五押,0,17,0,0,0,0
+tap,ADV,EXT,ladder6,平行三格双线,1,13,0,0,1,0
+tap,ADV,EXT,late_peak,尾段密度突增 · ラス殺し候选,20,26,3,3,23,3
+tap,ADV,EXT,lr_alt,左右交互 · 左右交互連打,720,785,674,316,5266,681
+tap,ADV,EXT,mini_l,小 L,84,262,41,11,384,24
+tap,ADV,EXT,mirror_alternate,镜像交替,770,769,694,345,12589,1528
+tap,ADV,EXT,mirror_chord,同押镜像应答,691,875,666,315,5608,918
+tap,ADV,EXT,mirror_run,左右对称同押串,331,312,154,73,1748,219
+tap,ADV,EXT,missing_step,缺一格的四连,133,149,41,14,475,26
+tap,ADV,EXT,mix_rail,单行或单列混合节奏,464,662,365,161,1954,448
+tap,ADV,EXT,mix_rail_long,连续两小节固定行列混合节奏,67,191,37,18,218,78
+tap,ADV,EXT,mix_side,分区混合节奏 · 混フレ,636,773,595,399,4618,1407
+tap,ADV,EXT,mix_side_long,连续两小节分区混合节奏,290,361,188,97,1221,283
+tap,ADV,EXT,multi_ring,连续回转,6,12,2,1,7,1
+tap,ADV,EXT,n2,双押,925,925,924,924,87988,48603
+tap,ADV,EXT,n3,三押,319,785,301,122,1779,450
+tap,ADV,EXT,n4,四押,796,892,777,558,6407,2013
+tap,ADV,EXT,n5,五押,35,221,23,7,58,7
+tap,ADV,EXT,n6plus,六押及以上,65,405,43,31,105,44
+tap,ADV,EXT,notches6,双行错缺六押,2,79,0,0,2,0
+tap,ADV,EXT,offbeat,连续反拍,354,353,307,289,1562,1054
+tap,ADV,EXT,offset_hit,短间隔错位押,0,1,0,0,0,0
+tap,ADV,EXT,one_side_span,偏侧纵跨,28,313,18,6,158,16
+tap,ADV,EXT,opposed,反向双扫,19,92,10,4,84,9
+tap,ADV,EXT,oval6,六格椭圆,4,27,1,1,4,1
+tap,ADV,EXT,pairs_run,四对邻格连打,394,540,294,149,3680,447
+tap,ADV,EXT,parallel,同向双扫,195,276,111,57,756,123
+tap,ADV,EXT,peak4,局部密度峰,105,206,37,17,183,22
+tap,ADV,EXT,plus5,正十字,1,13,0,0,1,0
+tap,ADV,EXT,point_alternate,点对称交替,336,476,219,24,1320,50
+tap,ADV,EXT,point_chord,同押中心应答,845,833,765,345,6923,867
+tap,ADV,EXT,point_run,点对称四对连打,34,66,7,1,190,9
+tap,ADV,EXT,rapid_four,高速四连,71,318,71,69,1834,1697
+tap,ADV,EXT,reach,偏侧出张 · 出張,43,489,33,14,185,29
+tap,ADV,EXT,reach_border,分工临界,211,672,149,51,1354,182
+tap,ADV,EXT,rect,长方形四角,322,583,222,53,734,79
+tap,ADV,EXT,repeat_unit,短句立即复读,272,259,150,106,534,138
+tap,ADV,EXT,reverse_gallop,短长拍 1∶3,13,30,11,11,42,39
+tap,ADV,EXT,ring12,外圈大回转 · 大回転,23,56,8,1,35,1
+tap,ADV,EXT,ring12_arc,外圈局部弧线,49,86,13,6,86,10
+tap,ADV,EXT,ring8,八格回转 · 回転,49,46,9,4,80,6
+tap,ADV,EXT,ring8_arc,八环局部弧线,74,95,22,6,128,9
+tap,ADV,EXT,roll3,短促邻格滚奏,73,319,72,65,1502,800
+tap,ADV,EXT,rotate_chord,旋转同押串,23,53,8,4,76,8
+tap,ADV,EXT,row3,横三押,128,339,61,19,415,34
+tap,ADV,EXT,row4,整行四押,531,449,301,149,1914,351
+tap,ADV,EXT,rows,横同押走四行,493,463,309,78,2078,147
+tap,ADV,EXT,same_chord_slow,同押原位再现,39,15,5,4,52,4
+tap,ADV,EXT,same_key_slow,同格回押 · 縦連,30,13,4,3,37,5
+tap,ADV,EXT,scatter,等距散打 · 乱打候选,524,682,489,383,17761,5504
+tap,ADV,EXT,sext,二十四分 · 一拍六连细分连续型,13,135,12,12,73,63
+tap,ADV,EXT,shift_chord,同形平移,895,920,890,723,23213,5422
+tap,ADV,EXT,side_rush,偏侧连打,221,467,152,34,773,57
+tap,ADV,EXT,sixteenth,十六分连续型,160,638,160,139,769,614
+tap,ADV,EXT,skip_h,隔格横双押,466,774,418,170,5649,963
+tap,ADV,EXT,skip_v,隔格竖双押,280,700,237,44,2128,106
+tap,ADV,EXT,span_load,大跨度负担,0,2,0,0,0,0
+tap,ADV,EXT,split_chords,左右双押交替,326,457,211,49,931,67
+tap,ADV,EXT,square,小方块,460,460,289,67,2357,103
+tap,ADV,EXT,stair,阶梯四连,68,106,19,2,353,2
+tap,ADV,EXT,sweep16,四组覆盖十六格,11,25,3,3,24,4
+tap,ADV,EXT,sweep_corner,两扫换轴,16,23,2,1,22,3
+tap,ADV,EXT,sweep_repeat,连续同向扫,139,254,71,30,680,63
+tap,ADV,EXT,sweep_reverse,连续反向扫,82,77,15,4,206,6
+tap,ADV,EXT,swing,长短拍 2∶1,29,45,28,28,349,329
+tap,ADV,EXT,switch_34,三连转十六分,4,20,2,2,5,2
+tap,ADV,EXT,switch_43,十六分转三连,1,22,0,0,1,0
+tap,ADV,EXT,sym_180,中心对称 · 点対称,650,856,620,283,5478,1351
+tap,ADV,EXT,sym_90,四向对称,334,360,170,55,631,72
+tap,ADV,EXT,sym_lr,左右镜像,924,923,922,897,44351,14999
+tap,ADV,EXT,sym_run,中心对称同押串,54,182,28,12,233,34
+tap,ADV,EXT,sym_ud,上下镜像,609,769,536,129,3492,284
+tap,ADV,EXT,t5,T 形五押,2,15,2,2,2,2
+tap,ADV,EXT,tempo_change,变速节点,78,79,78,78,364,364
+tap,ADV,EXT,third2,二拍三连细分连续型,84,95,81,80,245,199
+tap,ADV,EXT,thirtytwo,三十二分连续型,6,66,6,5,11,9
+tap,ADV,EXT,three_d,斜向三连,288,531,224,52,1521,123
+tap,ADV,EXT,three_h,横向三连,578,724,502,224,9979,1113
+tap,ADV,EXT,three_v,纵向三连,364,580,287,75,2680,236
+tap,ADV,EXT,tresillo,3+3+2 节奏,132,145,112,109,798,425
+tap,ADV,EXT,triangle,等腰三角,66,302,39,7,230,18
+tap,ADV,EXT,triple_rush,多押连段,169,504,133,41,513,79
+tap,ADV,EXT,triplet,十二分 · 一拍三连连续型,86,193,86,84,534,429
+tap,ADV,EXT,two_lines,连续两次四连扫,193,301,96,41,909,101
+tap,ADV,EXT,u7,U / C 七押,0,2,0,0,0,0
+tap,ADV,EXT,ud_alt,上下交互,212,385,144,18,558,25
+tap,ADV,EXT,v5,V 形五押,3,22,1,1,3,1
+tap,ADV,EXT,weave,交织双线,169,351,116,46,1552,174
+tap,ADV,EXT,weave4,交织双线八连,289,240,115,32,834,61
+tap,ADV,EXT,weave_chord,交织双线接同押收尾,158,150,46,13,282,16
+tap,ADV,EXT,wide_jump,大跨度连跳,592,715,542,127,3345,224
+tap,ADV,EXT,wide_l,大直角三押,26,256,11,1,77,2
+tap,ADV,EXT,zig_pair6,三对错位六押,6,45,3,3,10,4
+tap,BSC,ADV,abab_slow,两格慢速交替,13,6,2,2,31,6
+tap,BSC,ADV,adj_h,相邻横双押,922,923,920,849,29208,6970
+tap,BSC,ADV,adj_v,相邻竖双押,330,574,233,59,2528,218
+tap,BSC,ADV,all16,全盘十六连,22,203,18,7,208,19
+tap,BSC,ADV,bar_copy,相邻小节再现,135,226,94,20,630,68
+tap,BSC,ADV,bar_ends6,满行接两端双押,0,4,0,0,0,0
+tap,BSC,ADV,bar_mid6,满行接中间双押,4,16,1,1,10,7
+tap,BSC,ADV,bar_mirror,镜像变奏,662,741,538,226,2840,417
+tap,BSC,ADV,bar_reprise,跨段复现,741,896,728,574,6267,2825
+tap,BSC,ADV,bar_reroute,同节奏换位,779,920,777,722,10845,5389
+tap,BSC,ADV,bar_retime,同走位变时值,17,45,3,1,28,1
+tap,BSC,ADV,bar_rotate,旋转变奏,414,211,111,14,855,16
+tap,BSC,ADV,beat,四分连续型,808,725,637,324,4813,620
+tap,BSC,ADV,bend,直角转折,21,287,16,6,203,36
+tap,BSC,ADV,block5,2×3 缺角五押,1,15,0,0,1,0
+tap,BSC,ADV,block6,2×3 满块,0,6,0,0,0,0
+tap,BSC,ADV,block8,2×4 满块,1,5,1,1,1,1
+tap,BSC,ADV,box_turn,2×2 小方框绕行,16,177,7,4,58,10
+tap,BSC,ADV,bracket5,短括号五押,0,3,0,0,0,0
+tap,BSC,ADV,chord_rush,同押串,165,664,159,84,597,182
+tap,BSC,ADV,chord_single,单押与同押交替,11,164,9,3,21,6
+tap,BSC,ADV,chord_weave,同押起手接交织双线,26,114,7,1,39,2
+tap,BSC,ADV,col3,竖三押,3,91,1,1,5,1
+tap,BSC,ADV,col4,整列四押,0,9,0,0,0,0
+tap,BSC,ADV,columns,纵同押走四列,26,141,9,3,130,4
+tap,BSC,ADV,corner,对角双押,16,225,10,2,42,5
+tap,BSC,ADV,cross5,斜十字,0,4,0,0,0,0
+tap,BSC,ADV,density_down,小节起音减半,1,119,1,1,1,1
+tap,BSC,ADV,density_up,小节起音翻倍,1,127,0,0,1,0
+tap,BSC,ADV,diag,相邻斜双押,156,640,136,48,1185,122
+tap,BSC,ADV,diagline,斜线同押,1,51,0,0,2,0
+tap,BSC,ADV,diamond4,菱形四押,1,13,0,0,1,0
+tap,BSC,ADV,dot8,附点八分连续型,41,147,36,32,274,164
+tap,BSC,ADV,double_four,同步双线四连,94,182,30,11,297,22
+tap,BSC,ADV,eighth,八分连续型,93,761,93,56,452,198
+tap,BSC,ADV,embedded,夹同押三连线,34,368,30,14,124,27
+tap,BSC,ADV,end_h,横跨两端,871,908,860,545,13755,2503
+tap,BSC,ADV,end_v,纵跨两端,3,13,1,0,15,0
+tap,BSC,ADV,far13,远距双押 1×3,35,294,18,2,156,6
+tap,BSC,ADV,far22,斜跨双押 2×2,6,169,2,1,36,1
+tap,BSC,ADV,far23,远距双押 2×3,12,126,5,1,59,4
+tap,BSC,ADV,fast_burst,高速密集段,11,204,11,8,35,19
+tap,BSC,ADV,four_d,斜扫四连,6,108,2,1,14,4
+tap,BSC,ADV,four_h,横扫四连 · 横スライド,49,435,44,17,337,38
+tap,BSC,ADV,four_v,纵扫四连 · 縦スライド,11,163,6,1,56,2
+tap,BSC,ADV,gallop,长短拍 3∶1,0,14,0,0,0,0
+tap,BSC,ADV,hourglass6,沙漏形六押,0,6,0,0,0,0
+tap,BSC,ADV,knight,桂马押 · 桂馬押し,29,305,21,4,203,15
+tap,BSC,ADV,knight_in,复合桂马押,46,388,35,13,115,28
+tap,BSC,ADV,knight_rush,桂马连段,5,65,1,0,14,0
+tap,BSC,ADV,ladder6,平行三格双线,0,1,0,0,0,0
+tap,BSC,ADV,late_peak,尾段密度突增 · ラス殺し候选,0,20,0,0,0,0
+tap,BSC,ADV,lr_alt,左右交互 · 左右交互連打,204,720,198,52,836,92
+tap,BSC,ADV,mini_l,小 L,10,84,3,3,29,4
+tap,BSC,ADV,mirror_alternate,镜像交替,436,770,416,151,4477,542
+tap,BSC,ADV,mirror_chord,同押镜像应答,171,691,159,66,771,156
+tap,BSC,ADV,mirror_run,左右对称同押串,132,331,83,31,1062,123
+tap,BSC,ADV,missing_step,缺一格的四连,15,133,4,2,33,3
+tap,BSC,ADV,mix_rail,单行或单列混合节奏,52,464,40,15,177,34
+tap,BSC,ADV,mix_rail_long,连续两小节固定行列混合节奏,6,67,3,1,7,1
+tap,BSC,ADV,mix_side,分区混合节奏 · 混フレ,67,636,62,35,317,109
+tap,BSC,ADV,mix_side_long,连续两小节分区混合节奏,26,290,18,8,93,25
+tap,BSC,ADV,multi_ring,连续回转,3,6,0,0,3,0
+tap,BSC,ADV,n2,双押,925,925,925,916,48626,23662
+tap,BSC,ADV,n3,三押,47,319,32,16,165,20
+tap,BSC,ADV,n4,四押,514,796,487,354,2276,852
+tap,BSC,ADV,n5,五押,1,35,0,0,1,0
+tap,BSC,ADV,n6plus,六押及以上,8,65,6,5,14,11
+tap,BSC,ADV,notches6,双行错缺六押,0,2,0,0,0,0
+tap,BSC,ADV,offbeat,连续反拍,78,354,69,52,250,169
+tap,BSC,ADV,one_side_span,偏侧纵跨,3,28,1,0,15,0
+tap,BSC,ADV,opposed,反向双扫,0,19,0,0,0,0
+tap,BSC,ADV,oval6,六格椭圆,0,4,0,0,0,0
+tap,BSC,ADV,pairs_run,四对邻格连打,45,394,39,17,416,57
+tap,BSC,ADV,parallel,同向双扫,26,195,19,12,98,21
+tap,BSC,ADV,peak4,局部密度峰,3,105,1,0,5,0
+tap,BSC,ADV,plus5,正十字,0,1,0,0,0,0
+tap,BSC,ADV,point_alternate,点对称交替,77,336,41,3,293,3
+tap,BSC,ADV,point_chord,同押中心应答,442,845,426,150,2673,352
+tap,BSC,ADV,point_run,点对称四对连打,0,34,0,0,0,0
+tap,BSC,ADV,rapid_four,高速四连,0,71,0,0,0,0
+tap,BSC,ADV,reach,偏侧出张 · 出張,4,43,3,1,17,1
+tap,BSC,ADV,reach_border,分工临界,8,211,6,3,63,13
+tap,BSC,ADV,rect,长方形四角,121,322,66,12,299,19
+tap,BSC,ADV,repeat_unit,短句立即复读,167,272,110,21,586,52
+tap,BSC,ADV,reverse_gallop,短长拍 1∶3,0,13,0,0,0,0
+tap,BSC,ADV,ring12,外圈大回转 · 大回転,27,23,4,1,42,1
+tap,BSC,ADV,ring12_arc,外圈局部弧线,47,49,4,1,99,4
+tap,BSC,ADV,ring8,八格回转 · 回転,26,49,5,1,51,1
+tap,BSC,ADV,ring8_arc,八环局部弧线,20,74,2,0,37,0
+tap,BSC,ADV,roll3,短促邻格滚奏,0,73,0,0,0,0
+tap,BSC,ADV,rotate_chord,旋转同押串,2,23,0,0,5,0
+tap,BSC,ADV,row3,横三押,33,128,16,8,78,8
+tap,BSC,ADV,row4,整行四押,333,531,238,113,1065,221
+tap,BSC,ADV,rows,横同押走四行,175,493,127,38,1023,105
+tap,BSC,ADV,same_chord_slow,同押原位再现,65,39,9,5,136,10
+tap,BSC,ADV,same_key_slow,同格回押 · 縦連,38,30,3,0,48,0
+tap,BSC,ADV,scatter,等距散打 · 乱打候选,49,524,49,28,1241,484
+tap,BSC,ADV,sext,二十四分 · 一拍六连细分连续型,0,13,0,0,0,0
+tap,BSC,ADV,shift_chord,同形平移,507,895,503,372,8012,2219
+tap,BSC,ADV,side_rush,偏侧连打,12,221,5,1,45,2
+tap,BSC,ADV,sixteenth,十六分连续型,3,160,3,3,4,3
+tap,BSC,ADV,skip_h,隔格横双押,136,466,111,64,1244,479
+tap,BSC,ADV,skip_v,隔格竖双押,23,280,19,2,195,2
+tap,BSC,ADV,split_chords,左右双押交替,57,326,41,10,131,12
+tap,BSC,ADV,square,小方块,327,460,205,87,808,126
+tap,BSC,ADV,stair,阶梯四连,7,68,2,1,28,3
+tap,BSC,ADV,sweep16,四组覆盖十六格,2,11,0,0,3,0
+tap,BSC,ADV,sweep_corner,两扫换轴,2,16,0,0,8,0
+tap,BSC,ADV,sweep_repeat,连续同向扫,14,139,8,3,53,3
+tap,BSC,ADV,sweep_reverse,连续反向扫,6,82,3,1,23,1
+tap,BSC,ADV,swing,长短拍 2∶1,1,29,1,1,2,2
+tap,BSC,ADV,switch_34,三连转十六分,0,4,0,0,0,0
+tap,BSC,ADV,switch_43,十六分转三连,0,1,0,0,0,0
+tap,BSC,ADV,sym_180,中心对称 · 点対称,370,650,310,124,1407,247
+tap,BSC,ADV,sym_90,四向对称,288,334,146,60,627,83
+tap,BSC,ADV,sym_lr,左右镜像,925,924,924,905,37146,13238
+tap,BSC,ADV,sym_run,中心对称同押串,2,54,1,0,5,0
+tap,BSC,ADV,sym_ud,上下镜像,461,609,341,107,2165,198
+tap,BSC,ADV,t5,T 形五押,0,2,0,0,0,0
+tap,BSC,ADV,tempo_change,变速节点,77,78,77,77,350,350
+tap,BSC,ADV,third2,二拍三连细分连续型,23,84,22,20,49,32
+tap,BSC,ADV,thirtytwo,三十二分连续型,0,6,0,0,0,0
+tap,BSC,ADV,three_d,斜向三连,13,288,11,4,56,14
+tap,BSC,ADV,three_h,横向三连,75,578,69,33,928,148
+tap,BSC,ADV,three_v,纵向三连,31,364,22,7,251,22
+tap,BSC,ADV,tresillo,3+3+2 节奏,16,132,15,13,58,32
+tap,BSC,ADV,triangle,等腰三角,5,66,1,0,49,0
+tap,BSC,ADV,triple_rush,多押连段,19,169,9,6,31,11
+tap,BSC,ADV,triplet,十二分 · 一拍三连连续型,6,86,5,5,7,6
+tap,BSC,ADV,two_lines,连续两次四连扫,17,193,8,3,84,5
+tap,BSC,ADV,ud_alt,上下交互,37,212,22,2,76,2
+tap,BSC,ADV,v5,V 形五押,0,3,0,0,0,0
+tap,BSC,ADV,weave,交织双线,15,169,12,3,133,10
+tap,BSC,ADV,weave4,交织双线八连,70,289,36,10,196,21
+tap,BSC,ADV,weave_chord,交织双线接同押收尾,38,158,10,0,59,0
+tap,BSC,ADV,wide_jump,大跨度连跳,68,592,58,11,250,15
+tap,BSC,ADV,wide_l,大直角三押,0,26,0,0,0,0
+tap,BSC,ADV,zig_pair6,三对错位六押,0,6,0,0,0,0
+tap,BSC,EXT,abab_slow,两格慢速交替,13,0,0,0,31,0
+tap,BSC,EXT,adj_h,相邻横双押,922,923,919,768,29208,3605
+tap,BSC,EXT,adj_v,相邻竖双押,330,791,302,45,2528,105
+tap,BSC,EXT,all16,全盘十六连,22,342,16,3,208,23
+tap,BSC,EXT,bar_copy,相邻小节再现,135,283,92,66,630,431
+tap,BSC,EXT,bar_ends6,满行接两端双押,0,33,0,0,0,0
+tap,BSC,EXT,bar_mid6,满行接中间双押,4,42,3,1,10,7
+tap,BSC,EXT,bar_mirror,镜像变奏,662,575,398,138,2840,217
+tap,BSC,EXT,bar_reprise,跨段复现,741,866,706,497,6267,2215
+tap,BSC,EXT,bar_reroute,同节奏换位,779,923,779,718,10845,4914
+tap,BSC,EXT,bar_retime,同走位变时值,17,29,1,0,28,0
+tap,BSC,EXT,bar_rotate,旋转变奏,414,121,65,9,855,9
+tap,BSC,EXT,beat,四分连续型,808,588,508,128,4813,223
+tap,BSC,EXT,bend,直角转折,21,473,16,4,203,7
+tap,BSC,EXT,block5,2×3 缺角五押,1,41,0,0,1,0
+tap,BSC,EXT,block6,2×3 满块,0,15,0,0,0,0
+tap,BSC,EXT,block8,2×4 满块,1,22,1,1,1,1
+tap,BSC,EXT,block_bar8,方块接长线八押,0,31,0,0,0,0
+tap,BSC,EXT,box_turn,2×2 小方框绕行,16,235,7,0,58,0
+tap,BSC,EXT,bracket5,短括号五押,0,19,0,0,0,0
+tap,BSC,EXT,chord_rush,同押串,165,878,161,73,597,141
+tap,BSC,EXT,chord_single,单押与同押交替,11,588,10,2,21,2
+tap,BSC,EXT,chord_weave,同押起手接交织双线,26,72,4,0,39,0
+tap,BSC,EXT,col3,竖三押,3,136,2,1,5,1
+tap,BSC,EXT,col4,整列四押,0,54,0,0,0,0
+tap,BSC,EXT,columns,纵同押走四列,26,189,6,1,130,1
+tap,BSC,EXT,corner,对角双押,16,547,11,2,42,3
+tap,BSC,EXT,cross5,斜十字,0,39,0,0,0,0
+tap,BSC,EXT,density_down,小节起音减半,1,530,1,1,1,1
+tap,BSC,EXT,density_up,小节起音翻倍,1,551,1,1,1,1
+tap,BSC,EXT,diag,相邻斜双押,156,889,151,50,1185,101
+tap,BSC,EXT,diagline,斜线同押,1,344,0,0,2,0
+tap,BSC,EXT,diamond4,菱形四押,1,103,0,0,1,0
+tap,BSC,EXT,dot16,附点十六分连续型,0,2,0,0,0,0
+tap,BSC,EXT,dot8,附点八分连续型,41,151,32,27,274,88
+tap,BSC,EXT,double_four,同步双线四连,94,151,18,3,297,5
+tap,BSC,EXT,eighth,八分连续型,93,834,92,46,452,139
+tap,BSC,EXT,embedded,夹同押三连线,34,742,31,11,124,28
+tap,BSC,EXT,end_h,横跨两端,871,902,852,399,13755,1273
+tap,BSC,EXT,end_v,纵跨两端,3,162,3,0,15,0
+tap,BSC,EXT,far13,远距双押 1×3,35,655,30,7,156,14
+tap,BSC,EXT,far22,斜跨双押 2×2,6,513,5,0,36,0
+tap,BSC,EXT,far23,远距双押 2×3,12,509,10,3,59,5
+tap,BSC,EXT,fast_burst,高速密集段,11,663,11,8,35,21
+tap,BSC,EXT,four_d,斜扫四连,6,183,3,0,14,0
+tap,BSC,EXT,four_h,横扫四连 · 横スライド,49,549,39,5,337,10
+tap,BSC,EXT,four_v,纵扫四连 · 縦スライド,11,315,6,1,56,2
+tap,BSC,EXT,gallop,长短拍 3∶1,0,33,0,0,0,0
+tap,BSC,EXT,h8,H 形八押,0,2,0,0,0,0
+tap,BSC,EXT,hourglass6,沙漏形六押,0,45,0,0,0,0
+tap,BSC,EXT,knight,桂马押 · 桂馬押し,29,776,28,5,203,13
+tap,BSC,EXT,knight_in,复合桂马押,46,863,43,17,115,26
+tap,BSC,EXT,knight_rush,桂马连段,5,306,3,0,14,0
+tap,BSC,EXT,l5,L 形五押,0,17,0,0,0,0
+tap,BSC,EXT,ladder6,平行三格双线,0,13,0,0,0,0
+tap,BSC,EXT,late_peak,尾段密度突增 · ラス殺し候选,0,26,0,0,0,0
+tap,BSC,EXT,lr_alt,左右交互 · 左右交互連打,204,785,201,27,836,38
+tap,BSC,EXT,mini_l,小 L,10,262,2,0,29,0
+tap,BSC,EXT,mirror_alternate,镜像交替,436,769,407,84,4477,235
+tap,BSC,EXT,mirror_chord,同押镜像应答,171,875,165,34,771,66
+tap,BSC,EXT,mirror_run,左右对称同押串,132,312,54,15,1062,31
+tap,BSC,EXT,missing_step,缺一格的四连,15,149,3,0,33,0
+tap,BSC,EXT,mix_rail,单行或单列混合节奏,52,662,44,11,177,23
+tap,BSC,EXT,mix_rail_long,连续两小节固定行列混合节奏,6,191,3,0,7,0
+tap,BSC,EXT,mix_side,分区混合节奏 · 混フレ,67,773,64,29,317,69
+tap,BSC,EXT,mix_side_long,连续两小节分区混合节奏,26,361,12,3,93,8
+tap,BSC,EXT,multi_ring,连续回转,3,12,0,0,3,0
+tap,BSC,EXT,n2,双押,925,925,924,914,48626,20998
+tap,BSC,EXT,n3,三押,47,785,39,17,165,23
+tap,BSC,EXT,n4,四押,514,892,499,293,2276,638
+tap,BSC,EXT,n5,五押,1,221,0,0,1,0
+tap,BSC,EXT,n6plus,六押及以上,8,405,7,5,14,11
+tap,BSC,EXT,notches6,双行错缺六押,0,79,0,0,0,0
+tap,BSC,EXT,offbeat,连续反拍,78,353,63,44,250,116
+tap,BSC,EXT,offset_hit,短间隔错位押,0,1,0,0,0,0
+tap,BSC,EXT,one_side_span,偏侧纵跨,3,313,3,0,15,0
+tap,BSC,EXT,opposed,反向双扫,0,92,0,0,0,0
+tap,BSC,EXT,oval6,六格椭圆,0,27,0,0,0,0
+tap,BSC,EXT,pairs_run,四对邻格连打,45,540,34,11,416,19
+tap,BSC,EXT,parallel,同向双扫,26,276,15,9,98,16
+tap,BSC,EXT,peak4,局部密度峰,3,206,0,0,5,0
+tap,BSC,EXT,plus5,正十字,0,13,0,0,0,0
+tap,BSC,EXT,point_alternate,点对称交替,77,476,54,2,293,4
+tap,BSC,EXT,point_chord,同押中心应答,442,833,423,85,2673,169
+tap,BSC,EXT,point_run,点对称四对连打,0,66,0,0,0,0
+tap,BSC,EXT,rapid_four,高速四连,0,318,0,0,0,0
+tap,BSC,EXT,reach,偏侧出张 · 出張,4,489,4,1,17,1
+tap,BSC,EXT,reach_border,分工临界,8,672,8,2,63,5
+tap,BSC,EXT,rect,长方形四角,121,583,71,8,299,14
+tap,BSC,EXT,repeat_unit,短句立即复读,167,259,85,11,586,24
+tap,BSC,EXT,reverse_gallop,短长拍 1∶3,0,30,0,0,0,0
+tap,BSC,EXT,ring12,外圈大回转 · 大回転,27,56,1,0,42,0
+tap,BSC,EXT,ring12_arc,外圈局部弧线,47,86,12,3,99,7
+tap,BSC,EXT,ring8,八格回转 · 回転,26,46,2,0,51,0
+tap,BSC,EXT,ring8_arc,八环局部弧线,20,95,3,0,37,0
+tap,BSC,EXT,roll3,短促邻格滚奏,0,319,0,0,0,0
+tap,BSC,EXT,rotate_chord,旋转同押串,2,53,0,0,5,0
+tap,BSC,EXT,row3,横三押,33,339,14,4,78,4
+tap,BSC,EXT,row4,整行四押,333,449,172,67,1065,106
+tap,BSC,EXT,rows,横同押走四行,175,463,87,14,1023,33
+tap,BSC,EXT,same_chord_slow,同押原位再现,65,15,3,0,136,0
+tap,BSC,EXT,same_key_slow,同格回押 · 縦連,38,13,1,0,48,0
+tap,BSC,EXT,scatter,等距散打 · 乱打候选,49,682,48,27,1241,283
+tap,BSC,EXT,sext,二十四分 · 一拍六连细分连续型,0,135,0,0,0,0
+tap,BSC,EXT,shift_chord,同形平移,507,920,504,260,8012,1043
+tap,BSC,EXT,side_rush,偏侧连打,12,467,9,1,45,4
+tap,BSC,EXT,sixteenth,十六分连续型,3,638,3,1,4,2
+tap,BSC,EXT,skip_h,隔格横双押,136,774,127,67,1244,263
+tap,BSC,EXT,skip_v,隔格竖双押,23,700,19,1,195,6
+tap,BSC,EXT,span_load,大跨度负担,0,2,0,0,0,0
+tap,BSC,EXT,split_chords,左右双押交替,57,457,38,1,131,1
+tap,BSC,EXT,square,小方块,327,460,164,29,808,38
+tap,BSC,EXT,stair,阶梯四连,7,106,3,0,28,0
+tap,BSC,EXT,sweep16,四组覆盖十六格,2,25,0,0,3,0
+tap,BSC,EXT,sweep_corner,两扫换轴,2,23,0,0,8,0
+tap,BSC,EXT,sweep_repeat,连续同向扫,14,254,6,0,53,0
+tap,BSC,EXT,sweep_reverse,连续反向扫,6,77,0,0,23,0
+tap,BSC,EXT,swing,长短拍 2∶1,1,45,1,1,2,2
+tap,BSC,EXT,switch_34,三连转十六分,0,20,0,0,0,0
+tap,BSC,EXT,switch_43,十六分转三连,0,22,0,0,0,0
+tap,BSC,EXT,sym_180,中心对称 · 点対称,370,856,350,105,1407,219
+tap,BSC,EXT,sym_90,四向对称,288,360,126,26,627,32
+tap,BSC,EXT,sym_lr,左右镜像,925,923,923,874,37146,8476
+tap,BSC,EXT,sym_run,中心对称同押串,2,182,2,0,5,0
+tap,BSC,EXT,sym_ud,上下镜像,461,769,404,59,2165,91
+tap,BSC,EXT,t5,T 形五押,0,15,0,0,0,0
+tap,BSC,EXT,tempo_change,变速节点,77,79,77,77,350,350
+tap,BSC,EXT,third2,二拍三连细分连续型,23,95,22,20,49,31
+tap,BSC,EXT,thirtytwo,三十二分连续型,0,66,0,0,0,0
+tap,BSC,EXT,three_d,斜向三连,13,531,11,3,56,6
+tap,BSC,EXT,three_h,横向三连,75,724,64,13,928,24
+tap,BSC,EXT,three_v,纵向三连,31,580,21,4,251,8
+tap,BSC,EXT,tresillo,3+3+2 节奏,16,145,13,10,58,21
+tap,BSC,EXT,triangle,等腰三角,5,302,0,0,49,0
+tap,BSC,EXT,triple_rush,多押连段,19,504,12,4,31,4
+tap,BSC,EXT,triplet,十二分 · 一拍三连连续型,6,193,6,6,7,7
+tap,BSC,EXT,two_lines,连续两次四连扫,17,301,9,1,84,1
+tap,BSC,EXT,u7,U / C 七押,0,2,0,0,0,0
+tap,BSC,EXT,ud_alt,上下交互,37,385,29,2,76,2
+tap,BSC,EXT,v5,V 形五押,0,22,0,0,0,0
+tap,BSC,EXT,weave,交织双线,15,351,8,1,133,1
+tap,BSC,EXT,weave4,交织双线八连,70,240,27,3,196,8
+tap,BSC,EXT,weave_chord,交织双线接同押收尾,38,150,12,0,59,0
+tap,BSC,EXT,wide_jump,大跨度连跳,68,715,63,6,250,12
+tap,BSC,EXT,wide_l,大直角三押,0,256,0,0,0,0
+tap,BSC,EXT,zig_pair6,三对错位六押,0,45,0,0,0,0

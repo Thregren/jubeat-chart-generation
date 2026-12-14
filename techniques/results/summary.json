@@ -1,0 +1,28 @@
+{
+  "sets_hold": 217,
+  "charts": 3429,
+  "heads": 1615550,
+  "holds": 22809,
+  "sets_tap": 926,
+  "exclude_mixed": 1,
+  "exclude_missing_path": 3,
+  "groups": 1036,
+  "candidate_sets": 1147,
+  "manifest_sha256": "ad60effa04bef6952fc772a4cfb50f1ad7803d76b24449595880328f10577449",
+  "unique_charts": 3391,
+  "same_sha_across_groups": 0,
+  "tags": 200,
+  "seen": 189,
+  "hits": 1695961,
+  "shapes": {
+    "instances": 360011,
+    "raw": 1766,
+    "canonical": 328
+  },
+  "paths": {
+    "instances": 229617,
+    "raw": 26172,
+    "canonical": 2840
+  },
+  "large_shapes": 464
+}

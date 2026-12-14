@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>jubeat 手法图鉴 · 公开版</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#15372e;background:#f5f6f2;--dark:#12352e;--green:#07664f;--border:#d6e0d9;--muted:#566f66}
+body,h1,h2,p{margin:0}
+header{background:var(--dark);color:white}header>div,main,footer{max-width:1220px;margin:auto;padding:22px 28px}
+header>div,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{gap:16px}header .sub{margin-left:auto;color:#c2e3d8}h1{font-size:24px}h2{font-size:23px;line-height:1.45;overflow-wrap:anywhere}
+button,input,select{background:white;border:1px solid var(--border);color:inherit;font:inherit;border-radius:9px;padding:7px 12px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button:hover,button:focus-visible{background:#e0f2e7}button.active{color:white;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c07c12;outline-offset:2px}
+nav{margin-bottom:16px}nav button{font-weight:600;padding-inline:18px}nav small{margin-left:auto}small,footer,.muted{color:var(--muted);font-size:13px}footer{padding-top:0}
+.layout{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:18px;align-items:start}
+aside,.card{background:white;border-radius:16px;border:1px solid var(--border);min-width:0;padding:20px}
+aside{padding:14px}.card+.card{margin-top:14px}#tools{display:grid;gap:9px}#tools>*{width:100%}
+#list{max-height:calc(100vh - 369px);min-height:210px;overflow-y:auto;margin-top:9px}
+#list button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:9px;border:0;font-size:14px;padding:9px;overflow-wrap:anywhere}
+#list button small{white-space:nowrap;font-variant-numeric:tabular-nums}#list button.active small{color:white}
+#detail{min-width:0}#detail p{margin:10px 0}#detail p:last-child{margin-bottom:0}#detail h3{font-size:16px;margin:0 0 10px}
+.badge{background:#e6f1e8;color:#0b6045;padding:2px 8px;border-radius:6px;font-size:13px}.warning{background:#fff0d6;color:#844d02}
+.counts{display:flex;gap:12px;margin-top:17px;flex-wrap:wrap}.counts div{flex:1 1 100px;border-top:1px solid var(--border);padding-top:8px}
+.counts b{display:block;font-size:23px;line-height:1.4;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid #e7eeea;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{white-space:nowrap;color:var(--muted);font-size:13px}
+td{font-variant-numeric:tabular-nums}td .bar{background:#e8eee9;height:5px;margin:4px 0 1px;border-radius:6px;min-width:42px}td .bar i{display:block;background:#168464;height:100%;border-radius:6px}
+.grid,.pad{display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:1;gap:4px;border-radius:12px;padding:7px;background:#153a31}
+.grid{width:100px}.grid span,.pad button{display:grid;place-items:center;min-width:0;min-height:0;color:#bbd1c9;background:#2c5047;font-size:11px;border-radius:4px;line-height:1;border:0;padding:0;aspect-ratio:1}
+.grid .lit,.pad .active{background:#adf2c1;color:#164930;font-weight:700}#logo .grid{width:44px;padding:1px;gap:2px}#logo span{border-radius:2px;font-size:0}
+.steps{margin:14px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.steps>div{text-align:center;background:#f3f6f2;border-radius:11px;padding:10px 5px;overflow-wrap:anywhere}
+.steps .grid{width:min(100%,112px);margin:0 auto 7px}.steps small{display:block}.steps b{font-size:14px}
+.pad{width:100%;max-width:258px;margin:auto}.pad button{font-size:17px;border-radius:7px}.pad button:hover{outline:2px solid #90dfbc;outline-offset:-2px}
+.wrap{overflow-x:auto}#size{display:block;margin-top:10px}.links{margin:10px 0}.links button{font-size:13px;padding:4px 8px}label{display:flex;align-items:center;gap:6px}
+@media(max-width:800px){header>div,main,footer{padding:15px}header .sub{margin-left:0;width:100%;font-size:13px}h1{font-size:21px}
+.layout{grid-template-columns:1fr;gap:12px}#list{max-height:176px;min-height:0}nav{gap:6px}nav button{padding:6px 10px;font-size:14px}nav small{width:100%;margin-left:0}
+.card{padding:15px}.steps{gap:5px}.steps .grid{gap:2px;padding:4px}.steps .grid span{font-size:9px}.steps b{font-size:12px}
+#tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#tools input,#tools label,#tools div,.pad{grid-column:1/-1}
+.counts div{flex-basis:38%}td,th{padding-inline:4px}.pad{max-width:186px}}
+@media(max-width:390px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div><div id="logo"></div><h1>jubeat 手法图鉴</h1><span>公开版</span><div id="headline" class="sub"></div></div></header>
+<main>
+<nav id="tabs" aria-label="手法库分区"></nav>
+<div class="layout">
+<aside><div id="tools"></div><small id="size" aria-live="polite"></small><div id="list"></div></aside>
+<article id="detail"></article>
+</div></main>
+<footer>公开版使用汇总统计和归一化句式，无需联网。面板从左到右、从上到下编号 1–16。一个片段可以同时命中多条规则。换手与声部标签仍需人工验证。</footer>
+<script>
+'use strict';
+const data=/*__AGGREGATES__*/null;
+const $=id=>document.getElementById(id),num=n=>Number(n).toLocaleString('en-US');
+const el=(kind,text='',cls='')=>{let e=document.createElement(kind);e.className=cls;e.textContent=text;return e};
+const btn=(s,f)=>{let b=el('button',s);b.onclick=f;return b};
+function grid(panels){
+ const box=el('div','','grid');
+ for(let i=1;i<=16;i++)box.append(el('span',i,panels.includes(i)?'lit':''));
+ return box
+}
+function card(title=''){let c=el('section','','card');if(title)c.append(el('h3',title));$('detail').append(c);return c}
+function title(c,s,badge='',warn=false){
+ let r=el('div','','row');r.append(el('h2',s));if(badge)r.append(el('span',badge,'badge'+(warn?' warning':'')));c.append(r)
+}
+function counts(c,values){
+ const row=el('div','','counts');
+ for(let [k,n] of values){let x=el('div');x.append(el('small',k),el('b',num(n)));row.append(x)}c.append(row)
+}
+function table(c,cols,rows){
+ const box=el('div','','wrap'), t=el('table'), h=el('tr');
+ cols.forEach(v=>h.append(el('th',v)));t.append(h);
+ for(let cells of rows){let tr=el('tr');for(let v of cells){
+  let cell=el('td');if(Array.isArray(v)){let [n,total]=v;cell.textContent=num(n)+' / '+num(total);
+   let bar=el('div','','bar'),b=el('i');b.style.width=(total?100*n/total:0)+'%';bar.append(b);cell.append(bar)
+  }else cell.textContent=v;tr.append(cell)
+ }t.append(tr)}box.append(t);c.append(box)
+}
+function input(label){
+ let x=el('input');x.type='search';x.placeholder=label;x.setAttribute('aria-label',label);$('tools').append(x);return x
+}
+function select(label,entries){
+ let x=el('select');x.setAttribute('aria-label',label);for(let [k,s] of entries)x.add(new Option(s,k));$('tools').append(x);return x
+}
+function listing(items,preselect=''){
+ const area=$('list');area.replaceChildren();$('detail').replaceChildren();
+ $('size').textContent=num(items.length)+' 项';
+ if(!items.length){card().append(el('p','没有匹配结果。请更换关键词或筛选条件。'));return}
+ let selected=null;
+ for(let [id,name,hint,action] of items){
+  let row=btn(name,()=>{if(selected)selected.classList.remove('active');row.classList.add('active');selected=row;$('detail').replaceChildren();action()});
+  row.dataset.id=id;row.append(el('small',hint));area.append(row);
+  if(id===preselect)selected=row
+ }
+ let first=selected||area.firstElementChild;first.click();area.scrollTop=first.offsetTop-area.firstElementChild.offsetTop
+}
+const summary=data.summary;
+const sections=[['rules','手法规则'],['phrases','八起音句式'],['panels','按面板查找'],['hands','换手复核']];
+function switchTo(section,key=''){
+ $('tools').replaceChildren();$('list').replaceChildren();$('detail').replaceChildren();$('size').textContent='';
+ for(let b of $('tabs').querySelectorAll('button'))b.classList.toggle('active',b.dataset.tab===section);
+ if(section==='rules')rules(key||'weave4');
+ if(section==='phrases')phrases();
+ if(section==='panels')panels();
+ if(section==='hands')hands()
+}
+function rules(initial){
+ const q=input('搜索名称、定义或 ID');
+ const groups=select('类别',[['','全部类别'],...[...new Set(Object.values(data.labels).map(v=>v.group))].map(v=>[v,v])]);
+ const grade=select('证据',[['','全部证据'],['几何','几何'],['结构','结构'],['候选','候选'],['empty','样本未见']]);
+ const refresh=(focus='')=>{
+  let query=q.value.trim().toLowerCase(),items=[];
+  for(let [id,v] of Object.entries(data.labels)){
+   if(groups.value&&v.group!==groups.value)continue;
+   if(grade.value==='empty'?v.windows>0:grade.value&&grade.value!==v.grade)continue;
+   if(![id,v.name,v.rule,v.group].join(' ').toLowerCase().includes(query))continue;
+   items.push([id,v.name,num(v.charts)+' 张',()=>rule(id,v)])
+  }listing(items,focus)
+ };
+ q.oninput=groups.onchange=grade.onchange=()=>refresh();refresh(initial)
+}
+function rule(id,v){
+ let c=card();title(c,v.name,v.grade,v.grade==='候选');c.append(el('small',v.group+'　·　'+id));
+ if(/^[■□]/.test(v.rule)){
+  let [glyph,...rest]=v.rule.split('。'),row=el('div','','row');
+  row.append(grid([...glyph.replace(/[^■□]/g,'')].flatMap((ch,j)=>ch==='■'?[j+1]:[])),el('p',rest.join('。')));c.append(row)
+ }else c.append(el('p',v.rule));
+ if(!v.windows)c.append(el('p','本次样本未见该写法，已保留定义。','muted'));
+ counts(c,[['命中窗口',v.windows],['谱面记录',v.charts],['完整套数',v.sets],['曲族',v.families]]);
+ let s=card('三档覆盖 · 命中谱数 / 样本谱数');
+ table(s,['套型','BSC','ADV','EXT'],['tap','hold'].map(t=>[t==='tap'?'普通':'长押',...['BSC','ADV','EXT'].map(d=>[(v.slots[t+'_'+d]||[0,0])[1],summary['sets_'+t]])]));
+ let ctrl=data.controls[id];
+ if(ctrl)s.append(el('p','普通 EXT 原谱 '+num(ctrl.actual)+' 个窗口。保持每次起音和按键数，在同一小节内重排四轮后平均 '+num(ctrl.mean)+' 个。该对照不衡量准确率。','muted'));
+ const rows=data.anchors.filter(r=>r[2]===id);
+ if(rows.length)table(card('定向核对的谱例'),['曲目','档位','命中','首例（秒）'],rows.map(r=>[r[0]+(r[3]?' · '+r[3]:''),r[1],r[4],r[5]||'—']));
+ const related=data.phrases.filter(r=>r[12].split(' ').includes(id)).slice(0,4);
+ if(related.length){let box=card('完整覆盖的句式示例'),row=el('div','','row links');
+ for(let r of related)row.append(btn(r[0],()=>{switchTo('phrases');let q=$('tools').querySelector('input');q.value=r[0];q.oninput()}));box.append(row)}
+}
+function steps(c,frames,ratios=[]){
+ const box=el('div','','steps');
+ frames.forEach((f,i)=>{let v=el('div');v.append(grid(f),el('b',f.join(' + ')),el('small',i===0?'起点':ratios.length?'间隔 × '+ratios[i-1]:'第 '+(i+1)+' 步'));box.append(v)});
+ c.append(box)
+}
+function distribution(c,values){
+ table(c,['统计项','BSC','ADV','EXT'],[['窗口数',...values.map(num)]])
+}
+function phrases(){
+ const search=input('输入句式 ID、标签或时距');
+ const mode=select('句式范围',[['','全部句式'],['review','优先复核'],['chord','含同押'],['uneven','非等间隔']]);
+ const refresh=()=>{
+  const q=search.value.trim().toLowerCase(),m=mode.value;
+  const list=data.phrases.filter(r=>(!m||m==='review'&&data.review.includes(r[0])||m==='chord'&&+r[3]||m==='uneven'&&r[2]!=='1·1·1·1·1·1·1')&&[r[0],r[1],r[2],r[12]].join(' ').toLowerCase().includes(q));
+  listing(list.map(r=>[r[0],r[0],num(r[4])+' 曲族',()=>phrase(r)]))
+ };
+ search.oninput=mode.onchange=refresh;refresh()
+}
+function phrase(r){
+ let c=card();title(c,r[0],data.review.includes(r[0])?'优先复核':'归一化句式',data.review.includes(r[0]));
+ c.append(el('p',r[1]));steps(c,r[1].split(' → ').map(s=>s.split('+').map(Number)),r[2].split('·'));
+ c.append(el('p','相对间隔 '+r[2]+'。每幅图表示一次起音，允许整体旋转、镜像和时间缩放。','muted'));
+ counts(c,[['曲族',r[4]],['谱面记录',r[5]],['窗口',r[6]],['同押帧',r[3]]]);
+ const d=card('三档分布');distribution(d,r.slice(7,10));
+ const labels=r[12].split(' ').filter(Boolean);
+ if(labels.length){
+  let row=el('div','','row links');d.append(el('p','可完整覆盖部分或全部实例的标签'),row);
+  for(let id of labels)row.append(btn(data.labels[id].name,()=>switchTo('rules',id)))
+ }else d.append(el('p','没有选定的长标签覆盖完整窗口。该句式也可能是长连段中的切片。','muted'))
+}
+function canonical(positions,isPath){
+ let candidates=[];
+ for(let t=0;t<8;t++){
+  let coords=positions.map(n=>{let a=(n-1)%4,b=Math.floor((n-1)/4);
+   if(t&1)[a,b]=[b,a];if(t&2)a=3-a;if(t&4)b=3-b;return [a,b]});
+  const dx=Math.min(...coords.map(p=>p[0])),dy=Math.min(...coords.map(p=>p[1]));
+  let v=coords.map(([x,y])=>1+x-dx+4*(y-dy));if(!isPath)v.sort((a,b)=>a-b);candidates.push(v)
+ }
+ return candidates.sort((a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0})[0].join('.')
+}
+function panels(){
+ const mode=select('查询方式',[['shapes','同押'],['paths','四键路径']]);
+ let selected=[1,7],pad=el('div','','pad'),bar=el('div','','row');
+ $('tools').append(pad,bar);bar.append(btn('撤回',()=>{selected.pop();refresh()}),btn('清空',()=>{selected=[];refresh()}));
+ mode.onchange=()=>{selected=mode.value==='paths'?[1,2,3,4]:[1,7];refresh()};
+ function refresh(){
+  const path=mode.value==='paths';pad.replaceChildren();
+  for(let p=1;p<=16;p++){
+   let key=btn(p,()=>{
+    if(path){if(selected.length===4)selected=[];selected.push(p)}
+    else if(selected.includes(p))selected=selected.filter(k=>k!==p);else selected.push(p);
+    refresh()
+   });key.classList.toggle('active',selected.includes(p));key.setAttribute('aria-pressed',selected.includes(p));pad.append(key)
+  }
+  $('detail').replaceChildren();$('size').textContent=path?'依次选 4 格，选满后再点可重新开始。':'选择至少两格，重复点选可取消。';
+  let c=card();let v=path?[...selected]:[...selected].sort((a,b)=>a-b);
+  title(c,v.join(path?' → ':' + ')||'请选择面板',path?'四键路径':'同时新按');
+  if(path?v.length!==4:v.length<2)return;
+  if(path)steps(c,v.map(n=>[n]));
+  const [raw,pooled]=data[mode.value],same=raw[v.join('.')],group=pooled[canonical(v,path)];
+  c.append(el('p',path?'连续四个近似等间隔的普通单点，每步不超过 90 tick。':'按同一时刻所有新按格精确匹配，含长押头。','muted'));
+  const a=card('原坐标匹配'),b=card('同形匹配 · 包含平移、旋转和镜像');
+  for(let [box,entry] of [[a,same&&same.slice(1)],[b,group]]){
+   if(!entry){box.append(el('p','样本中没有匹配实例。'));continue}
+   counts(box,[['窗口',entry[0]],['谱面记录',entry[1]],['曲族',entry[2]]]);distribution(box,entry.slice(-3))
+  }
+ }
+ refresh()
+}
+function hands(){
+ let q=input('筛选曲名或艺人'),mode=select('优先级',[['','全部优先级'],['1','1 · 分配一致'],['2','2 · 有等价解'],['3','3 · 对代价敏感']]);
+ const refresh=()=>{
+  const list=data.hands.filter(r=>(!mode.value||r[0]===mode.value)&&(r[1]+' '+r[2]).toLowerCase().includes(q.value.trim().toLowerCase()));
+  listing(list.map((r,i)=>[String(i),r[1]+' · '+r[3],r[7]+' s',()=>{
+   let c=card();title(c,r[1],'优先级 '+r[0],true);
+   c.append(el('p',r[2]+'　'+r[3]+' '+r[4]+'　'+r[7]+' 秒起'));
+   let row=el('div','','row');row.append(grid([+r[6]]),el('b','持有 '+r[6]+' 号格'));c.append(row);
+   let b=card('两种手距下的换手比较');table(b,['每次换手代价','3','6','9'],[['该持有格',...r.slice(8)]]);
+   b.append(el('p','一致表示两种手距的各自最优方案都在此长押换手。可选表示还存在等价方案。候选只用于安排试玩，不能据此断言玩家实际如何操作。','muted'),btn(data.labels[r[5]].name,()=>switchTo('rules',r[5])))
+  }]))
+ };q.oninput=mode.onchange=refresh;refresh()
+}
+$('logo').append(grid([2,3,5,8,9,12,14,15]));
+$('headline').textContent=num(summary.charts)+' 张谱　·　'+summary.tags+' 条规则　·　'+num(data.phrases.length)+' 种句式';
+for(let [k,s] of sections){let b=btn(s,()=>switchTo(k));b.dataset.tab=k;$('tabs').append(b)}
+$('tabs').append(el('small',summary.seen+' 条规则有实例 · 离线浏览'));switchTo('rules')
+</script>
+</html>

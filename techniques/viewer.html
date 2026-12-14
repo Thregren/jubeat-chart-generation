@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>手法图鉴 · Jubeat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#172923;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--green:#07634f;--border:#dce3de;--muted:#587069}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cedbd4;padding:7px 10px;border-radius:8px;min-width:0}
+button,select{cursor:pointer}button:hover,button.on{background:#e0f2ea;color:#075d49;border-color:#85baa9}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #0e8d84;outline-offset:1px}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.04em}h2{font-size:25px;line-height:1.3}h3{font-size:16px}small,.dim{color:var(--muted);font-size:12px}header{display:flex;align-items:center;gap:14px;padding:15px 26px;background:#112f29;color:#fff}header small{color:#bad9ce}header .total{margin-left:auto;color:#c8e4da;font-size:13px}#logo{display:grid;grid-template-columns:repeat(4,7px);gap:2px}#logo i{height:7px;background:#3a6156;border-radius:2px}#logo i.lit{background:#99ebbd}
+main{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1490px;margin:auto;gap:22px;padding:20px 24px}
+aside{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 46px);display:flex;flex-direction:column}
+.tools,.row,.nav,.chips,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools input{width:100%}.tools select{flex:1}#tags{overflow:auto;margin-top:10px;padding-right:4px}#tags button{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;text-align:left;border:0;padding:7px 8px;gap:5px;font-size:13px}#tags button:hover{background:#e5ede7}#tags button.on{color:white;background:var(--green)}#tags button.on small{color:white}.group{font-size:12px;color:#587069;letter-spacing:.06em;padding:13px 8px 4px;font-weight:650}
+section{min-width:0}.card{background:white;border:1px solid var(--border);border-radius:15px;padding:18px 21px;margin-bottom:13px}
+#summary{display:flex;gap:14px;justify-content:space-between}#rule{margin-top:8px;color:#435d53;max-width:680px}.stats{white-space:nowrap;text-align:right}.stats b{font-size:21px;color:var(--green)}.row>*{min-width:0}#grade,.badge{border-radius:6px;background:#e4efe9;color:#175e4a;padding:3px 7px;font-size:12px}#grade.weak{background:#ffeed3;color:#8c4714}
+.nav{margin-block:10px}#songQ{flex:1 1 160px}#songs{width:100%;font-weight:600}#occ{flex:1}#evidence{font-size:13px;font-weight:600;color:#06604c}
+#display{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;margin-top:12px;border-top:1px solid var(--border);padding-top:16px}
+#grid,.mini{display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:1;gap:6px;background:#142f29;border-radius:14px;padding:10px}
+#grid span{border-radius:8px;display:grid;position:relative;place-items:center;color:#97b7ad;background:#27473f;font-size:17px;font-weight:500;line-height:1}
+#grid span b{position:absolute;font-size:10px;bottom:4px;right:4px}#grid span.tap,.mini .tap{background:#a5f2c4;color:#0a4c35;font-weight:700}#grid span.start,.mini .start{background:#ffcc77;color:#462e0c;font-weight:700}#grid span.active,.mini .active{background:#a3d9ff;color:#173755}#grid span.end,.mini .end{background:#f9aabb;color:#722540}
+.legend{font-size:12px;gap:9px;margin-top:8px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:4px}
+#steps{display:flex;gap:6px;overflow:auto;padding:6px 3px 10px}#steps button{width:71px;flex:none;padding:4px;font-size:11px}#steps button.on{box-shadow:0 0 0 2px #0c7860}.mini{padding:4px;gap:2px;border-radius:6px}.mini i{background:#395b52;border-radius:2px}
+#time{font-variant-numeric:tabular-nums;font-size:18px;flex:1}#detail{margin:7px 0 11px;line-height:1.8;overflow-wrap:anywhere}.chips button{font-size:12px;padding:4px 7px}.chips{gap:5px}#track{width:100%;height:24px;accent-color:var(--green);padding:0}#other{max-height:108px;overflow:auto;margin-top:5px}
+#empty{padding:22px}#error{color:#922}[hidden]{display:none!important}details{margin:8px 0}summary{cursor:pointer;color:#155b46}.foot{padding:0 2px 18px;color:var(--muted);font-size:12px}#review{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}#note{flex:1}
+@media(max-width:940px){main{grid-template-columns:235px minmax(0,1fr);gap:12px;padding:12px}#display{grid-template-columns:210px minmax(0,1fr);gap:10px}.card{padding:14px}#summary{display:block}.stats{text-align:left}#grid span{font-size:14px}#grid span b{font-size:8px}}
+@media(max-width:770px){header .total{display:none}main{display:block}aside{position:static;max-height:255px;margin-bottom:14px}#display{grid-template-columns:1fr}#grid{max-width:275px;margin:auto}.legend{justify-content:center}h2{font-size:22px}header{padding:10px 14px}#note{flex-basis:100%}}
+#lookup,#phraseBox,#handBox{background:white;border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin:0 0 12px}#pad{display:grid;grid-template-columns:repeat(4,36px);gap:4px}#pad button{font-size:13px;aspect-ratio:1;padding:0}#pad button.chosen{background:#07634f;color:white}.finder{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:10px 0}#patternCode{font-weight:600;overflow-wrap:anywhere}#findPattern:not(:disabled){background:#075d49;color:white}
+#phraseList,#handPick{min-width:0;flex:1;width:100%;max-width:100%}#phraseQ{min-width:90px;flex:1}#rule{overflow-wrap:anywhere}#summary>div:first-child{min-width:0}
+header{padding:10px 24px}
+#finders{display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:8px;margin-bottom:12px}#finders details{margin:0;min-width:0}#finders details[open]{grid-column:1/-1}#finders summary{font-size:13px}
+#trio{border-top:1px solid var(--border);padding-top:10px}#trioRows{max-width:100%;overflow:auto;margin-top:8px}
+#trio table{border-collapse:separate;border-spacing:2px;font-size:13px;min-width:100%;white-space:nowrap}#trio th,#trio td{padding:5px 9px;text-align:center;background:#eff4f0;border-radius:4px}#trio tr th:first-child{position:sticky;left:0;z-index:1;background:#e2eee6}#trio .here,#trio tr th.selected{background:#155e4c;color:white}#trio .context{background:#f7f7f4;color:#677570}#trio td small{display:block;color:inherit}
+@media(max-width:960px){#finders{grid-template-columns:1fr}#finders details{padding:8px 10px}}
+#rule .symbol{display:inline-grid;grid-template-columns:repeat(4,10px);gap:2px;vertical-align:middle;margin-right:10px;background:#183b33;border-radius:6px;padding:5px}#rule .symbol i{width:10px;height:10px;border-radius:2px;background:#42645b}#rule .symbol i.on{background:#a5f2c4}
+</style>
+<header><div id="logo"></div><div><h1>手法图鉴</h1><small>JUBEAT　/　官方街机谱研究</small></div><div class="total" id="total"></div></header>
+<main><aside><div class="tools"><input id="query" placeholder="搜索手法、关键词或 ID" aria-label="搜索手法"><select id="groups" aria-label="手法类别"><option value="">全部类别</option></select><select id="grades" aria-label="证据类型"><option value="">全部证据</option><option>几何</option><option>结构</option><option>候选</option></select></div>
+<div class="row" style="justify-content:space-between;margin:9px 8px 0"><small id="found"></small><small>覆盖谱数</small></div><div id="tags"></div></aside>
+<section><div id="finders"><details id="lookup"><summary>按面板找实例</summary><div class="finder"><div id="pad"></div><div style="flex:1;min-width:170px"><div class="row"><select id="kind" aria-label="类型"><option value="s">同押</option><option value="p">四键路径</option></select><label><input id="similar" type="checkbox"> 包含同形变换</label></div><p id="patternCode"></p><small id="patternStatus"></small><div class="nav"><button id="undo">撤回</button><button id="clearPad">清空</button><button id="findPattern">查找实例</button></div></div></div></details><details id="phraseBox"><summary id="phraseTitle">跨曲句式</summary>
+<div class="nav"><select id="phraseType" aria-label="选择句式类别"><option value="">全部句式</option><option value="chord">含同押</option><option value="rhythm">非等间隔</option><option value="unnamed">无整段覆盖标签</option><option value="open">至少五曲族覆盖不足</option><option value="review">优先复核句式</option></select><input id="phraseQ" placeholder="搜索句式 ID、间隔或标签" aria-label="搜索句式"><small id="phraseCount"></small></div>
+<div class="row"><select id="phraseList" aria-label="选择八起音句式"></select><button id="showPhrase">查看句式</button></div>
+<small>跨至少五个曲族，允许旋转、镜像和时距整体缩放。覆盖不足指所选走位和扫键规则覆盖不到八次起音中的六次，仍可能是慢速变体或连段切片。</small></details>
+<details id="handBox"><summary>换手复核清单</summary>
+<div class="nav"><select id="handPick" aria-label="选择换手候选"></select><button id="jumpHand">定位长押</button></div>
+<small>优先级 1 在两种手距、三档代价下都一致，2 允许等价方案，3 对代价更敏感。均需试玩。</small></details></div>
+<div class="card" id="summary"><div><div class="row"><h2 id="title">正在打开本地图鉴</h2><span id="grade"></span></div><p id="rule"></p><div id="research" class="dim" style="margin-top:6px"></div></div><div class="stats" id="stats"></div></div>
+<div class="card"><div class="chips" id="preset"></div>
+<div class="nav"><input id="songQ" placeholder="筛选曲名或艺人" aria-label="筛选曲名或艺人"><select id="trackFilter" aria-label="套型"><option value="">全部套型</option><option value="tap">普通套</option><option value="hold">长押套</option></select><select id="slot" aria-label="难度"><option value="">全部难度</option><option>BSC</option><option>ADV</option><option>EXT</option></select><button id="reset">清除筛选</button></div>
+<div id="empty" hidden></div><div id="example" hidden>
+<select id="songs" aria-label="匹配谱面"></select><small id="credit"></small>
+<div class="nav"><button id="prev" aria-label="上个实例">‹</button><select id="occ" aria-label="选择手法实例"></select><button id="next" aria-label="下个实例">›</button></div>
+<div class="row"><span id="evidence"></span><small id="stamp"></small></div>
+<div id="display"><div><div id="grid"></div><div class="legend"><span style="--c:#a5f2c4">点按</span><span style="--c:#ffcc77">长押头</span><span style="--c:#a3d9ff">持续</span><span style="--c:#f9aabb">松开</span></div></div>
+<div style="min-width:0"><div class="row"><strong id="time"></strong><button id="back">← 前一步</button><button id="forward">后一步 →</button></div>
+<input type="range" id="track" min="0" value="0" aria-label="按键时刻"><div id="steps"></div>
+<div id="detail"></div><small>此时重叠的标签 · 点击跳转</small><div id="other" class="chips"></div></div></div>
+<details id="trio"><summary>同套三档对照　·　对齐当前片段</summary><small>以命中起点为 0。灰底包含前后各 90 tick 的上下文，深色列是起点。按原谱时刻对齐，可横向滚动。</small><div id="trioRows"></div></details>
+<div id="review"><div class="row"><select id="verdict" aria-label="判断"><option>待复核</option><option>吻合</option><option>误报</option><option>边界不准</option><option>需要试玩</option></select><input id="note" placeholder="记录手法、替代打法或漏检" aria-label="复核笔记"><button id="save">记录本例</button><button id="download">导出复核</button></div><small id="reviewCount">笔记只保留在当前页面，关闭前请导出。</small></div>
+</div><p id="error" role="alert"></p></div>
+<div class="foot">数据只在本地读取。面板按从左到右、从上到下编号 1–16。每秒 300 tick，时刻以原谱为准。小图包含前后各两个事件，左右键逐步查看。
+<details><summary>怎样读这些数字？</summary>“窗口”是命中区间，同一段可以有多个重叠窗口。“谱数”按谱面记录去重。“几何”描述位置与时序，“结构”来自阈值规则，“候选”需要人工复核。箭头格不是持续占用格。移动手法描述谱面轨迹，无法还原玩家实际使用的手指。</details></div>
+</section></main>
+<script>
+const data=/*__DATA__*/null, blocks=/*__CHARTS__*/[];
+const $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
+function make(tag,text='',cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;return el}
+function button(text,fn,cls=''){let b=make('button',text,cls);b.onclick=fn;return b}
+function opt(el,label,value){el.add(new Option(label,value))}
+const keys=Object.keys(data.tags), cats=[...new Set(keys.map(k=>data.tags[k].group))],num=x=>x.toLocaleString('en-US'), sec=t=>(t/300).toFixed(3)+' s';
+// Compare the exact same tick range in the three slots of this one set.
+let trioJob=0,trioBase=-1,trioNotes=null;
+async function unpack(i){
+ const input=Uint8Array.from(atob(blocks[i]),c=>c.charCodeAt(0));
+ return new Response(new Blob([input]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+}
+async function compareTrio(){
+ const job=++trioJob;
+ if(!$('trio').open||$('example').hidden||!sel.length)return;
+ const base=Math.floor(song/3)*3;
+ let [,start,end]=sel[cursor];
+ let left=Math.max(0,start-90),right=end+90;
+ const output=$('trioRows');output.replaceChildren();
+ try{
+  if(trioBase!==base){
+   const parts=await Promise.all([base,base+1,base+2].map(i=>i===cache?Promise.resolve([notes]):unpack(i)));
+   if(job!==trioJob)return;
+   trioBase=base;trioNotes=parts.map(x=>x[0])
+  }
+  let bySlot=[],times=new Set([start,end]);
+  for(let list of trioNotes){
+   let entries=new Map();
+   const add=(t,name)=>{if(!entries.has(t))entries.set(t,[]);entries.get(t).push(name);times.add(t)};
+   for(let [a,p,b,q] of list){
+    if(a>right)break;
+    if(a>=left)add(a,(b?'按住 ':'')+(p+1));
+    if(b&&b>=left&&b<=right)add(b,'松 '+(p+1))
+   }
+   bySlot.push(entries)
+  }
+  const table=make('table'),top=make('tr');top.append(make('th','相对 tick'));
+  let axis=[...times].sort((a,b)=>a-b);
+  for(let t of axis)top.append(make('th',(t>start?'+':'')+(t-start),t===start?'here':t<start||t>end?'context':''));
+  table.append(top);
+  for(let j=0;j<3;j++){
+   let tr=make('tr'),s=data.songs[base+j];
+   tr.append(make('th',s[2]+' '+s[3],base+j===song?'selected':''));
+   for(let t of axis){
+    let item=bySlot[j].get(t)||[];
+    let held=trioNotes[j].filter(([a,p,b])=>a<t&&t<b).map(x=>x[1]+1);
+    let cell=make('td',item.join(' + ')||'·',t===start?'here':t<start||t>end?'context':'');
+    if(held.length)cell.append(make('small','持续 '+held.join('+')));
+    cell.title=sec(t);tr.append(cell)
+   }
+   table.append(tr)
+  }
+  output.append(table)
+ }catch(error){output.textContent='无法读取对照谱。'+error}
+}
+$('trio').ontoggle=compareTrio;
+
+let key='ring8', song=-1, cache=-1, notes=[],hits=[],bars=[],all=[], sel=[],cursor=0,frames=[],step=0,token=0, reviews=new Map();
+const aliases={knight:'骑士 跳马 knight',ring8:'八环 转圈 回旋',ring12:'十二 外周 转圈',lr_alt:'左右轮打',scatter:'乱打 散点',reach:'出差 远征',hold:'HOLD 拘束',mix_rail:'混フレ 混合声部',mix_side:'分声部 混合声部',swap_hint:'换指 换手 持ち替え',release_h:'H字 文字押',four_h:'横滑 横向四连',four_v:'竖滑 纵向四连'};
+function menu(){
+ const q=$('query').value.trim().toLowerCase(),gg=$('groups').value,gr=$('grades').value;
+ let total=0; $('tags').replaceChildren();
+ for(let g of cats){
+  let list=keys.filter(k=>{let v=data.tags[k];return (!gg||v.group===gg)&&v.group===g&&(!gr||v.grade===gr)&&[k,v.name,v.rule,g,aliases[k]||''].join(' ').toLowerCase().includes(q)});
+  if(!list.length)continue;
+  $('tags').append(make('div',g,'group'));
+  for(let k of list){let v=data.tags[k];total++;
+   let b=button(v.name,()=>choose(k),k===key?'on':'');b.dataset.key=k;b.append(make('small',num(v.charts)));$('tags').append(b)}
+ }
+ txt('found',total+' 个标签');if(!total)$('tags').append(make('small','没有匹配项，试试更短的关键词。'))
+}
+function clearFilters(){for(let id of ['songQ','trackFilter','slot'])$(id).value=''}
+function choose(k,preferred=-1,near=null,hint=''){
+ key=k;const v=data.tags[k];txt('title',v.name);txt('grade',v.grade);$('grade').className=v.grade==='候选'?'weak':'';
+ txt('rule',v.rule+(v.grade==='候选'?' 仅供复核。':''));$('stats').replaceChildren(make('b',num(v.charts)+' 张谱'),make('br'),make('small',num(v.families)+' 曲族 · '+num(v.windows)+' 窗口'));
+ if(/^[■□]/.test(v.rule)){
+   const grid=make('span','','symbol'),glyph=v.rule.split('。')[0];
+   grid.setAttribute('role','img');grid.setAttribute('aria-label',glyph);
+   const cells=glyph.replace(/[^■□]/g,'').padEnd(16,'□');
+   for(let cell of cells)grid.append(make('i','',cell==='■'?'on':''));
+   $('rule').replaceChildren(grid,document.createTextNode(v.rule.slice(glyph.length+1)))
+ }
+ let ctl=data.controls?.[k],u=v.slots;
+ let breakdown=(t)=>['BSC','ADV','EXT'].map(l=>(u[t+'_'+l]||[0,0])[1]).join(' / ');
+ let info=u?'覆盖谱数（BSC / ADV / EXT）　普通 '+breakdown('tap')+'　长押 '+breakdown('hold'):'';
+ if(ctl)info+='。普通 EXT 原谱 '+num(ctl.actual)+' 个窗口，小节内同押数分组乱序后平均 '+num(ctl.mean)+' 个。'+(ctl.actual<=ctl.mean?'这项在乱序中也很常见，仅作描述。':'');
+ if(v.unique_charts!=null)info+='　共 '+num(v.sets)+' 套，'+num(v.unique_charts)+' 份不同事件文件。';txt('research',info);
+ for(let b of $('tags').querySelectorAll('button'))b.classList.toggle('on',b.dataset.key===key);
+ const q=$('songQ').value.trim().toLowerCase(),slot=$('slot').value,track=$('trackFilter').value,id=keys.indexOf(k);
+ let list=[];for(let i=0;i<data.songs.length;i++){
+   let [name,artist,d,lv,t,c]=data.songs[i];
+   if(c[id]&&(!slot||slot===d)&&(!track||track===t)&&(name+' '+artist).toLowerCase().includes(q))list.push(i)}
+ list.sort((a,b)=>data.songs[b][5][id]-data.songs[a][5][id]||a-b);
+ $('songs').replaceChildren();$('empty').hidden=!!list.length;$('example').hidden=true;token++;
+ if(!list.length){txt('empty',v.charts?'当前筛选没有实例，清除筛选后可看其他谱面。':'已定义识别规则，此样本未发现符合条件的实例。');return}
+ let opts=document.createDocumentFragment();
+ for(let i of list){let [name,,d,lv,t,c]=data.songs[i];opts.append(new Option(name+'　'+d+' '+lv+' · '+(t==='hold'?'长押':'普通')+' · '+c[id]+' 例',i))}
+ $('songs').append(opts);
+ $('songs').value=list.includes(preferred)?preferred:list[0];loadSong(near,hint)
+}
+async function loadSong(near=null,hint=''){
+ let job=++token;let idx=+$('songs').value;txt('error','');
+ try{
+  if(cache!==idx){
+   let parsed=await unpack(idx);
+   if(job!==token)return;
+   [notes,hits,bars]=parsed;cache=idx;
+   all=[...new Set(notes.flatMap(n=>n[2]?[n[0],n[2]]:[n[0]]).concat(hits.filter(h=>keys[h[0]]==='tempo_change').map(h=>h[1])))].sort((a,b)=>a-b);
+  }
+  song=idx;
+  let s=data.songs[idx];txt('credit',s[1]+' · '+s[7]+' · SHA256 '+s[6]+'…');
+  sel=key==='custom'?exampleIndex.get(idx):hits.filter(h=>keys[h[0]]===key);$('occ').replaceChildren();
+  sel.forEach((h,i)=>opt($('occ'),(i+1)+' / '+sel.length+'　'+sec(h[1])+(h[2]===h[1]?'':' – '+sec(h[2])),i));
+  let n=hint?sel.findIndex(h=>near===null?(h[3]||'').includes(hint):h[1]===near&&(h[3]||'').startsWith(hint)):near===null?0:sel.findIndex(h=>h[1]<=near&&near<=h[2]);
+  $('example').hidden=false;pick(Math.max(0,n),near)
+ }catch(err){txt('error','读取失败。请用新版 Safari、Chrome 或 Edge 打开。'+err)}
+}
+function pick(n,near=null){
+ cursor=Math.min(sel.length-1,Math.max(0,n));$('occ').value=cursor;
+ $('prev').disabled=!cursor;$('next').disabled=cursor===sel.length-1;
+ let [,a,b,ev]=sel[cursor];txt('stamp','tick '+a+(a!==b?' – '+b:'')+' · '+key);
+ txt('evidence',ev||'');
+ let begin=all.findIndex(t=>t>=a),after=all.findIndex(t=>t>b);
+ frames=all.slice(Math.max(0,begin-2),after<0?all.length:after+2);
+ $('track').max=frames.length-1;let v=reviews.get(reviewKey());$('verdict').value=v?.verdict||'待复核';$('note').value=v?.note||'';
+ draw(Math.max(0,frames.indexOf(near!==null&&frames.includes(near)?near:a)));compareTrio();
+}
+function state(t){
+ let cells=Array.from({length:16},()=>['','']);
+ for(let [a,p,b,q] of notes){
+  if(a>t)break;
+  if(!b&&a===t)cells[p]=['tap',''];
+  else if(b>=t&&b)cells[p]=[a===t?'start':b===t?'end':'active',b===t?'松':'→'+(q+1)]
+ }
+ return cells
+}
+function draw(i){
+ step=Math.min(frames.length-1,Math.max(0,i));let t=frames[step], cells=state(t),[,a,b]=sel[cursor];
+ $('back').disabled=!step;$('forward').disabled=step===frames.length-1;$('track').value=step;
+ txt('time',sec(t));$('grid').replaceChildren();$('steps').replaceChildren();
+ cells.forEach(([c,d],p)=>{let box=make('span',p+1,c);if(d)box.append(make('b',d));$('grid').append(box)});
+ for(let j=Math.max(0,step-8);j<Math.min(step+9,frames.length);j++){
+  let t2=frames[j];let btn=button('',()=>draw(j),j===step?'on':'');let mini=make('div','','mini');
+  for(let [kind] of state(t2))mini.append(make('i','',kind));
+  btn.append(mini,make('div',t2<a||t2>b?'邻近':'#'+(j-frames.indexOf(a)+1)));
+  btn.title=sec(t2);$('steps').append(btn);
+ }
+ let current=$('steps').querySelector('.on');$('steps').scrollLeft=current.offsetLeft-$('steps').offsetLeft-$('steps').clientWidth/2+35;
+ const info=[];for(let [k,title] of [['tap','点按'],['start','起押'],['active','持续'],['end','释放']]){
+  const ns=cells.flatMap(([label,d],i)=>label===k?[String(i+1)+(k==='start'?d:'')]:[]);
+  if(ns.length)info.push(title+' '+ns.join('、'))}
+ txt('detail',(t<a||t>b?'相邻时刻 · ':'')+'小节序号 '+bars.filter(x=>x<=t).length+' · '+t+' tick　'+info.join('　'));
+ $('other').replaceChildren();for(let id of new Set(hits.filter(h=>h[1]<=t&&t<=h[2]).map(h=>h[0]))){
+   let k=keys[id];if(k!==key)$('other').append(button(data.tags[k].name,()=>choose(k,song,t)))}
+ if(!$('other').children.length)$('other').append(make('small','无其他命中'))
+}
+function reviewKey(){return [song,data.tags[key].id||key,...sel[cursor].slice(1)].join('|')}
+$('save').onclick=()=>{
+ const [name,artist,slot,level,track,,sha]=data.songs[song], [,start,end,evidence]=sel[cursor];
+ reviews.set(reviewKey(),{name,artist,slot,level,track,shaPrefix:sha,key,customId:data.tags[key].id,start,end,evidence,verdict:$('verdict').value,note:$('note').value});
+ txt('reviewCount','当前页面已记录 '+reviews.size+' 例，关闭前请导出。')
+};
+$('download').onclick=()=>{
+ let a=make('a');a.href=URL.createObjectURL(new Blob([JSON.stringify([...reviews.values()],null,2)],{type:'application/json'}));
+ a.download='jubeat-reviews.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+for(let id of ['query','groups','grades'])$(id).oninput=menu;
+for(let id of ['songQ','trackFilter','slot'])$(id).oninput=()=>choose(key,song);
+$('reset').onclick=()=>{clearFilters();choose(key)};
+$('songs').onchange=()=>loadSong();$('occ').onchange=()=>pick(+$('occ').value);
+$('prev').onclick=()=>pick(cursor-1);$('next').onclick=()=>pick(cursor+1);
+$('back').onclick=()=>draw(step-1);$('forward').onclick=()=>draw(step+1);
+$('track').oninput=()=>draw(+$('track').value);
+document.onkeydown=e=>{if(!$('example').hidden&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();draw(step+(e.key==='ArrowLeft'?-1:1))}};
+function sample(k,n,slot,hint=''){
+ clearFilters();for(let id of ['query','groups','grades'])$(id).value='';menu();
+ choose(k,data.songs.findIndex(s=>s[0]===n&&s[2]===slot),null,hint);
+ let current=$('tags').querySelector('.on');if(current)$('tags').scrollTop=current.offsetTop-$('tags').offsetTop-50;
+}
+for(let args of [['八格回转','ring8','In Scottish Highlands','EXT'],['外圈大回转','ring12','GIGA BREAK','ADV'],['双线四连','double_four','Icicles','EXT'],['底行混合节奏','mix_rail','STELLAR WIND','EXT','第4行'],['松键拼 H','release_h',"We're so Happy [ 2 ]",'EXT'],['远距交接','relay_swap','veRtrageS','BSC','4 → 16'],['换手方案','swap_option','veRtrageS','BSC','16 号'],['左列混合节奏','mix_rail','STELLAR WIND','ADV','第1列']]){
+ $('preset').append(button(args[0],()=>sample(...args.slice(1))))
+}
+for(let g of cats)opt($('groups'),g,g);
+txt('total',keys.length+' 条规则　·　'+keys.filter(k=>data.tags[k].charts).length+' 条有实例　·　'+num(data.songs.length)+' 张谱');
+for(let i=0;i<16;i++)$('logo').append(make('i','',[1,2,4,7,8,11,13,14].includes(i)?'lit':''));
+const dictionary=/*__DICT__*/{};
+let exampleIndex=new Map(),selected=[],serial=0;
+function canonical(seq,kind){
+ let choices=[];
+ for(let k=0;k<8;k++){
+  const p=seq.map(n=>{let a=(n-1)%4,b=Math.floor((n-1)/4);if(k&1)[a,b]=[b,a];if(k&2)a=3-a;if(k&4)b=3-b;return [a,b]});
+  const xmin=Math.min(...p.map(x=>x[0])),ymin=Math.min(...p.map(x=>x[1]));
+  const v=p.map(([x,y])=>1+x-xmin+4*(y-ymin));if(kind==='s')v.sort((a,b)=>a-b);
+  choices.push(v)
+ }
+ return choices.sort((a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0})[0].join('.')
+}
+function redrawInput(){
+ $('pad').replaceChildren();let kind=$('kind').value;
+ for(let i=1;i<=16;i++){
+  let ns=selected.flatMap((x,j)=>x===i?[j+1]:[]);
+  let b=button(ns.length&&kind==='p'?ns.join(','):String(i),()=>{
+    if(kind==='s')selected=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];
+    else if(selected.length<4)selected.push(i);
+    redrawInput()
+  },ns.length?'chosen':'');
+  b.setAttribute('aria-label',String(i)+' 号面板');$('pad').append(b)
+ }
+ txt('patternCode',selected.join(kind==='s'?' + ':' → ')||'选择面板');
+ $('findPattern').disabled=kind==='s'?selected.length<2:selected.length!==4;
+ txt('patternStatus',kind==='s'?'整组精确匹配，含起押。':'依次点击四格，等距单点间隔 ≤300 ms。')
+}
+$('kind').onchange=()=>{selected=[];redrawInput()};
+$('undo').onclick=()=>{selected.pop();redrawInput()};
+$('clearPad').onclick=()=>{selected=[];redrawInput()};
+$('findPattern').onclick=async()=>{
+ const req=++serial, mode=$('kind').value, similar=$('similar').checked;
+ const exact=(mode==='s'?[...selected].sort((a,b)=>a-b):selected).join('.'),canonicalId=mode+canonical(selected,mode);
+ const raw=dictionary[canonicalId];let matches=[],detail=selected.join(mode==='s'?' + ':' → ');
+ if(raw){
+  let compressed=Uint8Array.from(atob(raw),ch=>ch.charCodeAt(0));
+  const entries=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  matches=similar?entries:entries.filter(x=>x[3]===exact)
+ }
+ if(req!==serial)return;
+ const label=mode==='s'?'自选同押':'自选四键路径';
+ selectExamples(matches.map(([i,a,b,p])=>[i,a,b,p.split('.').join(mode==='s'?' + ':' → ')]),
+ {name:label,grade:'几何',id:mode+'-'+exact+(similar?'-D4':''),
+ rule:detail+'。'+(similar?'包含平移、旋转与镜像。':'按原坐标匹配。')+(mode==='p'?'连续四次近似等距普通单点，每步不超过 90 tick，不反转时间顺序。':'同一时刻新按下的格位必须完整匹配。')});
+ txt('patternStatus',matches.length+' 个匹配窗口')
+};
+// Indexed phrases and hand-off diagnostics use the same event viewer and review format.
+function selectExamples(matches,spec) {
+ const groups=new Set(),slots={};exampleIndex=new Map();
+ for(let s of data.songs)delete s[5][-1];
+ for(let [i,a,b,detail] of matches){
+   if(!exampleIndex.has(i))exampleIndex.set(i,[]);
+   const value=exampleIndex.get(i), s=data.songs[i], slot=s[4]+'_'+s[2];
+   if(!slots[slot])slots[slot]=[0,0];
+   slots[slot][0]++;if(value.length===0)slots[slot][1]++;
+   value.push([-1,a,b,detail]);s[5][-1]=value.length;groups.add(s[8]);
+ }
+ data.tags.custom={...spec,slots,charts:exampleIndex.size,families:groups.size,windows:matches.length};
+ clearFilters();choose('custom')
+}
+function fillPhrases() {
+ let mode=$('phraseType').value, target=$('phraseQ').value.trim().toUpperCase();
+ let list=$('phraseList');list.replaceChildren();
+ for (let i=0;i<data.phrases.length;i++){
+   let [id,seq,ratio,chords,fam,open,labels]=data.phrases[i];
+   if(mode==='chord'&&!chords || mode==='rhythm'&&ratio==='1·1·1·1·1·1·1'|| mode==='open'&&open<5 || mode==='review'&&(open<5||labels) ||mode==='unnamed'&&labels)continue;
+   if(target&&![id,seq,ratio,labels.toUpperCase()].some(x=>x.includes(target)))continue;
+   opt(list,fam+' 曲族　'+seq+'　·　'+id,i)
+ }
+ $('showPhrase').disabled=!list.options.length;
+ txt('phraseCount',num(list.options.length)+' 个句式')
+}
+$('showPhrase').onclick=()=>{
+ if(!$('phraseList').value)return;
+ ++serial;
+ let [id,seq,ratio,chords,fam,open,labels,examples]=data.phrases[+$('phraseList').value];
+ let list=examples.map(([i,a,b,u])=>[i,a,b,id+'　每单位 '+u+'/48 拍 · '+ratio]);
+ selectExamples(list,{name:'八起音句式 · '+id,grade:'结构',id,
+  rule:seq+'。相对时距 '+ratio+'。按面板旋转和镜像归并，实际方向见下方谱例。'+(open?'在 '+open+' 个曲族中，至少一例未被所选标签覆盖到六帧。':'')})
+};
+$('phraseQ').oninput=$('phraseType').onchange=fillPhrases;
+if(data.phrases.length){fillPhrases();txt('phraseTitle','跨曲句式　·　'+num(data.phrases.length)+' 种')}
+else $('phraseBox').hidden=true;
+const handQueue=[];
+for(let [sha,k,t,p,priority] of data.handoffs){
+ let i=data.songs.findIndex(s=>s[6]===sha);
+ if(i<0)continue;
+ let s=data.songs[i];
+ opt($('handPick'),'优先级 '+priority+'　'+s[0]+'　'+s[2]+'　'+sec(t)+' · '+p+' 号',handQueue.length);
+ handQueue.push([k,i,t,p])
+}
+$('jumpHand').onclick=()=>{
+ let [k,i,t,p]=handQueue[+$('handPick').value];
+ clearFilters();for(let id of ['query','groups','grades'])$(id).value='';menu();
+ choose(k,i,t,p+' 号 · ')
+};
+if(!handQueue.length)$('handBox').hidden=true;else $('handBox').querySelector('summary').textContent+='　·　'+handQueue.length+' 例';
+redrawInput();
+
+sample('ring8','In Scottish Highlands','EXT');
+</script></html>

@@ -1,0 +1,53 @@
+﻿优先级,曲名,艺人,档位,等级,SHA256前缀,ID,持有格,开始tick,结束tick,开始秒,代价3,代价6,代价9
+1,Crazy Shuffle,Yooh,EXT,10.5,84c37dcd3d36,swap_path,14,25312,26437,84.373,一致,一致,一致
+1,Crazy Shuffle,Yooh,EXT,10.5,84c37dcd3d36,swap_path,15,7312,8437,24.373,一致,一致,一致
+1,FLOWER (BEMANI SYMPHONY Arr.),DJ YOSHITAKA × onoken + gaQdan,EXT,10.5,4d658c5f16b7,swap_path,2,27569,27796,91.897,一致,一致,一致
+1,MONOLITH,TOMOSUKE,EXT,10.3,5adf43042316,swap_path,3,30153,30679,100.51,一致,一致,一致
+1,MONOLITH,TOMOSUKE,EXT,10.3,5adf43042316,swap_path,14,30855,31381,102.85,一致,一致,一致
+1,veRtrageS,Riz vs. Shiron,EXT,10.7,0377582c3253,swap_path,2,9473,9851,31.577,一致,一致,一致
+1,びいすと！,ビートまりおとARM,EXT,10,eb9e0fcfc932,swap_path,14,16200,17550,54.0,一致,一致,一致
+1,ケッペキショウ [ 2 ],すこっぷ feat.GUMI,EXT,10.4,268ef5ac40b9,swap_path,2,26668,26762,88.893,一致,一致,一致
+1,ケッペキショウ [ 2 ],すこっぷ feat.GUMI,EXT,10.4,268ef5ac40b9,swap_path,3,28184,28278,93.947,一致,一致,一致
+1,ケッペキショウ [ 2 ],すこっぷ feat.GUMI,EXT,10.4,268ef5ac40b9,swap_path,14,23636,23730,78.787,一致,一致,一致
+1,ケッペキショウ [ 2 ],すこっぷ feat.GUMI,EXT,10.4,268ef5ac40b9,swap_path,15,25152,25246,83.84,一致,一致,一致
+1,恋時雨,ときめきアイドル project,EXT,9.3,00a6b65ae20f,swap_path,14,22572,23155,75.24,一致,一致,一致
+1,恋時雨,ときめきアイドル project,EXT,9.3,00a6b65ae20f,swap_path,14,24129,25102,80.43,一致,一致,一致
+1,恋時雨,ときめきアイドル project,EXT,9.3,00a6b65ae20f,swap_path,15,24129,25102,80.43,一致,一致,一致
+1,飽和世界,猫叉Master,EXT,9.1,bd2a3594e2dc,swap_path,1,28479,28936,94.93,一致,一致,一致
+2,Dragon Night [ 2 ],SEKAI NO OWARI,EXT,9,98651f4ba97e,swap_option,1,21774,22064,72.58,可选,可选,可选
+2,Dragon Night [ 2 ],SEKAI NO OWARI,EXT,9,98651f4ba97e,swap_option,13,22064,22354,73.547,可选,可选,可选
+2,I,黒魔,EXT,10.8,abe09d104572,swap_option,3,19040,19199,63.467,可选,可选,可选
+2,I,黒魔,EXT,10.8,abe09d104572,swap_option,15,18879,19039,62.93,可选,可选,可选
+2,MONOLITH,TOMOSUKE,EXT,10.3,5adf43042316,swap_option,2,31558,31909,105.193,可选,可选,一致
+2,Roll the Dice,lapix,EXT,10.6,c2dbad97e997,swap_option,1,15054,15162,50.18,可选,可选,可选
+2,Roll the Dice,lapix,EXT,10.6,c2dbad97e997,swap_option,4,16800,16909,56.0,可选,可选,可选
+2,Roll the Dice,lapix,EXT,10.6,c2dbad97e997,swap_option,13,14945,15054,49.817,可选,可选,可选
+2,Roll the Dice,lapix,EXT,10.6,c2dbad97e997,swap_option,16,16690,16799,55.633,可选,可选,可选
+2,veRtrageS,Riz vs. Shiron,BSC,6,3f2edb7c78e1,swap_option,4,10800,10989,36.0,可选,可选,可选
+2,veRtrageS,Riz vs. Shiron,BSC,6,3f2edb7c78e1,swap_option,16,10989,11178,36.63,可选,可选,可选
+3,After Rain,PIKASONIC,EXT,10.4,88861ecc6625,swap_path,15,6582,6890,21.94,一致,一致,未入选
+3,Diargosの森,Mutsuhiko Izumi,EXT,9.8,6ee2cfa67945,swap_option,3,15685,15942,52.283,可选,可选,未入选
+3,Diargosの森,Mutsuhiko Izumi,EXT,9.8,6ee2cfa67945,swap_option,4,16457,16714,54.857,一致,可选,未入选
+3,Diargosの森,Mutsuhiko Izumi,EXT,9.8,6ee2cfa67945,swap_option,15,15942,16456,53.14,可选,可选,未入选
+3,MONOLITH,TOMOSUKE,EXT,10.3,5adf43042316,swap_option,4,31558,31909,105.193,可选,可选,未入选
+3,MONOLITH,TOMOSUKE,EXT,10.3,5adf43042316,swap_path,15,29450,29976,98.167,一致,一致,未入选
+3,Our Faith [ 2 ],kors k,EXT,10.6,71464823e9c8,swap_path,15,24582,24684,81.94,一致,一致,未入选
+3,Our Faith [ 2 ],kors k,EXT,10.6,71464823e9c8,swap_path,15,27874,27976,92.913,一致,一致,未入选
+3,Robin [ 2 ],S-C-U,EXT,9.2,d17bc2d54106,swap_option,1,5778,5920,19.26,可选,可选,未入选
+3,Robin [ 2 ],S-C-U,EXT,9.2,d17bc2d54106,swap_option,13,5921,6062,19.737,可选,可选,未入选
+3,Sky High,Cuvelia,ADV,10.6,92f14a1b17eb,swap_path,2,18705,19175,62.35,一致,一致,未入选
+3,Sky High,Cuvelia,ADV,10.6,92f14a1b17eb,swap_path,2,35735,36705,119.117,一致,一致,未入选
+3,Sky High,Cuvelia,ADV,10.6,92f14a1b17eb,swap_path,3,9294,9764,30.98,一致,一致,未入选
+3,StaRgAZER,"BEMANI Sound Team ""TAG""",EXT,10,09116e0da705,swap_path,14,24437,24624,81.457,一致,一致,未入选
+3,StaRgAZER,"BEMANI Sound Team ""TAG""",EXT,10,09116e0da705,swap_path,15,32937,33124,109.79,一致,一致,未入选
+3,Too Late Snow [ 2 ],movies (moimoi×Xceon×Dai.),EXT,10.5,51870c896576,swap_option,2,14608,14738,48.693,可选,可选,未入选
+3,Too Late Snow [ 2 ],movies (moimoi×Xceon×Dai.),EXT,10.5,51870c896576,swap_option,3,14608,14738,48.693,可选,可选,未入选
+3,Too Late Snow [ 2 ],movies (moimoi×Xceon×Dai.),EXT,10.5,51870c896576,swap_path,2,31043,31825,103.477,一致,一致,未入选
+3,Too Late Snow [ 2 ],movies (moimoi×Xceon×Dai.),EXT,10.5,51870c896576,swap_path,14,4434,5216,14.78,一致,一致,未入选
+3,WARNING×WARNING×WARNING [ 2 ],暁Records,EXT,9.6,89d86d4b1880,swap_option,2,25116,25743,83.72,可选,可选,未入选
+3,WARNING×WARNING×WARNING [ 2 ],暁Records,EXT,9.6,89d86d4b1880,swap_option,3,25116,25743,83.72,可选,可选,未入选
+3,WARNING×WARNING×WARNING [ 2 ],暁Records,EXT,9.6,89d86d4b1880,swap_option,4,16430,16534,54.767,可选,可选,未入选
+3,WARNING×WARNING×WARNING [ 2 ],暁Records,EXT,9.6,89d86d4b1880,swap_option,16,16534,16638,55.113,可选,可选,未入选
+3,びいすと！,ビートまりおとARM,BSC,4,5434b5fa0b6e,swap_option,14,16200,17550,54.0,可选,可选,未入选
+3,びいすと！,ビートまりおとARM,BSC,4,5434b5fa0b6e,swap_option,15,16200,17550,54.0,可选,可选,未入选
+3,恋時雨,ときめきアイドル project,EXT,9.3,00a6b65ae20f,swap_path,15,25686,27242,85.62,一致,一致,未入选
