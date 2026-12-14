@@ -1,0 +1,112 @@
+{
+  "all": {
+    "songs": 3141,
+    "bgm": 3025,
+    "charts": 9361,
+    "event_files": 9245,
+    "marked_playable": 9358,
+    "hold_charts": 1060,
+    "heads_metadata": 4019164,
+    "holds_metadata": 37905,
+    "known_hashes": 8676,
+    "matched_old_paths": 7668
+  },
+  "excluding_custom_cube": {
+    "songs": 3024,
+    "bgm": 3022,
+    "charts": 9068,
+    "event_files": 9068,
+    "marked_playable": 9066,
+    "hold_charts": 1018,
+    "heads_metadata": 3876525,
+    "holds_metadata": 36279,
+    "known_hashes": 8637,
+    "matched_old_paths": 7668
+  },
+  "arcade": {
+    "songs": 1627,
+    "bgm": 1627,
+    "charts": 4881,
+    "event_files": 4881,
+    "marked_playable": 4881,
+    "hold_charts": 941,
+    "heads_metadata": 2305802,
+    "holds_metadata": 34384,
+    "known_hashes": 4839,
+    "matched_old_paths": 4860
+  },
+  "sources": {
+    "arcade/mod_omnimix/release_package": {
+      "songs": 32,
+      "bgm": 32,
+      "charts": 96,
+      "event_files": 96,
+      "marked_playable": 96,
+      "hold_charts": 6,
+      "heads_metadata": 36949,
+      "holds_metadata": 90,
+      "known_hashes": 96,
+      "matched_old_paths": 96
+    },
+    "arcade/official/release_package": {
+      "songs": 1579,
+      "bgm": 1579,
+      "charts": 4737,
+      "event_files": 4737,
+      "marked_playable": 4737,
+      "hold_charts": 896,
+      "heads_metadata": 2227094,
+      "holds_metadata": 32461,
+      "known_hashes": 4695,
+      "matched_old_paths": 4716
+    },
+    "arcade/official/update_package": {
+      "songs": 48,
+      "bgm": 48,
+      "charts": 144,
+      "event_files": 144,
+      "marked_playable": 144,
+      "hold_charts": 45,
+      "heads_metadata": 78708,
+      "holds_metadata": 1923,
+      "known_hashes": 144,
+      "matched_old_paths": 144
+    },
+    "arcade/reference/public_reference": {
+      "songs": 2,
+      "bgm": 0,
+      "charts": 2,
+      "event_files": 2,
+      "marked_playable": 2,
+      "hold_charts": 0,
+      "heads_metadata": 1773,
+      "holds_metadata": 0,
+      "known_hashes": 2,
+      "matched_old_paths": 0
+    },
+    "mobile/mobile/ipa_extracted": {
+      "songs": 128,
+      "bgm": 128,
+      "charts": 384,
+      "event_files": 384,
+      "marked_playable": 384,
+      "hold_charts": 0,
+      "heads_metadata": 147645,
+      "holds_metadata": 0,
+      "known_hashes": 0,
+      "matched_old_paths": 384
+    },
+    "mobile/mobile/mobile_package": {
+      "songs": 1235,
+      "bgm": 1235,
+      "charts": 3705,
+      "event_files": 3705,
+      "marked_playable": 3703,
+      "hold_charts": 71,
+      "heads_metadata": 1384356,
+      "holds_metadata": 1805,
+      "known_hashes": 3700,
+      "matched_old_paths": 2328
+    }
+  }
+}

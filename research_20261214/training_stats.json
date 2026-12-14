@@ -1,0 +1,87 @@
+{
+  "selected": 3432,
+  "hash_mismatch": 0,
+  "groups": 1037,
+  "songs": 1144,
+  "counts": {
+    "charts": 3432,
+    "hold_charts": 653,
+    "heads": 1617101,
+    "holds": 22993,
+    "multi_tempo": 345,
+    "grid": 3432,
+    "hz300": 3432,
+    "over_four": 681
+  },
+  "frames": 1185881,
+  "sizes": {
+    "2": 318650,
+    "1": 825475,
+    "4": 23047,
+    "5": 752,
+    "6": 1059,
+    "3": 16615,
+    "8": 144,
+    "7": 115,
+    "10": 4,
+    "9": 19,
+    "11": 1
+  },
+  "unique_shapes": {
+    "2": 120,
+    "1": 16,
+    "4": 642,
+    "5": 174,
+    "6": 189,
+    "3": 540,
+    "8": 39,
+    "7": 42,
+    "10": 4,
+    "9": 15,
+    "11": 1
+  },
+  "slots": {
+    "ADV": [
+      1144,
+      338.5,
+      0.015193720903389635,
+      449.5
+    ],
+    "BSC": [
+      1144,
+      178.0,
+      0.005449591280653951,
+      234.0
+    ],
+    "EXT": [
+      1144,
+      473.5,
+      0.0451795152177875,
+      685.0
+    ]
+  },
+  "pairs": {
+    "BSC_EXT": {
+      "pairs": 1144,
+      "median_shared_fraction": 0.898876404494382,
+      "nonempty": 1144,
+      "median_same_mask_given_shared": 0.03389830508474576,
+      "equal_size_pairs": 1144,
+      "median_same_mask_given_shared_equal_size": 0.06481481481481481,
+      "bar_pairs": 1144,
+      "same_bar": 0.8987625265715153,
+      "next_bar": 0.7869993742177722
+    },
+    "ADV_EXT": {
+      "pairs": 1144,
+      "median_shared_fraction": 0.9868410927279723,
+      "nonempty": 1144,
+      "median_same_mask_given_shared": 0.059883494515479974,
+      "equal_size_pairs": 1144,
+      "median_same_mask_given_shared_equal_size": 0.0894522892597347,
+      "bar_pairs": 1144,
+      "same_bar": 0.9867109634551495,
+      "next_bar": 0.7371088013369119
+    }
+  }
+}
