@@ -10,7 +10,7 @@ from v12 import COOLDOWN, GRACE, RAPID, TRAVEL_WINDOW
 from v12.arrows import line_tips, pair_bias
 from v12.curve import curve
 from v12.hands import DISTANCE, audit, mask, partitions, passages, solve
-from v12.intensity import SYNC, load, sides
+from v12.intensity import SYNC, load, rapid_budget, sides
 
 
 def conflicts(notes):
@@ -83,6 +83,7 @@ class Layout:
         self.edges = conflicts(notes)
         self.soft_landings = 0
         self.release_handoffs = 0
+        self.pivots = 0
 
     def cost(self, i, q):
         _, p, e, _ = self.notes[i]
@@ -207,9 +208,10 @@ class Layout:
         return stats, occupied
 
     def share_work(self, slot, level):
-        """Offer a nearby single to the other hand only on over-budget paths.
+        """Offer a nearby tap to the other hand only on over-budget paths.
 
-        Never move a long head, a chord, a directed gesture, or a return.
+        A rapid double may pivot around one stationary panel while keeping
+        its shape. Never move a long head, directed gesture or return.
         Recheck the complete sustained block, including earlier ownership.
         """
         if any(p.faults for p in self.paths):
@@ -218,7 +220,7 @@ class Layout:
         goal = curve(slot, level)
         units = (self.notes[-1][0] - self.notes[0][0]) / 36000
         excess = len(occupied) - max(1, round(1.20 * stats["during"] * goal["hand_ratio"]))
-        quick = stats["rapid_same_hand"] - round(0.70 * goal["rapid"] * units)
+        quick = stats["rapid_same_hand"] - rapid_budget(goal, units, stats["during"], 0.70)
         keep_side = round(0.80 * goal["side_ratio"] * stats["during"])
         spare = stats["same_side"] - keep_side
         if max(excess, quick) <= 0:
@@ -226,12 +228,14 @@ class Layout:
         candidates = []
         for j, block in enumerate(self.blocks):
             for k, frame in enumerate(block):
-                if frame.tick not in occupied or len(frame.hits) != 1:
+                if frame.tick not in occupied or len(frame.hits) > 2:
                     continue
-                i = frame.hits[0]
-                if self.notes[i][2] or i in self.protected:
+                if len(frame.hits) == 2 and not occupied[frame.tick]:
                     continue
-                candidates.append((not occupied[frame.tick], -self.paths[j].poses[k][2], j, k, i))
+                if any(self.notes[i][2] or i in self.protected for i in frame.hits):
+                    continue
+                for i in frame.hits:
+                    candidates.append((not occupied[frame.tick], -self.paths[j].poses[k][2], j, k, i))
         edits = 0
         for _, _, j, k, i in sorted(candidates):
             if max(excess, quick) <= 0:
@@ -241,10 +245,15 @@ class Layout:
             if tick not in old or (excess <= 0 and not old[tick]):
                 continue
             p, original = self.colors[i], self.paths[j]
+            partner = next((self.colors[h] for h in self.blocks[j][k].hits if h != i), None)
+            if partner is not None and (quick <= 0 or not old[tick]):
+                continue
             locked = mask(self.edges[i], self.colors)
             proposals = []
             for q, distance in enumerate(DISTANCE[p]):
                 if distance > 2 or locked >> q & 1 or q == p:
+                    continue
+                if partner is not None and DISTANCE[p][partner] != DISTANCE[q][partner]:
                     continue
                 self.colors[i] = q
                 path = solve(self.blocks[j], self.colors)
@@ -269,6 +278,7 @@ class Layout:
                 quick += delta
                 excess -= count
                 spare -= lost
+                self.pivots += int(partner is not None)
                 edits += 1
         return edits
 
@@ -375,7 +385,8 @@ def finish(chart, plan):
     if chart["track"] == "hold":
         stats.update(load(notes, poses))
         stats["release_handoffs"] = layout.release_handoffs
-        stats["shared_taps"] = shared
+        stats["shared_taps"] = shared - layout.pivots
+        stats["pivoted_doubles"] = layout.pivots
     stats["path_faults"] = len(faults)
     if faults:
         stats["imperfect"] = True

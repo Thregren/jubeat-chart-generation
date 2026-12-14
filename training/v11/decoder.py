@@ -96,6 +96,13 @@ def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incrementa
     side_bias = None
     if steer is not None and all("side_bias" in p for p in options):
         side_bias = np.asarray([p["side_bias"] for p in options])
+    accompaniment = None
+    if steer is not None and any("duet_cues" in p for p in options):
+        accompaniment = np.zeros((b, m), dtype=np.int8)
+        for i, p in enumerate(options):
+            if "duet_cues" in p:
+                per_press = np.repeat(p["duet_cues"], p["counts"])
+                accompaniment[i, : len(per_press)] = per_press
     margins = np.asarray([p.get("release_grace", -1) for p in options])[:, None]
     ids = np.arange(b)
     history = np.zeros((b, 3, 16), "f")
@@ -168,6 +175,8 @@ def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incrementa
             context = {}
             if side_bias is not None:
                 context["side_bias"] = side_bias
+            if accompaniment is not None and accompaniment[:, j].any():
+                context["duet"] = accompaniment[:, j]
             if track == "hold" and j + 1 < m:
                 # A staggered solo head can share the existing anchor's hand
                 # if both must still be down when the next note arrives.

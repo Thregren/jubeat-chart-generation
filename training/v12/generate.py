@@ -13,6 +13,7 @@ from v11.texture import feasible
 from v12 import VERSION
 from v12.budget import allocate, chord_room, limit, prepare_holds
 from v12.chains import prepare, variation
+from v12.duets import cues
 from v12.expression import policies
 from v12.hands import audit
 from v12.motion import layout, steer
@@ -79,8 +80,13 @@ def verify(plan, chart):
             active.extend(row)
 
 
+def option(plan, candidate, key, seed, decorate):
+    p = variation(plan, candidate, key, seed, decorate)
+    return dict(p, duet_cues=cues(p)) if p["track"] == "hold" else p
+
+
 PIPELINE = base.Pipeline(
-    VERSION, prepare_holds, arrange, group_accents, steer, layout, verify, plan, variation
+    VERSION, prepare_holds, arrange, group_accents, steer, layout, verify, plan, option
 )
 
 

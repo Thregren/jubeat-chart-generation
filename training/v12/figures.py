@@ -4,7 +4,7 @@ import argparse
 import json
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from itertools import pairwise
+from itertools import groupby, pairwise
 
 from core import SEED, SLOTS, charts, require_run
 
@@ -13,8 +13,82 @@ from rules import Chart
 from v11.ergonomics import vector
 from v11.quality import arrow_stats
 from v12 import VERSION
+from v12.hands import DISTANCE, SIDE, audit
+from v12.intensity import SYNC
 
 CHAINS = ("hold_alternate", "hold_line")
+
+
+def accompaniment(notes):
+    """Measure consecutive pure two-tap chords while an earlier finger stays down.
+
+    A held panel and its expiry identify an anchor. Time ties are a single
+    group. Geometry is measured from panels, ownership from a continuous
+    assignment. A new hold, single tap, or long pause ends the figure.
+    """
+    counts = Counter(
+        pure_doubles=0,
+        linked_doubles=0,
+        double_runs=0,
+        double_runs_three=0,
+        double_runs_regular=0,
+        linked_free=0,
+        linked_both_work=0,
+        linked_opposite=0,
+        linked_compact=0,
+        linked_uniform=0,
+        linked_two_holds=0,
+    )
+    errors, path = audit(notes)
+    if errors:
+        raise ValueError("a continuous assignment is required to measure accompaniment")
+    hands = {t: (left, right) for t, left, right, _ in path}
+    active = set()
+    last = None
+    gaps = []
+
+    def finish():
+        if len(gaps) >= 2:
+            counts["double_runs_three"] += 1
+            counts["double_runs_regular"] += int(max(gaps) - min(gaps) <= 5)
+        gaps.clear()
+
+    for t, batch in groupby(sorted(notes), key=lambda n: n[0]):
+        hits = list(batch)
+        active = {(p, end) for p, end in active if end > t + SYNC}
+        if not active or len(hits) != 2 or any(n[2] for n in hits):
+            finish()
+            last = None
+            active.update((p, e) for _, p, e, _ in hits if e)
+            continue
+        counts["pure_doubles"] += 1
+        p, q = hits[0][1], hits[1][1]
+        size = DISTANCE[p][q]
+        down = (1 << p) | (1 << q)
+        held = sum(1 << key for key, _ in active)
+        work = any(held & hand and down & hand for hand in hands[t])
+        same = any(held & half and down & half for half in (SIDE, ~SIDE))
+        if last is not None:
+            prev, anchors, effort, side, span = last
+            common = anchors & active
+            if t - prev <= 135 and common:
+                counts["linked_doubles"] += 1
+                counts["double_runs"] += int(not gaps)
+                counts["linked_free"] += int(not work and not effort)
+                counts["linked_both_work"] += int(work and effort)
+                counts["linked_opposite"] += int(not same and not side)
+                counts["linked_compact"] += int(max(span, size) <= 2)
+                # On a 4 x 4 grid, squared length distinguishes all shapes
+                # up to translation, reflection and quarter turns.
+                counts["linked_uniform"] += int(span == size)
+                counts["linked_two_holds"] += int(len(common) >= 2)
+                gaps.append(t - prev)
+            else:
+                finish()
+        last = t, active, work, same, size
+    finish()
+    counts["linked_charts"] = int(counts["linked_doubles"] > 0)
+    return counts
 
 
 def observe(chart):
@@ -25,6 +99,7 @@ def observe(chart):
     hits = sorted(set(c.events))
     tags = Counter(key for key, *_ in hits)
     stats = Counter(charts=1)
+    stats.update(accompaniment(chart["notes"]))
     by_time = defaultdict(list)
     for a, p, e, q in c.long:
         by_time[a].append((p, e, q))

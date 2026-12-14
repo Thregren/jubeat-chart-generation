@@ -7,13 +7,11 @@ from math import log2
 
 import numpy as np
 
-from v12 import GRACE
+from v12 import GRACE, SYNC
 from v12.curve import curve
+from v12.duets import accompany
 from v12.hands import SIDE
 
-# The two left columns and the two right columns approximate hand preference.
-# A release within 10 ms is measured as a hand-off, not a second attack inside.
-SYNC = 3
 WINDOW = 8 * 300
 # Count the second or third action taken by a still-anchored hand.
 TWO_HITS = 60
@@ -127,6 +125,18 @@ def limits(slot, level):
     if level <= 3:
         return 0, 0
     return round(goal["peak"]), round(goal["peak_keys"])
+
+
+def rapid_budget(goal, units, during, rate):
+    """Scale the grade allowance down on charts with very little accompaniment.
+
+    In the fitting EXT charts, none of the 47 with fewer than 20 attacks
+    under a hold make a holding hand perform rapid successive actions.
+    A busy piece can still use the full grade allowance.
+    """
+    span = max(12.0, 0.80 * goal["during"] * units - 16)
+    variety = min(1.0, max(0.0, (during - 16) / span))
+    return round(rate * goal["rapid"] * units * variety)
 
 
 def connect(plan, traces):
@@ -370,12 +380,14 @@ def ease(plan, traces):
     return dict(plan, releases=ends, eased_groups=trimmed, freed_fingers=converted)
 
 
-def inner_room(plan, room):
+def inner_room(plan, room, *, moves=None):
     """Reserve single-key passages under a hold, including future motifs.
 
     Keep a few musically strong doubles only when there is actually room.
     The availability mask is fixed before accent variations and replies.
     """
+    if plan["level"] >= 8 and plan["slot"] != "BSC":
+        return accompany(plan, room, moves)
     t = np.asarray(plan["times"])
     r = plan["releases"]
     h = np.array(list(map(len, r)))
@@ -397,29 +409,10 @@ def inner_room(plan, room):
     kept = []
     accent = np.asarray(plan["accent"])
     separation = 135 if plan["level"] >= 9 else 300
-    # Keep a two-accent figure intact if both fingers were already requested
-    # by the acoustic arrangement. Each one spends a normal chord slot.
-    pairs = min(budget // 2, round(budget * goal["linked_ratio"]))
-    if pairs and plan["level"] >= 8:
-        period = plan["grid"]["period"]
-        choices = np.flatnonzero(valid[:-1] & valid[1:] & (gap <= 135))
-        priority = accent[choices] + accent[choices + 1]
-        for i in choices[np.argsort(-priority, kind="stable")]:
-            parts = gap[i] / period
-            if min(abs(parts - u) for u in (0.25, 1 / 3, 0.5, 2 / 3, 0.75, 1, 1.5)) > 0.05:
-                continue
-            if any(min(abs(t[i] - t[j]), abs(t[i + 1] - t[j])) < separation for j in kept):
-                continue
-            room[i : i + 2] = 2
-            kept.extend([i, i + 1])
-            pairs -= 1
-            if not pairs:
-                break
-    paired = [int(i) for i in kept]
     for i in ids[np.argsort(-accent[ids], kind="stable")]:
         if len(kept) >= budget:
             break
         if all(abs(t[i] - t[j]) >= separation for j in kept):
             room[i] = 2
             kept.append(i)
-    return room.tolist(), paired
+    return room.tolist(), []

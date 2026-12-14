@@ -121,9 +121,34 @@ def check_figures(study, figures):
                     and max(row["two_sides"], row["staggered_inside"]) <= row["staggered"],
                     "staggered hold counts",
                 )
+            if "linked_doubles" in row:
+                pairs = row["linked_doubles"]
+                runs = row["double_runs"]
+                check(
+                    row["linked_charts"] <= min(row["charts"], runs)
+                    and bool(row["linked_charts"]) == bool(runs) == bool(pairs)
+                    and row["double_runs_regular"] <= row["double_runs_three"] <= runs
+                    and row["double_runs_three"] <= pairs - runs
+                    and pairs + runs <= row["pure_doubles"]
+                    and row["linked_free"] + row["linked_both_work"] <= pairs
+                    and max(
+                        row["linked_opposite"],
+                        row["linked_compact"],
+                        row["linked_uniform"],
+                        row["linked_two_holds"],
+                    )
+                    <= pairs,
+                    "inconsistent accompaniment figures",
+                )
             if side == "fitting":
                 continue
             summary = (study["overall"] if slot == "all" else study["slots"][slot])[side]
+            if "linked_doubles" in row:
+                check(
+                    row["linked_doubles"] == round(summary["mean"]["linked_doubles"] * row["charts"])
+                    and row["pure_doubles"] <= round(summary["mean"]["chord_during"] * row["charts"]),
+                    "different linked chord counts",
+                )
             for key in (
                 "hold_alternate",
                 "hold_line",
@@ -259,6 +284,12 @@ def verify(root=ROOT):
         check_study(current)
         if (folder / "figures.json").exists():
             check_figures(current, read(folder / "figures.json"))
+        if (folder / "previous-figures.json").exists():
+            prior = read(folder / "previous-figures.json")
+            check_figures(previous, prior)
+            latest = read(folder / "figures.json")
+            for key in ("fitting", "official"):
+                check(prior[key] == latest[key], "different reference figures")
         if (folder / "composition.json").exists():
             check_composition(current, read(folder / "composition.json"))
         if (folder / "previous-composition.json").exists():

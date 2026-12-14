@@ -5,11 +5,12 @@ from itertools import groupby
 
 import numpy as np
 
-from v12 import RAPID, TRAVEL_WINDOW
+from v12 import COOLDOWN, RAPID, TRAVEL_WINDOW
 from v12.chains import realized
 from v12.curve import curve
+from v12.duets import ANSWER, CONTINUE, DOUBLE, LINKED
 from v12.hands import DISTANCE, effort, partitions
-from v12.intensity import SYNC, TWO_HITS
+from v12.intensity import SYNC, TWO_HITS, rapid_budget
 from v12.repair import finish
 
 BITS = 1 << np.arange(16)
@@ -17,6 +18,9 @@ LEFT = (np.arange(16) % 4 < 2).astype("f")
 INNER = np.isin(np.arange(16) % 4, [1, 2])
 NEIGHBORS = (LEFT[:, None] == LEFT) & (np.array(DISTANCE) <= 2) & ~np.eye(16, dtype=bool)
 WINDOW = np.array([TRAVEL_WINDOW[key] for key in ("BSC", "ADV", "EXT")])
+SPAN = np.asarray(DISTANCE)
+# The decoder emits the two panels in ascending order.
+LATER = np.triu(np.ones_like(NEIGHBORS), k=1)
 
 
 def share_center(scores, age, reserved):
@@ -52,6 +56,45 @@ def costs(keys, held):
     return out
 
 
+def answer(scores, age, reserved, partial, previous, final, cues):
+    """Leave the answering hand a compact chord, with a consistent shape.
+
+    Prefer a first panel with a free neighbor. Once the first panel is
+    known, favor a pair that fits the same hand. These are soft scores.
+    The decoder still applies cooldown, requested shapes and reservations.
+    """
+    rows = np.flatnonzero((cues > 0) & reserved.any(1))
+    if not len(rows):
+        return
+    held = reserved[rows]
+    left = (held @ LEFT)[:, None]
+    one = (left == 0) | (left == held.sum(1, keepdims=True))
+    free = ((left > 0) != LEFT) & one
+    flags = cues[rows, None]
+    double = (flags & DOUBLE) != 0
+    linked = (flags & LINKED) != 0
+    phrase = (flags & ANSWER) != 0
+    bias = 0.25 * double + 0.52 * linked + 1.22 * phrase
+    available = (age[rows] >= COOLDOWN) & ~held & free
+    near = (available.astype(int) @ (NEIGHBORS & LATER).T) > 0
+    first = ~final[rows, None]
+    compact = NEIGHBORS[partial[rows].argmax(1)]
+    scores[rows] += 0.85 * bias * free + 1.05 * double * (
+        0.85 * first * near * free + (1.08 + 0.48 * linked) * ~first * compact
+    )
+    lines = np.flatnonzero(((cues & CONTINUE) != 0) & (previous.sum(1) == 2))
+    if len(lines):
+        p, q = np.nonzero(previous[lines])[1].reshape(-1, 2).T
+        start = partial[lines].argmax(1)
+        size = SPAN[p, q, None]
+        open_keys = (age[lines] >= COOLDOWN) & ~reserved[lines]
+        possible = (size[:, :, None] == SPAN) & LATER & open_keys[:, None, :]
+        # Look ahead on the first tap, then match the previous pair up to
+        # reflections or rotations. Never encourage copying a wide stretch.
+        same = np.where(final[lines, None], size == SPAN[start], possible.any(2))
+        scores[lines] += np.where(final[lines, None], 3.55, 1.45) * same * (size <= 5)
+
+
 def steer(
     scores,
     age,
@@ -66,6 +109,7 @@ def steer(
     side_bias=None,
     common_gap=None,
     cutoff_gap=None,
+    duet=None,
 ):
     """Guide free choices only. Explicit guides are still verified after decoding."""
     before = age.min(axis=1)
@@ -117,6 +161,8 @@ def steer(
             if 2 <= keys.bit_count() <= 6:
                 penalty = 1.45 if before[i] <= RAPID else 0.57
                 scores[i] -= penalty * costs(keys, 0)
+    if duet is not None:
+        answer(scores, age, reserved, partial, previous, final, duet)
 
 
 def transitions(notes, slot):
@@ -155,11 +201,14 @@ def hold_pressure(plan, checks):
     missing = max(0, 0.78 * target - checks["same_side"] - 1)
     crowded = max(0, checks["both_sides"] - goal["both"] * units)
     reach = max(0, (checks["same_hand"] or 0) - 1.24 * hand)
-    quick = max(0, (checks["rapid_same_hand"] or 0) - round(goal["rapid"] * units * 0.55))
+    rapid = checks["rapid_same_hand"] or 0
+    allowance = rapid_budget(goal, units, during, 0.55)
+    quick = max(0, rapid - allowance)
     peak = max(0, checks["peak_same_side"] - goal["peak_side"])
     release = max(0, checks["release_side"] - goal["release"] * units)
     checks.update(
         rapid_excess=quick,
+        rapid_allowance=allowance,
         side_target=round(target, 2),
         hand_target=round(hand, 2),
         peak_side_reference=round(goal["peak_side"], 2),
@@ -168,6 +217,7 @@ def hold_pressure(plan, checks):
         0.009 * checks["hand_cost"]
         + 0.045 * checks["high_effort"]
         + 0.34 * quick
+        + 0.17 * bool(rapid)
         + 0.049 * peak
         + 0.033 * crowded
         + 0.025 * reach

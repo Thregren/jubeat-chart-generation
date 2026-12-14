@@ -100,10 +100,15 @@ def prepare_holds(plan, traces=None):
     p = balance(timed, traces)
     if not retry:
         p = resolve(p, traces)
-    room, paired = inner_room(p, p["hand_room"])
-    counts = np.minimum(room, p["counts"]).tolist()
+    transfers = []
+    room, paired = inner_room(p, p["hand_room"], moves=transfers)
+    proposed = list(p["counts"])
+    for i, j in transfers:
+        proposed[i], proposed[j] = 1, 2
+    counts = np.minimum(room, proposed).tolist()
     edits = Counter(p["hand_edits"])
     if not retry:
+        edits["revoiced_doubles"] = len(transfers)
         edits["shared_cutoffs"] = p.get("shared_cutoffs", 0)
         edits["linked_groups"] = p.get("linked_groups", 0)
         edits["untangled_groups"] = p.get("untangled_groups", 0)
