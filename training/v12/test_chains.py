@@ -9,9 +9,35 @@ from core import SEED
 
 from v11.hold_moves import shape
 from v11.test_v11 import bare, chart
-from v12.chains import answer, ends_for, propose, realized, reserve, responses, variation, windows
+from v12.chains import (
+    answer,
+    ends_for,
+    line_share,
+    propose,
+    realized,
+    reserve,
+    responses,
+    variation,
+    windows,
+)
 from v12.hands import audit
 from v12.intensity import untangle
+
+
+class ShapePreferenceTests(unittest.TestCase):
+    def test_no_evidence_never_creates_a_new_shape(self):
+        for slot in ("BSC", "ADV", "EXT"):
+            self.assertEqual(line_share(slot, dict(line=0, alternate=0)), 0)
+            self.assertEqual(line_share(slot, dict(line=0, alternate=0.4)), 0)
+            self.assertEqual(line_share(slot, dict(line=0.2, alternate=0)), 1)
+
+    def test_partial_compensation_keeps_both_shapes_available(self):
+        target = dict(line=0.12, alternate=0.36)
+        a = line_share("ADV", target)
+        b = line_share("EXT", target)
+        self.assertTrue(0.25 < b < a < 0.5)
+        self.assertAlmostEqual(a, line_share("ADV", dict(line=0.06, alternate=0.18)))
+        self.assertEqual(target, dict(line=0.12, alternate=0.36))
 
 
 def passage():

@@ -14,6 +14,57 @@ from v12.study import GESTURES, LOAD, compare
 from v12.verify_report import check_seeds, combine_seeds
 
 
+class SequenceTests(unittest.TestCase):
+    def test_three_single_heads_do_not_imply_a_line_or_alternation(self):
+        c = chart([[100, 0, 160, 4], [160, 1, 220, 5], [220, 9, 280, 13]])
+        r = observe(c)
+        self.assertEqual(r["solo"], 1)
+        self.assertEqual(r["solo_regular"], 1)
+        self.assertEqual(r["solo_half"], 1)
+        self.assertEqual(r["solo_tied"], 1)
+        self.assertEqual(r["hold_line"] + r["hold_alternate"], 0)
+        self.assertEqual(r["solo_continued"] + r["solo_intervening"] + r["solo_mixed"], 0)
+
+    def test_interleaving_and_mixed_heads_are_independent(self):
+        c = chart(
+            [
+                [100, 0, 222, 4],
+                [130, 6, 0, -1],
+                [220, 3, 335, 7],
+                [220, 11, 0, -1],
+                [340, 8, 460, 12],
+            ]
+        )
+        r = observe(c)
+        for key in ("solo", "hold_alternate"):
+            self.assertEqual(r[key], 1)
+            self.assertEqual(r[key + "_mixed"], 1)
+            self.assertEqual(r[key + "_intervening"], 1)
+            self.assertEqual(r[key + "_tied"] + r[key + "_half"], 0)
+        c["notes"][2][2] = 337
+        self.assertEqual(observe(c)["hold_alternate_tied"], 1)
+        c["notes"][3][2:] = [337, 15]
+        self.assertEqual(observe(c)["solo"], 0)
+
+    def test_reference_beat_belongs_to_the_first_head(self):
+        c = chart([[100, 0, 220, 4], [220, 1, 340, 5], [340, 2, 460, 6]])
+        c["tempo"].append([200, 200000])
+        self.assertEqual(observe(c)["solo"], 1)
+        c["tempo"][1][0] = 100
+        self.assertEqual(observe(c)["solo"], 0)
+
+    def test_long_runs_count_windows_and_songs_separately(self):
+        panels = [0, 3, 4, 7, 8, 11, 12, 15]
+        c = chart([[100 + 120 * i, p, 220 + 120 * i, p ^ 1] for i, p in enumerate(panels)])
+        r = summarize([c, dict(c, notes=c["notes"][:-1])])["all"]
+        for key in ("solo", "hold_alternate"):
+            self.assertEqual(r[key], 11)
+            self.assertEqual(r[key + "_charts"], 2)
+            self.assertEqual(r[key + "_six"], 1)
+            self.assertEqual(r[key + "_continued"], 9)
+            self.assertEqual(r[key + "_tied"], 11)
+
+
 class ArrowTests(unittest.TestCase):
     def test_relative_geometry_and_reflections(self):
         close = pair_bias(0, 1)

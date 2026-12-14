@@ -4,7 +4,7 @@ import unittest
 from copy import deepcopy
 
 from v12.study import GESTURES, LOAD, compare
-from v12.verify_report import check_study, grade_csv
+from v12.verify_report import check_extension, check_study, grade_csv
 
 
 def sample():
@@ -27,6 +27,17 @@ def sample():
 
 
 class StudyIntegrityTests(unittest.TestCase):
+    def test_replaying_previous_charts_can_add_but_cannot_replace_observations(self):
+        first = {"generated": {"all": {"charts": 144, "percentiles": [0, 3, 9]}}}
+        update = deepcopy(first)
+        update["generated"]["all"]["solo_half"] = 1
+        check_extension(first, update)
+        with self.assertRaisesRegex(ValueError, "missing"):
+            check_extension(update, first)
+        update["generated"]["all"]["percentiles"][0] = 1
+        with self.assertRaisesRegex(ValueError, "changed replay.generated.all.percentiles"):
+            check_extension(first, update)
+
     def test_distributions_and_export(self):
         pair = sample()
         check_study(pair)

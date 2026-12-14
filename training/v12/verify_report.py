@@ -115,6 +115,24 @@ def check_figures(study, figures):
                 check(row[subset] <= row[total], "impossible count " + subset)
             if side == "generated":
                 check(row["tip_blocked"] == 0, "blocked generated arrow")
+            if "solo" in row:
+                for kind in ("solo", "hold_alternate", "hold_line"):
+                    total = row[kind]
+                    covered = row[kind + "_charts"]
+                    six = row[kind + "_six"]
+                    check(
+                        six <= covered <= min(row["charts"], row["solo_charts"], total)
+                        and covered + 5 * six <= total <= row["solo"]
+                        and (six > 0 or total <= 5 * covered)
+                        and row[kind + "_continued"] <= total - covered
+                        and row[kind + "_regular"] <= total,
+                        "inconsistent solo sustain windows",
+                    )
+                    for suffix in ("_half", "_tied", "_intervening", "_mixed"):
+                        check(
+                            row[kind + suffix] <= min(total, row["solo" + suffix]),
+                            "impossible subset of solo sustain windows",
+                        )
             if "staggered" in row:
                 check(
                     row["shared_cutoff_exact"] <= row["shared_cutoff"] <= row["staggered"]
@@ -168,12 +186,35 @@ def check_composition(study, data):
     check(data["quantiles"] == [10, 25, 50, 75, 90], "unexpected percentiles")
     sections = data["by_slot"]
     check(set(sections) == {*SLOTS, "all"}, "composition slots")
+    total_fields = sections["all"].keys()
     for slot, values in sections.items():
+        check(values.keys() == total_fields, "incomplete paired metrics")
+        check(("activity" in values) == ("during_rank" in values), "incomplete accompaniment data")
         ref = study["overall"] if slot == "all" else study["slots"][slot]
         n = ref["charts"]
         check(values["charts"] == n, "paired chart count")
         rho = values["group_rank"]
         check(rho is None or -1 <= rho <= 1, "invalid rank")
+        if "activity" in total_fields:
+            rho = values["during_rank"]
+            check(rho is None or -1 <= rho <= 1, "invalid accompaniment rank")
+            activity = values["activity"]
+            check(
+                set(activity) == {"both_quiet", "both_active", "generated_only", "official_only"}
+                and all(type(v) is int and v >= 0 for v in activity.values())
+                and sum(activity.values()) == n
+                and activity["both_quiet"] + activity["official_only"]
+                == values["generated"]["during"]["zero"]
+                and activity["both_quiet"] + activity["generated_only"]
+                == values["official"]["during"]["zero"],
+                "inconsistent accompaniment table",
+            )
+            if slot == "all":
+                for key, value in activity.items():
+                    check(
+                        value == sum(sections[s]["activity"][key] for s in SLOTS),
+                        "inconsistent accompaniment total",
+                    )
         counts = []
         for side in ("generated", "official"):
             row = ref[side]
@@ -274,6 +315,16 @@ def combine_seeds(studies):
     return result
 
 
+def check_extension(original, replay, path="replay"):
+    """A repeat measurement may add fields, but cannot rewrite old results."""
+    if isinstance(original, dict):
+        check(isinstance(replay, dict) and original.keys() <= replay.keys(), "missing " + path)
+        for key, item in original.items():
+            check_extension(item, replay[key], path + "." + key)
+    else:
+        check(original == replay, "changed " + path)
+
+
 def verify(root=ROOT):
     previous = read(root / "v1.2.0/baseline.json")
     check(previous["version"] == "v1.2-dev.2", "missing development baseline")
@@ -282,6 +333,16 @@ def verify(root=ROOT):
         current = read(folder / "study.json")
         check(current["version"] == folder.name, "version mismatch")
         check_study(current)
+        if int(folder.suffix[1:]) >= 4:
+            for prefix in ("", "previous-"):
+                figures = read(folder / (prefix + "figures.json"))
+                paired = read(folder / (prefix + "composition.json"))
+                check("solo" in figures["generated"]["all"], "missing melodic windows")
+                check("activity" in paired["by_slot"]["all"], "missing accompaniment")
+                if prefix:
+                    prior = root / previous["version"]
+                    check_extension(read(prior / "figures.json"), figures, "figures")
+                    check_extension(read(prior / "composition.json"), paired, "composition")
         if (folder / "figures.json").exists():
             check_figures(current, read(folder / "figures.json"))
         if (folder / "previous-figures.json").exists():

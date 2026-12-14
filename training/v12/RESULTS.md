@@ -2,6 +2,7 @@
 
 | 正式版 | 研究主题 | 数据 |
 | --- | --- | --- |
+| [v1.2.4](../results/v12/v1.2.4/report.md) | 按旋律延续长押交替和直线，复核半拍短句 | [19 档比较](../results/v12/v1.2.4/grades.csv) · [长押](../results/v12/v1.2.4/study.json) · [逐曲误差](../results/v12/v1.2.4/composition.json) · [上版误差](../results/v12/v1.2.4/previous-composition.json) · [乐句](../results/v12/v1.2.4/figures.json) · [上版乐句](../results/v12/v1.2.4/previous-figures.json) · [三次复核](../results/v12/v1.2.4/stability.json) · [自动定级](../results/v12/v1.2.4/benchmark.json) |
 | [v1.2.3](../results/v12/v1.2.3/report.md) | 长押里的双押乐句和空闲手应答 | [19 档比较](../results/v12/v1.2.3/grades.csv) · [长押](../results/v12/v1.2.3/study.json) · [逐曲误差](../results/v12/v1.2.3/composition.json) · [上版误差](../results/v12/v1.2.3/previous-composition.json) · [乐句](../results/v12/v1.2.3/figures.json) · [上版乐句](../results/v12/v1.2.3/previous-figures.json) · [三次复核](../results/v12/v1.2.3/stability.json) · [自动定级](../results/v12/v1.2.3/benchmark.json) |
 | [v1.2.2](../results/v12/v1.2.2/report.md) | 延音、长押组数、共同收尾和起音预留 | [19 档比较](../results/v12/v1.2.2/grades.csv) · [长押](../results/v12/v1.2.2/study.json) · [逐曲误差](../results/v12/v1.2.2/composition.json) · [上版复算](../results/v12/v1.2.2/previous-composition.json) · [乐句](../results/v12/v1.2.2/figures.json) · [三次复核](../results/v12/v1.2.2/stability.json) · [自动定级](../results/v12/v1.2.2/benchmark.json) |
 | [v1.2.1](../results/v12/v1.2.1/report.md) | 长押交替和直线、乐句复现、交叠与箭头方向 | [19 档比较](../results/v12/v1.2.1/grades.csv) · [长押](../results/v12/v1.2.1/study.json) · [乐句](../results/v12/v1.2.1/figures.json) · [三次复核](../results/v12/v1.2.1/stability.json) · [自动定级](../results/v12/v1.2.1/benchmark.json) |
@@ -30,10 +31,13 @@ BSC 有 155 张在整个长押期间都没有其他起音，ADV 有 76 张，EXT
 - `figures.json` 中的 `pure_doubles` 是长押持续中的纯双押次数。`linked_charts` 记录至少有一对连续双押的谱数。`double_runs` 计连续两组及以上的段落数，`double_runs_three` 要求至少三组，`double_runs_regular` 还要求各间隔相差不超过 5 tick。
 - 以下各项分别统计符合条件的连续双押对，彼此可能重叠。`linked_free` 表示两次都由空闲手完成，`linked_both_work` 表示两次都有按住手参与。`linked_opposite` 要求两次都避开按住侧，`linked_two_holds` 要求两次共有至少两个持续键。`linked_uniform` 要求双押两键间距相等，允许旋转和镜像。`linked_compact` 要求两次都是水平、竖直或对角相邻两格。
 - `figures.json` 单独分析实际成谱的手法。每个三连长押窗口记一次，连续四步可以形成两个窗口。`_charts` 是命中谱数，`_continued` 是承接上一个同类窗口的次数，`_regular` 表示前后间隔差不超过 5 tick，`_uniform` 表示三根箭头的方向与长度完全一致。`nested` 是新长押先于尚未结束的旧长押收尾。`two_sides` 按手法库只查相邻两根长押的左右区交叠，与统计持续期间新起音的 `both_sides` 口径不同。
+- 从 v1.2.4 起，`solo` 统计连续三个长押起点在 2.1 拍内、每次只新按一根长押的窗口。三次可以夹有点按，几何形状不限。`hold_alternate` 和 `hold_line` 另查左右交替与等步长直线。三项都以第一个起点的曲速为准。
+- `_half` 要求两步间隔各自与半拍相差不超过 5 tick。`_tied` 要求前两根各自与下一根在 10 毫秒以内交接。`_intervening` 表示起点之间还有其他起音，`_mixed` 表示至少一个起点伴有点按。`_six` 是每张至少有六个该类窗口的谱面数，不要求六个窗口连在一起。
 - `benchmark.json` 对普通、长押两套分别自动定级，起音指标按 ±20 毫秒一对一匹配。漏拍、停顿、切分与表达性留白仍需试听。学习和比较都用已有的曲族划分。开发集参与过迭代，尚无独立终测或真人试打结论。
 
 - `staggered` 是按起音时间排列的相邻长押键中，起点不同且时间重叠的对数。`shared_cutoff` 表示这两根的结尾相差不超过 3 tick，`shared_cutoff_exact` 要求完全相同。`staggered_inside` 要求共同持续期间、提前松手的 10 毫秒之前还有起音。
 - `composition.json` 将同曲、同档、同等级的长押谱配对，给出每项指标的平均绝对误差（MAE），以及第 10、25、50、75、90 百分位数和零值谱数。`group_rank` 表示同档生成谱与参考谱长押组数的 Spearman 秩相关，`suite_rank` 比较三档之间的相关性。常数序列的相关系数记为空。
+- 从 v1.2.4 起，`during_rank` 比较逐曲持续期间起音数的秩相关。`activity` 将每对谱按长押期间是否出现过其他起音分为四类。`both_quiet` 表示两边都没有，`both_active` 表示两边都有，`generated_only` 和 `official_only` 分别表示仅生成谱有、仅官方谱有。这些计数描述整张谱，与音乐有没有发声无关。比较时优先看各个档位，混合三档容易夸大逐曲相关性。
 - 长押起点按 ±20 毫秒一对一匹配，先统计长押起音 F1。匹配的两组中至少有一对收尾相差不超过 50 毫秒才计入区间 F1。两个 F1 都先按谱计算再平均，忽略面板位置。`matching_width` 单独统计起音匹配且长押键数相等的组数。
 - `benchmark.json` 的 `capacity` 统计模型和选拍器提出的起音数、从同押中救回的起音数和仍无位置的起音数。它只能发现分配键位时造成的损失，无法衡量听感上的漏拍。
 

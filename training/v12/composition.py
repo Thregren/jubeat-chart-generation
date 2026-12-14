@@ -77,11 +77,24 @@ def spread(values):
     )
 
 
+def accompaniment(pairs):
+    """Cross-tabulate zero-work charts by song, independent of hand assignment."""
+    ours = [a["during"] for a, _, _ in pairs]
+    theirs = [b["during"] for _, b, _ in pairs]
+    table = dict(both_quiet=0, both_active=0, generated_only=0, official_only=0)
+    for a, b in zip(ours, theirs, strict=True):
+        if bool(a) == bool(b):
+            table["both_active" if a else "both_quiet"] += 1
+        else:
+            table["generated_only" if a else "official_only"] += 1
+    return dict(during_rank=correlation(ours, theirs), activity=table)
+
+
 def summary(pairs):
     """Summarize fully paired (generated measurements, official measurements, timing) rows."""
     if not pairs:
         raise ValueError("no comparisons")
-    result = {"charts": len(pairs)}
+    result = {"charts": len(pairs), **accompaniment(pairs)}
     for index, key in enumerate(("generated", "official")):
         values = [row[index] for row in pairs]
         result[key] = {k: spread([r[k] for r in values]) for k in MEASURES}

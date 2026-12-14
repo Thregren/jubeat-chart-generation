@@ -5,9 +5,13 @@ from functools import partial
 import numpy as np
 from scipy.special import expit, logsumexp, softmax
 
+from core import SLOTS
+
 from v11.hold_features import BEATS
+from v12.accompaniment import potential, preference
 from v12.curve import release_policy
 from v12.resolution import coordinate
+from v12.sequences import HALF, emphasize, select
 from v12.voices import segments, support
 
 
@@ -52,7 +56,7 @@ def roles(head, selected, s, mixed_bias):
     return changed
 
 
-def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, settings):
+def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, settings, *, level):
     """Adjust evidence before sampling. Neither attacks nor valid releases move."""
     period = grid["period"]
     expected = prior["rates"][2] * seconds
@@ -63,7 +67,8 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
     scale, effective = group_budget(expit(h[eligible, 0]), expected)
     groups = min(max(1, round(expected * scale)), max(1, len(t) // 3))
     ahead = np.diff(np.r_[t, end]) / period
-    rank = h[:, 0] + settings["space"] * np.clip(np.log2(ahead + 0.016), -2, 2.8)
+    spacing = settings["space"] * np.clip(np.log2(ahead + 0.016), -2, 2.8)
+    rank = h[:, 0] + spacing
     selected = eligible[np.argsort(-rank[eligible], kind="stable")[:groups]]
     head = roles(h, selected, s, settings["mixed_bias"])
     onset, decay = support(voices, t, ends, valid, period)
@@ -86,10 +91,37 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
         + 0.40 * np.clip(-np.log2(scale), -1, 1)
         + 0.50 * np.clip(np.log2(length / typical), -1, 1)
     )
+    # Use both the model's original scores and the pitch-adjusted scores.
+    # The scheduled times and permitted release candidates remain fixed.
+    parts = select(
+        t,
+        period,
+        s,
+        level,
+        h[:, 0] + 0.6 * (head[:, 0] - h[:, 0]),
+        d + 0.6 * (tails - d),
+        ends,
+        valid,
+        groups,
+    )
+    extra = emphasize(parts, head, tails, t, ends, valid, s, groups, spacing)
+    extra = min(extra, max(0, len(t) // 3 - groups))
+    if extra:
+        scale = (groups + extra) / max(1e-6, expected)
+    # Measure the original prediction. The newly emphasized notes must
+    # not act as extra evidence for their own accompaniment.
+    activity = potential(t, h[:, 0], d, ends, valid, groups + extra)
+    cost = preference(SLOTS[s], level, activity, seconds, groups + extra, settings["crush_cost"])
     details[s] = dict(
         expected_groups=round(float(expected), 2),
         effective_heads=round(effective, 2),
-        target_groups=groups,
+        target_groups=groups + extra,
+        expected_accompaniment=round(activity, 3),
+        accompaniment_shift=round(float(cost - settings["crush_cost"]), 3),
+        measured_phrases=len(parts),
+        half_beat_phrases=sum(duration == HALF for duration, _ in parts),
+        phrase_heads=sum(len(frames) for _, frames in parts),
+        additional_groups=extra,
         supported_heads=int((onset > 0.25).sum()),
         short_bias=round(float(short_bias), 3),
     )
@@ -99,6 +131,7 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
         settings,
         blend=1.0,
         budget_shift=scale,
+        crush_cost=cost,
         tail_boost=float(boost),
         mixed_bias=0.0,
         coordinate=coordinate,
@@ -111,6 +144,6 @@ def policies(x, end, details):
     instrument = partial(adapt, segments(x), details, end)
 
     def policy(slot, level):
-        return dict(release_policy(slot, level), adapt=instrument)
+        return dict(release_policy(slot, level), adapt=partial(instrument, level=level))
 
     return policy

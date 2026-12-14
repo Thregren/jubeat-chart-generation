@@ -91,6 +91,49 @@ def accompaniment(notes):
     return counts
 
 
+def sequences(c, starts, by_time, hits):
+    """Distinguish the opportunity to play a figure from its actual geometry.
+
+    The same three consecutive solo sustain starts can be played as a left /
+    right exchange, a straight line or neither. Simultaneous taps are allowed.
+    Use the local beat at the start of the window, just as compound.holds does.
+    """
+    kinds = ("solo", *CHAINS)
+    taken = {key: {(a, b) for k, a, b, _ in hits if k == key} for key in CHAINS}
+    counts = Counter(
+        {
+            key + suffix: 0
+            for key in kinds
+            for suffix in ("_half", "_tied", "_intervening", "_mixed", "_six")
+        }
+    )
+    counts.update(solo=0, solo_regular=0, solo_continued=0)
+    previous = -2
+    for i, (a, b, d) in enumerate(zip(starts, starts[1:], starts[2:])):
+        beat = c.beat(a)
+        if d - a > 2.1 * beat or any(len(by_time[t]) != 1 for t in (a, b, d)):
+            continue
+        counts["solo"] += 1
+        counts["solo_regular"] += int(abs((d - b) - (b - a)) <= 5)
+        counts["solo_continued"] += int(previous + 1 == i)
+        previous = i
+        half = max(abs(b - a - beat / 2), abs(d - b - beat / 2)) <= 5
+        tied = all(abs(by_time[t][0][1] - end) <= SYNC for t, end in ((a, b), (b, d)))
+        intervening = bisect_left(c.ts, d) - bisect_left(c.ts, a) > 2
+        mixed = any(len(c.frames[t]) > 1 for t in (a, b, d))
+        for key in kinds:
+            if key == "solo" or (a, d) in taken[key]:
+                counts[key + "_half"] += int(half)
+                counts[key + "_tied"] += int(tied)
+                counts[key + "_intervening"] += int(intervening)
+                counts[key + "_mixed"] += int(mixed)
+    counts["solo_charts"] = int(counts["solo"] > 0)
+    counts["solo_six"] = int(counts["solo"] >= 6)
+    for key in CHAINS:
+        counts[key + "_six"] = int(len(taken[key]) >= 6)
+    return counts
+
+
 def observe(chart):
     """Each three-head window counts once, including windows inside longer figures."""
     c = Chart(chart)
@@ -104,6 +147,7 @@ def observe(chart):
     for a, p, e, q in c.long:
         by_time[a].append((p, e, q))
     starts = sorted(by_time)
+    stats.update(sequences(c, starts, by_time, hits))
     for key in (*CHAINS, "relay", "overlap", "nested", "two_sides", "arrow_parallel", "arrow_opposite"):
         stats[key] = tags[key]
         stats[key + "_charts"] = int(tags[key] > 0)

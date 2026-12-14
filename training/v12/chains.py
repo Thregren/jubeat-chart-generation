@@ -277,6 +277,16 @@ def answer(first, scores, shared, limit):
     return q
 
 
+def line_share(slot, target):
+    """Compensate for the higher chance of spontaneous left-right alternation."""
+    mass = target["line"] + target["alternate"]
+    if not mass:
+        return 0.0
+    weight = 1.45 if slot == "EXT" else 2.0
+    adjusted = weight * target["line"]
+    return adjusted / (adjusted + target["alternate"])
+
+
 def prepare(plans, prediction, features, seed, *, scores=None):
     """Offer one supported chain alongside the ordinary arrangement.
 
@@ -299,7 +309,7 @@ def prepare(plans, prediction, features, seed, *, scores=None):
             for e in row
         }
         rng = np.random.default_rng([seed, p["id"], 519])
-        key = "hold_line" if rng.random() < target["line"] / mass else "hold_alternate"
+        key = "hold_line" if rng.random() < line_share(p["slot"], target) else "hold_alternate"
         cached = (scores or {}).get(SLOTS.index(p["slot"]))
         local = cached or acoustic_scores(p, prediction, features)
         trial = propose(p, local, shared, key=key)

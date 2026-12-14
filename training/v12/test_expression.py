@@ -111,6 +111,13 @@ class GroupBudgetTests(unittest.TestCase):
                 self.assertFalse(np.shares_memory(tails, d))
                 self.assertEqual(details[s]["short_bias"] > 0, dense)
                 self.assertEqual(details[s]["target_groups"] > 20, dense)
+                self.assertGreaterEqual(details[s]["expected_accompaniment"], 0)
+                delta = opts["crush_cost"] - original["crush_cost"]
+                self.assertAlmostEqual(details[s]["accompaniment_shift"], delta, places=3)
+                if s == 1 and dense:
+                    self.assertGreater(delta, 0)
+                if s != 1:
+                    self.assertEqual(delta, 0)
                 notes = plan_holds(
                     t,
                     np.ones(len(t), int),

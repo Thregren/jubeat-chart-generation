@@ -6,7 +6,7 @@ from copy import deepcopy
 from core import SLOTS
 
 from v11.test_v11 import chart
-from v12.composition import alignment, correlation, spread, summarize, sustained
+from v12.composition import accompaniment, alignment, correlation, spread, summarize, sustained
 
 
 class CompositionTests(unittest.TestCase):
@@ -36,6 +36,24 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(spread([0, 0, 0, 10, 20])["percentiles"], [0, 0, 0, 10, 16])
         self.assertIsNone(correlation([1, 1], [4, 3]))
         self.assertEqual(correlation([1, 2, 2, 5], [50, 40, 40, 30]), -1)
+
+    def test_accompaniment_counts_the_correct_side_of_each_mismatch(self):
+        counts = [(0, 0), (0, 5), (1, 3), (3, 0), (3, 0)]
+        pairs = [(dict(during=a), dict(during=b), {}) for a, b in counts]
+        row = accompaniment(pairs)
+        self.assertLess(row["during_rank"], 0)
+        self.assertEqual(
+            row["activity"], dict(both_quiet=1, both_active=1, generated_only=2, official_only=1)
+        )
+
+    def test_zero_work_refers_to_the_open_interval_inside_a_hold(self):
+        generated = deepcopy(self.suites)
+        generated[1, "EXT"]["notes"].append([196, 6, 0, -1])
+        generated[2, "EXT"]["notes"].insert(1, [197, 6, 0, -1])
+        before = summarize(generated, self.suites)["by_slot"]
+        self.assertEqual(before["EXT"]["activity"]["generated_only"], 1)
+        self.assertEqual(before["all"]["activity"]["both_quiet"], 5)
+        self.assertIsNone(before["EXT"]["during_rank"])
 
     def setUp(self):
         self.suites = {
