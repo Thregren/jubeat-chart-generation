@@ -1,0 +1,1018 @@
+{
+  "version": "v1.2.1",
+  "seed": 1412,
+  "candidates": 3,
+  "quantiles": [
+    10,
+    25,
+    50,
+    75,
+    90
+  ],
+  "by_slot": {
+    "BSC": {
+      "charts": 48,
+      "generated": {
+        "groups": {
+          "percentiles": [
+            11.0,
+            12.0,
+            13.0,
+            15.0,
+            18.6
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            13.0,
+            15.0,
+            18.0,
+            20.0,
+            22.3
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            1114.0,
+            1208.75,
+            1477.0,
+            1634.75,
+            1795.3
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            3.3
+          ],
+          "zero": 25
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 47
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 48
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            2.0
+          ],
+          "zero": 25
+        },
+        "hold_pair": {
+          "percentiles": [
+            1.0,
+            2.0,
+            4.0,
+            5.0,
+            7.0
+          ],
+          "zero": 0
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3
+          ],
+          "zero": 43
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 48
+        },
+        "long_hold": {
+          "percentiles": [
+            4.0,
+            6.0,
+            9.0,
+            12.0,
+            15.3
+          ],
+          "zero": 0
+        }
+      },
+      "official": {
+        "groups": {
+          "percentiles": [
+            4.0,
+            7.0,
+            12.0,
+            28.25,
+            33.3
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            6.7,
+            10.0,
+            14.5,
+            30.25,
+            40.2
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            756.8,
+            905.5,
+            1201.5,
+            1507.75,
+            2138.1
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.2
+          ],
+          "zero": 40
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 44
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 48
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.3
+          ],
+          "zero": 40
+        },
+        "hold_pair": {
+          "percentiles": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            8.3
+          ],
+          "zero": 11
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 45
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 46
+        },
+        "long_hold": {
+          "percentiles": [
+            2.0,
+            3.75,
+            5.0,
+            11.0,
+            13.3
+          ],
+          "zero": 3
+        }
+      },
+      "mae": {
+        "groups": 10.125,
+        "holds": 12.08333,
+        "mean_hold_ms": 539.8125,
+        "during": 2.875,
+        "same_hand": 0.60417,
+        "rapid_same_hand": 0,
+        "peak_inside_keys": 1.5625,
+        "hold_pair": 3.29167,
+        "mixed_head": 0.29167,
+        "short_hold": 0.39583,
+        "long_hold": 5.72917
+      },
+      "group_rank": -0.03125,
+      "timing": {
+        "matched": 157,
+        "matching_end": 28,
+        "matching_width": 101,
+        "onset_f1": 0.20088,
+        "interval_f1": 0.03485
+      }
+    },
+    "ADV": {
+      "charts": 48,
+      "generated": {
+        "groups": {
+          "percentiles": [
+            17.0,
+            20.0,
+            23.0,
+            25.25,
+            32.3
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            22.4,
+            26.0,
+            29.0,
+            34.0,
+            40.3
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            677.1,
+            717.5,
+            903.0,
+            1108.25,
+            1224.2
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            2.0,
+            5.0,
+            11.0,
+            18.0,
+            24.6
+          ],
+          "zero": 1
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            2.3
+          ],
+          "zero": 19
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 47
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            2.0,
+            3.75,
+            5.0,
+            8.0,
+            10.3
+          ],
+          "zero": 1
+        },
+        "hold_pair": {
+          "percentiles": [
+            3.0,
+            3.0,
+            6.0,
+            8.0,
+            11.0
+          ],
+          "zero": 0
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            2.0
+          ],
+          "zero": 22
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.6
+          ],
+          "zero": 41
+        },
+        "long_hold": {
+          "percentiles": [
+            2.0,
+            4.0,
+            6.0,
+            10.0,
+            13.0
+          ],
+          "zero": 1
+        }
+      },
+      "official": {
+        "groups": {
+          "percentiles": [
+            7.7,
+            12.75,
+            23.5,
+            31.25,
+            47.2
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            10.0,
+            15.75,
+            30.0,
+            41.0,
+            61.0
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            548.3,
+            737.0,
+            978.5,
+            1296.25,
+            1690.3
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            0.0,
+            0.0,
+            5.0,
+            15.0,
+            38.3
+          ],
+          "zero": 18
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            1.25,
+            3.3
+          ],
+          "zero": 29
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 48
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            0.0,
+            0.0,
+            4.0,
+            7.25,
+            18.0
+          ],
+          "zero": 18
+        },
+        "hold_pair": {
+          "percentiles": [
+            0.0,
+            2.0,
+            4.5,
+            10.0,
+            13.0
+          ],
+          "zero": 8
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ],
+          "zero": 34
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.9
+          ],
+          "zero": 40
+        },
+        "long_hold": {
+          "percentiles": [
+            0.0,
+            2.0,
+            4.0,
+            9.25,
+            13.0
+          ],
+          "zero": 6
+        }
+      },
+      "mae": {
+        "groups": 13.5625,
+        "holds": 16.60417,
+        "mean_hold_ms": 404.89583,
+        "during": 14.625,
+        "same_hand": 2.25,
+        "rapid_same_hand": 0.02083,
+        "peak_inside_keys": 5.91667,
+        "hold_pair": 4.5625,
+        "mixed_head": 1.35417,
+        "short_hold": 2.14583,
+        "long_hold": 4.22917
+      },
+      "group_rank": 0.01717,
+      "timing": {
+        "matched": 300,
+        "matching_end": 82,
+        "matching_width": 183,
+        "onset_f1": 0.23767,
+        "interval_f1": 0.05978
+      }
+    },
+    "EXT": {
+      "charts": 48,
+      "generated": {
+        "groups": {
+          "percentiles": [
+            26.7,
+            29.0,
+            33.0,
+            37.25,
+            44.6
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            32.1,
+            38.0,
+            42.0,
+            51.0,
+            58.3
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            564.7,
+            671.0,
+            803.0,
+            1014.75,
+            1108.6
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            18.7,
+            27.0,
+            36.5,
+            65.25,
+            79.3
+          ],
+          "zero": 0
+        },
+        "same_hand": {
+          "percentiles": [
+            4.0,
+            5.0,
+            8.0,
+            12.25,
+            15.3
+          ],
+          "zero": 0
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "zero": 25
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            7.7,
+            10.75,
+            15.5,
+            19.0,
+            28.3
+          ],
+          "zero": 0
+        },
+        "hold_pair": {
+          "percentiles": [
+            3.7,
+            5.0,
+            8.5,
+            12.0,
+            15.0
+          ],
+          "zero": 0
+        },
+        "mixed_head": {
+          "percentiles": [
+            2.7,
+            5.0,
+            7.0,
+            10.0,
+            12.0
+          ],
+          "zero": 1
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            8.6
+          ],
+          "zero": 27
+        },
+        "long_hold": {
+          "percentiles": [
+            3.0,
+            5.0,
+            8.0,
+            11.0,
+            15.0
+          ],
+          "zero": 1
+        }
+      },
+      "official": {
+        "groups": {
+          "percentiles": [
+            14.4,
+            18.75,
+            33.5,
+            49.0,
+            67.0
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            15.7,
+            25.5,
+            42.5,
+            59.5,
+            87.4
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            401.6,
+            553.25,
+            804.5,
+            1273.25,
+            1431.6
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            6.4,
+            12.75,
+            38.5,
+            63.5,
+            97.3
+          ],
+          "zero": 1
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            2.0,
+            5.0,
+            12.25,
+            22.0
+          ],
+          "zero": 6
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          "zero": 37
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            5.0,
+            8.0,
+            16.0,
+            27.25,
+            43.0
+          ],
+          "zero": 1
+        },
+        "hold_pair": {
+          "percentiles": [
+            0.0,
+            2.75,
+            7.0,
+            12.0,
+            16.5
+          ],
+          "zero": 9
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.7,
+            2.0,
+            5.0,
+            16.25,
+            26.3
+          ],
+          "zero": 5
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.5,
+            16.0,
+            33.9
+          ],
+          "zero": 24
+        },
+        "long_hold": {
+          "percentiles": [
+            1.0,
+            2.75,
+            6.0,
+            10.5,
+            16.0
+          ],
+          "zero": 4
+        }
+      },
+      "mae": {
+        "groups": 19.64583,
+        "holds": 23.54167,
+        "mean_hold_ms": 345.41667,
+        "during": 34.45833,
+        "same_hand": 8.5,
+        "rapid_same_hand": 1.02083,
+        "peak_inside_keys": 12.16667,
+        "hold_pair": 6.3125,
+        "mixed_head": 8.25,
+        "short_hold": 13.875,
+        "long_hold": 5.16667
+      },
+      "group_rank": 0.12842,
+      "timing": {
+        "matched": 450,
+        "matching_end": 127,
+        "matching_width": 261,
+        "onset_f1": 0.2357,
+        "interval_f1": 0.06536
+      }
+    },
+    "all": {
+      "charts": 144,
+      "generated": {
+        "groups": {
+          "percentiles": [
+            12.0,
+            15.0,
+            23.0,
+            31.25,
+            37.7
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            16.0,
+            19.0,
+            29.0,
+            40.0,
+            51.0
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            652.7,
+            781.0,
+            1055.0,
+            1349.5,
+            1605.2
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            0.0,
+            1.0,
+            9.5,
+            29.25,
+            62.1
+          ],
+          "zero": 26
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            1.0,
+            5.0,
+            11.7
+          ],
+          "zero": 66
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "zero": 120
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            0.0,
+            1.0,
+            5.0,
+            12.0,
+            18.7
+          ],
+          "zero": 26
+        },
+        "hold_pair": {
+          "percentiles": [
+            2.0,
+            3.0,
+            5.0,
+            9.0,
+            12.0
+          ],
+          "zero": 0
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.0,
+            0.0,
+            1.0,
+            5.0,
+            9.0
+          ],
+          "zero": 66
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.7
+          ],
+          "zero": 116
+        },
+        "long_hold": {
+          "percentiles": [
+            3.0,
+            5.0,
+            8.0,
+            11.0,
+            15.0
+          ],
+          "zero": 2
+        }
+      },
+      "official": {
+        "groups": {
+          "percentiles": [
+            6.3,
+            11.75,
+            24.0,
+            35.25,
+            50.0
+          ],
+          "zero": 0
+        },
+        "holds": {
+          "percentiles": [
+            9.0,
+            14.0,
+            29.0,
+            44.5,
+            63.0
+          ],
+          "zero": 0
+        },
+        "mean_hold_ms": {
+          "percentiles": [
+            525.2,
+            734.0,
+            975.5,
+            1381.5,
+            1702.9
+          ],
+          "zero": 0
+        },
+        "during": {
+          "percentiles": [
+            0.0,
+            0.0,
+            5.5,
+            32.75,
+            59.0
+          ],
+          "zero": 59
+        },
+        "same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            3.25,
+            11.7
+          ],
+          "zero": 79
+        },
+        "rapid_same_hand": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "zero": 133
+        },
+        "peak_inside_keys": {
+          "percentiles": [
+            0.0,
+            0.0,
+            4.0,
+            14.25,
+            26.7
+          ],
+          "zero": 59
+        },
+        "hold_pair": {
+          "percentiles": [
+            0.0,
+            1.0,
+            4.0,
+            9.0,
+            13.0
+          ],
+          "zero": 28
+        },
+        "mixed_head": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            13.7
+          ],
+          "zero": 84
+        },
+        "short_hold": {
+          "percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            16.0
+          ],
+          "zero": 110
+        },
+        "long_hold": {
+          "percentiles": [
+            1.0,
+            2.75,
+            5.0,
+            10.0,
+            14.0
+          ],
+          "zero": 13
+        }
+      },
+      "mae": {
+        "groups": 14.44444,
+        "holds": 17.40972,
+        "mean_hold_ms": 430.04167,
+        "during": 17.31944,
+        "same_hand": 3.78472,
+        "rapid_same_hand": 0.34722,
+        "peak_inside_keys": 6.54861,
+        "hold_pair": 4.72222,
+        "mixed_head": 3.29861,
+        "short_hold": 5.47222,
+        "long_hold": 5.04167
+      },
+      "group_rank": 0.40351,
+      "timing": {
+        "matched": 907,
+        "matching_end": 237,
+        "matching_width": 545,
+        "onset_f1": 0.22475,
+        "interval_f1": 0.05333
+      }
+    }
+  },
+  "suite_rank": {
+    "generated": {
+      "BSC_ADV": 0.81724,
+      "BSC_EXT": 0.82621,
+      "ADV_EXT": 0.8896
+    },
+    "official": {
+      "BSC_ADV": 0.68877,
+      "BSC_EXT": 0.62826,
+      "ADV_EXT": 0.7236
+    }
+  }
+}

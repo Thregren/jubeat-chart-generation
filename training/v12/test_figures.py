@@ -73,9 +73,18 @@ class ArrowTests(unittest.TestCase):
         s = observe(chart(notes))
         self.assertEqual((s["overlap"], s["two_sides"], s["two_sides_work"]), (1, 1, 1))
         self.assertEqual((s["nested"], s["two_sides_short"]), (0, 0))
+        self.assertEqual(s["staggered"], 1)
         notes[0][2] = 265
         s = observe(chart(notes))
         self.assertEqual((s["two_sides_short"], s["two_sides_work"]), (1, 0))
+
+    def test_staggered_release_within_ten_milliseconds(self):
+        for end, shared, exact in ((600, 1, 1), (603, 1, 0), (604, 0, 0)):
+            notes = [[100, 0, 600, 4], [220, 3, end, 7], [320, 9, 0, -1]]
+            stats = observe(chart(notes))
+            self.assertEqual(stats["shared_cutoff"], shared)
+            self.assertEqual(stats["shared_cutoff_exact"], exact)
+            self.assertEqual(stats["staggered_inside"], 1)
 
 
 class VoiceTests(unittest.TestCase):

@@ -92,7 +92,7 @@ def plans(record, features, models, track, seed, match_levels=False):
     return result
 
 
-def predict(track, sources, count, seed, match_levels=False):
+def predict(track, sources, count, seed, match_levels=False, *, reservations=None):
     features = records()
     models = read_models(track, "cpu")
     for batch in batched(sources, 6):
@@ -110,6 +110,12 @@ def predict(track, sources, count, seed, match_levels=False):
             for j in selected:
                 chart = proposals[j]["chart"]
                 PIPELINE.verify(options[j], chart)
+                if reservations is not None:
+                    info = options[j]["reservation"]
+                    reservations.update(info)
+                    reservations["scheduled"] += len(options[j]["times"]) + info["unplaced_attacks"]
+                    reservations["charts_with_reservations"] += int(info["reserved_attacks"] > 0)
+                    reservations["charts_with_omissions"] += int(info["unplaced_attacks"] > 0)
                 yield (record["sid"], chart["slot"]), (chart, proposals[j]["estimated"])
 
 
@@ -120,7 +126,12 @@ def evaluate(track, args):
     sources = rows(track, True)[: args.limit]
     if not sources or any(r["family"] not in valid for r in sources):
         raise ValueError("expected internal development recordings only")
-    generated = dict(predict(track, sources, args.candidates, args.seed, args.match_levels))
+    reservations = Counter()
+    generated = dict(
+        predict(
+            track, sources, args.candidates, args.seed, args.match_levels, reservations=reservations
+        )
+    )
     references = {(c["sid"], c["slot"]): c for c in charts() if c["track"] == track and c["val"]}
     if len(generated) != len(sources) * 3 or not generated.keys() <= references.keys():
         raise ValueError("unpaired reference or missing chart")
@@ -140,6 +151,7 @@ def evaluate(track, args):
         generated=summarize(samples),
         below_8_charts=below,
         below_8_large_chords=large,
+        capacity=dict(reservations),
     )
 
 

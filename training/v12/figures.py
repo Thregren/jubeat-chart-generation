@@ -4,6 +4,7 @@ import argparse
 import json
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
+from itertools import pairwise
 
 from core import SEED, SLOTS, charts, require_run
 
@@ -49,6 +50,14 @@ def observe(chart):
         bisect_right(c.ts, a) < bisect_left(c.ts, b) for k, a, b, _ in hits if k == "two_sides"
     )
     stats["two_sides_short"] = sum(b - a <= 50 for k, a, b, _ in hits if k == "two_sides")
+    for k in ("staggered", "shared_cutoff", "shared_cutoff_exact", "staggered_inside"):
+        stats[k] = 0
+    for (a, _, b, _), (t, _, e, _) in pairwise(c.long):
+        if a < t < b:
+            stats["staggered"] += 1
+            stats["shared_cutoff"] += int(abs(b - e) <= 3)
+            stats["shared_cutoff_exact"] += int(b == e)
+            stats["staggered_inside"] += int(bisect_right(c.ts, t) < bisect_left(c.ts, min(b, e) - 3))
     for k in ("horizontal_pair", "horizontal_parallel", "corner_pair", "corner_opposite"):
         stats[k] = 0
     for row in by_time.values():

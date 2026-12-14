@@ -174,10 +174,14 @@ def decode(options, model, seed=SEED, temperature=0.95, cooldown=309, incrementa
                 overlap_solo = (h == 1) & (k == 1) & active.any(1) & valid[:, j + 1]
                 if side_bias is not None and overlap_solo.any():
                     common = np.zeros(b, dtype=int)
+                    cutoff = np.full(b, -1, dtype=int)
                     for i in np.flatnonzero(overlap_solo):
                         end = options[i]["releases"][frame[i]][0]
-                        common[i] = min(end, deadline[i].max()) - values[0, i, j + 1]
+                        prior = deadline[i].max()
+                        common[i] = min(end, prior) - values[0, i, j + 1]
+                        cutoff[i] = abs(end - prior)
                     context["common_gap"] = common
+                    context["cutoff_gap"] = cutoff
                 pair = second & (h == 2) & valid[:, j + 1]
                 if pair.any():
                     overlap = pending[ids, prev] - values[0, :, j + 1]

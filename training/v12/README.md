@@ -1,13 +1,13 @@
-# jubeat v1.2.1 谱面生成
+# jubeat v1.2.2 谱面生成
 
-[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.1) · [研究报告](../results/v12/v1.2.1/report.md) · [分级数据](../results/v12/v1.2.1/grades.csv)
+[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.2) · [研究报告](../results/v12/v1.2.2/report.md) · [分级数据](../results/v12/v1.2.2/grades.csv)
 
 ## 安装与生成
 
 从空目录开始。已检出对应版本源码时只需下载并校验推理权重，解压到包含 `training/` 的项目根目录。现有 v1.1 权重通过下面的文件清单校验后可以直接沿用。研究检查点用于复现，不参与新曲生成。
 
 ```bash
-version=v1.2.1
+version=v1.2.2
 base=https://github.com/Thregren/jubeat-chart-generation/releases/download/$version
 curl -fLO "$base/SHA256SUMS.txt" &&
   curl -fLO "$base/Jubeat-Algorithms-$version.zip" &&
@@ -52,6 +52,13 @@ python -B -m v12.generate "/path/to/music.wav" "../new-set" --track both
 - **收尾和交接**　根据单根长押的内含起音、八秒窗口和多指并按情况选择收尾。模型也支持下一个长音起点时，允许把相邻两根接起来，既可以提早松手也可以延长。负担超出目标时优先在模型认可的时点中选较早的结尾，必要时把双长押中一指改为点按。收尾调整保留每组的起音和至少一个长押。重排指定手法时会重新检查可用手位。
 - **长押中的双押**　只从编排原本提出的同押中选择。8 级起，若两个连续重音都有间隔和手位空间，且间隔吻合拍速，可成对保留。每个重音各占一个双押名额。
 
+## 歌曲与长押的配合
+
+1. 从已有的 50 Hz 音频特征中跟踪 88 个音高。允许中间出现一两帧弱音，用明确的同音重奏分开前后两根音。至少连续六帧的音可以参与判断。在每个已有起音前后 90 毫秒内寻找最匹配的声部，给起按和相关的收尾候选加权。多个声部同时出现时取最佳分数，避免乐器叠加直接抬高按键数。
+2. 根据模型认为可能长按的起音有多少、信心有多强，调整等级先验给出的组数。概率为 p 时，有效数量为 `sum(p)² / sum(p²)`。总置信度很低时限制放大幅度。根据本曲相对突出的短时值、和声和混合起按倾向，调整半拍以内的长押、同时按下的长押数和点按配合。实际数量还受起音间隔和可用手位限制。
+3. 两根前后进入、持续时间重叠的长押，可以在模型同时支持的位置收尾。后处理只允许在无后续起按冲突的空档延长较短的一根，保护已有的交接点。适合同时松开的两个长押可优先放在相邻格，保留跨区展开的可能。
+4. 普通与长押共用按键预留。若先排和弦会挤掉后面的拍，先给长押和每次起音留一个位置，再按重音补回多指长押和普通同押。若单点也会在 309 tick 内用完 16 格，优先保留长押组，并记录无法安排的起音。
+
 ## 长押乐句
 
 给 4 级及以上的谱面寻找半拍或一拍一步的短句。第一个候选保留原编排。默认生成三个候选，后续候选可以尝试以下手法。只使用一个候选时不会触发自动的长押角色交换。明确指定的手法优先，仍可使用已有参数，例如 `--technique EXT=hold_alternate`。
@@ -85,7 +92,7 @@ python -B v12/verify_report.py
 
 本地配好权重和音频依赖后，可运行 `python -B -m v12.smoke`。它在临时目录里合成音频、生成两套六张谱并重新读取导出的事件，检查三档顺序、指定手法和双手分配。完成后会自动清理临时文件。
 
-配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，后三条只把同曲官方三档等级作为难度输入。官方键位仅用于评估。各命令只向标准输出写汇总统计。具体口径见[本轮对照](RESULTS.md)。
+配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，后四条只把同曲官方三档等级作为难度输入。官方键位仅用于评估。各命令只向标准输出写汇总统计。具体口径见[本轮对照](RESULTS.md)。
 
 ```bash
 python -B -m v12.benchmark --official --track hold
@@ -93,7 +100,10 @@ python -B -m v12.benchmark --track both --candidates 3 --seed 1412
 python -B -m v12.benchmark --track hold --match-levels --candidates 3 --seed 1412
 python -B -m v12.study --candidates 3 --seed 1412
 python -B -m v12.figures --candidates 3 --seed 1412
+python -B -m v12.composition --candidates 3 --seed 1412
 ```
+
+从 v1.2.2 起，`composition.json` 报告逐曲误差。使用上一版源码和相同的本地数据复算对照时，在本版 `training` 下运行 `PYTHONPATH="/previous-source/training:." python -B -P v12/composition.py`，替换为真实路径。模块搜索顺序保证使用上版生成器。
 
 从 v1.2.1 起，`stability.json` 用三个种子复核同一批开发曲。以下命令在临时目录写入本地汇总文件。每次都是 144 张，三次包含相同的歌曲。
 
@@ -123,6 +133,10 @@ python -B v12/verify_report.py --combine-seeds "$out/1412.json" "$out/2718.json"
 | `chain_hits`、`phrase_credit` | 自动长押乐句在成谱中被重新识别的窗口数，以及候选评分中对应的手法加分。只在候选采用该方案时记录 |
 | `linked_doubles`、`shared_taps` | 同一持续键下相隔不超过 450 毫秒的连续两次纯双押，以及整段分手复核后由另一只手接走的单点数 |
 | `recovered_attacks`、`chord_reduction` | 补拍新增的单点时刻数、按等级和风格收敛同押时去掉的额外键数 |
+| `expected_groups`、`effective_heads`、`target_groups` | 等级先验给出的长押组数、模型概率的有效起音数、音乐调整后的目标组数 |
+| `supported_heads`、`short_bias` | 音高支撑分超过 0.25 的可选起音数、半拍以内长押的额外偏好值 |
+| `shared_cutoffs` | 平衡手位后在收尾协调步骤中改成同一结束时间的长押组对数。最终共同松手次数见成谱统计 |
+| `reserved_attacks`、`unplaced_attacks`、`reduced_longs` | 预留算法救回的时点数、仍无法容纳的时点数、此步骤去掉的额外长押指数量 |
 
 `set.json` 中的 `motion_details[].checks` 会记录 `path_faults`、`fast_travel`、`rapid_travel` 和编排改动。`grouped_accents` 统计重音编排时的移位次数，`soft_landings` 统计快速换位修正次数。需要复查录入事件时，`v12.hands.audit(notes)` 返回冲突时刻，或每个起音的左右手位掩码及代价。位 0 到 15 从左上至右下按行排列。时间单位为 1/300 秒。
 

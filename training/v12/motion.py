@@ -65,6 +65,7 @@ def steer(
     pair_gap=None,
     side_bias=None,
     common_gap=None,
+    cutoff_gap=None,
 ):
     """Guide free choices only. Explicit guides are still verified after decoding."""
     before = age.min(axis=1)
@@ -97,6 +98,14 @@ def steer(
             together = (common_gap > SYNC) & (reserved.sum(1) == 1)
             panel = reserved[together].argmax(1)
             scores[together] += (penalty[together] + 2.6)[:, None] * NEIGHBORS[panel]
+            if cutoff_gap is not None:
+                # Two staggered voices finishing together can be played
+                # with neighboring fingers. Keep fast entries independent.
+                steady = (age * reserved).sum(1) > TWO_HITS
+                paired = ~together & steady & (reserved.sum(1) == 1)
+                paired &= (cutoff_gap >= 0) & (cutoff_gap <= SYNC)
+                anchor = reserved[paired].argmax(1)
+                scores[paired] += (penalty[paired] + 3.35)[:, None] * NEIGHBORS[anchor]
     for i in np.flatnonzero(final & (busy | (counts >= 3) | rapid)):
         pressed = int((partial[i] > 0) @ BITS)
         held = int(reserved[i] @ BITS)
@@ -174,12 +183,14 @@ def layout(chart, plan):
     checks.update(fast_travel=fast, rapid_travel=extreme, rapid_sections=total)
     checks["grouped_accents"] = plan.get("grouped_accents", 0)
     checks["recovered_attacks"] = len(plan.get("pickups", []))
+    checks.update(plan.get("reservation", {}))
     checks["chord_reduction"] = plan.get("chord_reduction", 0)
     # Normalize by song length. Do not reward simply omitting all long notes.
     length = max(128, len(plan["times"]))
     pressure = 0.028 * fast + 0.082 * extreme
     if plan["track"] == "hold":
         pressure += hold_pressure(plan, checks)
+        checks.update(plan.get("expression", {}))
         checks.update(plan["hand_edits"])
         checks["release_grace"] = plan["release_grace"]
     else:

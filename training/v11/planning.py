@@ -32,6 +32,7 @@ def plan_suite(
     balance=None,
     scheduler=None,
     hold_scores=None,
+    allocate=None,
 ):
     if track not in ("tap", "hold") or len(levels) != 3 or not all(1 <= v <= 10.9 for v in levels):
         raise ValueError("invalid track or difficulty range")
@@ -72,7 +73,11 @@ def plan_suite(
                 trace=traces[s],
                 **(RELEASE_POLICY if settings is None else settings),
             )
-        time, counts, ends, keep = budget_capacity(t, k, releases)
+        if allocate is None:
+            time, counts, ends, keep = budget_capacity(t, k, releases)
+        else:
+            accent = pred[s, ff, 4] - pred[s, ff, 3]
+            (time, counts, ends, keep), reservation = allocate(t, k, releases, accent)
         if hold_scores is not None and len(time) != len(t):
             # The endpoint grid was computed on all proposed attacks.
             # Recompute if capacity changed that grid.
@@ -97,6 +102,8 @@ def plan_suite(
         )
         if ctx is not None:
             item["context"] = ctx[s, ids].astype("f")
+        if allocate is not None:
+            item["reservation"] = reservation
         if s in revisions:
             if len(time) != len(t):
                 raise ValueError("a timing repair displaced another attack")

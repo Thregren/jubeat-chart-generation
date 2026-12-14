@@ -5,9 +5,75 @@ from math import log2
 
 import numpy as np
 
+from arrange import budget_capacity
 from v11.hold_features import candidates
+from v11.texture import capacity
 from v12 import COOLDOWN, GRACE
 from v12.intensity import connect, ease, inner_room, space_relays, untangle
+from v12.resolution import resolve
+
+
+def allocate(times, counts, releases, accent):
+    """Save a panel for every scheduled attack before spending extra fingers.
+
+    A left-to-right allocator can spend the last panel on an earlier chord,
+    silencing a later attack. Inspect the whole cooldown and sustain interval
+    for each additional finger. Keep simultaneous long heads ahead of taps.
+    """
+    base = budget_capacity(times, counts, releases)
+    dropped = len(times) - len(base[0])
+    reduced = sum(map(len, releases)) - sum(map(len, base[2]))
+    report = dict(reserved_attacks=0, unplaced_attacks=dropped, reduced_longs=reduced)
+    if not dropped and not reduced:
+        if not any(releases):
+            return base, report
+        proposed = dict(times=times, releases=releases, release_grace=GRACE)
+        if np.all(capacity(proposed, np.asarray(base[1])) >= 0):
+            return base, report
+
+    t = np.asarray(times, dtype=int)
+    sizes = np.ones(len(t), dtype=int)
+    ends = [row[:1] for row in releases]
+    minimal = dict(times=t, releases=ends, release_grace=GRACE)
+    free = capacity(minimal, sizes)
+    if np.any(free < 0):
+        # Even singles need a seventeenth panel. First reserve the long
+        # heads, then fit as many equal-duration tap intervals as possible.
+        # One saturated run must not defeat reservations later in the song.
+        sizes = np.array([int(bool(row)) for row in ends])
+        free = capacity(minimal, sizes)
+        if np.any(free < 0):
+            raise ValueError("insufficient panels for sustained attacks alone")
+
+    def add(i, number, until):
+        if number < 1:
+            return 0
+        stop = np.searchsorted(t, max(t[i] + COOLDOWN, until))
+        room = free[i:stop]
+        extra = min(number, int(room.min()))
+        sizes[i] += extra
+        room -= extra
+        return extra
+
+    report["reduced_longs"] = 0
+    for i in np.flatnonzero(sizes == 0):
+        add(i, 1, 0)
+    order = np.argsort(-np.asarray(accent, float), kind="stable")
+    for i in order:
+        row = releases[i]
+        if len(row) > 1:
+            # All members of a sustained chord release together.
+            extra = add(i, len(row) - 1, row[0] + GRACE + 1)
+            ends[i] = row[: 1 + extra]
+            report["reduced_longs"] += len(row) - len(ends[i])
+    for i in order:
+        if sizes[i]:
+            add(i, int(counts[i] - sizes[i]), 0)
+    keep = np.flatnonzero(sizes).tolist()
+    report.update(
+        reserved_attacks=len(set(keep).difference(base[3])), unplaced_attacks=len(t) - len(keep)
+    )
+    return (t[keep].tolist(), sizes[keep].tolist(), [ends[i] for i in keep], keep), report
 
 
 def validate(plan):
@@ -32,10 +98,13 @@ def prepare_holds(plan, traces=None):
         timed = ease(connect(plan, traces), traces)
         timed = space_relays(untangle(timed, traces), plan["releases"], traces)
     p = balance(timed, traces)
+    if not retry:
+        p = resolve(p, traces)
     room, paired = inner_room(p, p["hand_room"])
     counts = np.minimum(room, p["counts"]).tolist()
     edits = Counter(p["hand_edits"])
     if not retry:
+        edits["shared_cutoffs"] = p.get("shared_cutoffs", 0)
         edits["linked_groups"] = p.get("linked_groups", 0)
         edits["untangled_groups"] = p.get("untangled_groups", 0)
         edits["spaced_relays"] = p.get("spaced_relays", 0)

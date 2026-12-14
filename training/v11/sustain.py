@@ -28,6 +28,7 @@ def plan_holds(
     tail_boost=0.0,
     mixed_bias=0.0,
     trace=None,
+    coordinate=None,
 ):
     ends, valid = candidates(t, grid, limit_tick)
     feasible = valid.any(1)
@@ -67,7 +68,10 @@ def plan_holds(
         if any(abs(a - start) < (85 if slot == 0 else 42) for a, b, k in busy):
             continue
         chord = 1 + int(choice[i].argmax())
-        for q in np.argsort(-dur[i])[:6]:
+        # A policy may reorder musical endpoints. Keep the acoustic losses
+        # in the trace independent of which other heads were already chosen.
+        ranks = coordinate(start, ends[i], dur[i], busy) if coordinate and busy else dur[i]
+        for q in np.argsort(-ranks)[:6]:
             if not valid[i, q]:
                 break
             end = int(ends[i, q])
@@ -97,9 +101,28 @@ def plan_holds(
     return out
 
 
-def infer(t, ff, n, pred, x, pr, grid, s, levels, max_tick, rng, models=None, *, scores=None, **opts):
+def infer(
+    t,
+    ff,
+    n,
+    pred,
+    x,
+    pr,
+    grid,
+    s,
+    levels,
+    max_tick,
+    rng,
+    models=None,
+    *,
+    scores=None,
+    adapt=None,
+    **opts,
+):
     head, pairs, ends, valid = build(pred, x, s, levels[s], grid, ff, t, max_tick)
     h, d = predict(models or load_heads(), head, pairs, valid)
     if scores is not None:
         scores[s] = (h[:, 0], d, ends, valid)
+    if adapt is not None:
+        h, d, opts = adapt(t, grid, s, len(x) / 50, pr, h, d, ends, valid, opts)
     return plan_holds(t, n, grid, s, levels[s], len(x) / 50, max_tick, pr, h, d, rng, **opts)

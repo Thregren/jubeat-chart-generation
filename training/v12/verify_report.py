@@ -115,6 +115,12 @@ def check_figures(study, figures):
                 check(row[subset] <= row[total], "impossible count " + subset)
             if side == "generated":
                 check(row["tip_blocked"] == 0, "blocked generated arrow")
+            if "staggered" in row:
+                check(
+                    row["shared_cutoff_exact"] <= row["shared_cutoff"] <= row["staggered"]
+                    and max(row["two_sides"], row["staggered_inside"]) <= row["staggered"],
+                    "staggered hold counts",
+                )
             if side == "fitting":
                 continue
             summary = (study["overall"] if slot == "all" else study["slots"][slot])[side]
@@ -128,6 +134,62 @@ def check_figures(study, figures):
             ):
                 check(row[key] == round(summary["mean"][key] * row["charts"]), "different hits " + key)
                 check(row[key + "_charts"] == summary["present"][key], "different coverage " + key)
+
+
+def check_composition(study, data):
+    """Verify that paired errors and rank summaries use the same development charts."""
+    for key in ("version", "seed", "candidates"):
+        check(data[key] == study[key], "incompatible composition data")
+    check(data["quantiles"] == [10, 25, 50, 75, 90], "unexpected percentiles")
+    sections = data["by_slot"]
+    check(set(sections) == {*SLOTS, "all"}, "composition slots")
+    for slot, values in sections.items():
+        ref = study["overall"] if slot == "all" else study["slots"][slot]
+        n = ref["charts"]
+        check(values["charts"] == n, "paired chart count")
+        rho = values["group_rank"]
+        check(rho is None or -1 <= rho <= 1, "invalid rank")
+        counts = []
+        for side in ("generated", "official"):
+            row = ref[side]
+            counts.append(round(row["mean"]["groups"] * n))
+            check(values[side].keys() == values["mae"].keys(), "incomplete error data")
+            for key, metric in values[side].items():
+                q = metric["percentiles"]
+                check(
+                    len(q) == 5
+                    and q == sorted(q)
+                    and all(math.isfinite(v) and v >= 0 for v in q)
+                    and 0 <= metric["zero"] <= n,
+                    "invalid distribution for " + key,
+                )
+                if key in row["median"]:
+                    check(q[2] == row["median"][key], "median mismatch")
+                if key in row["present"]:
+                    check(metric["zero"] + row["present"][key] == n, "presence mismatch")
+        timing = values["timing"]
+        check(
+            0 <= timing["interval_f1"] <= timing["onset_f1"] <= 1
+            and 0 <= timing["matching_end"] <= timing["matched"] <= min(counts)
+            and 0 <= timing["matching_width"] <= timing["matched"],
+            "inconsistent onset and release counts",
+        )
+        for key, value in values["mae"].items():
+            check(math.isfinite(value) and value >= 0, "invalid song-level error")
+            if slot == "all":
+                check(value + 0.00002 >= study["within_grade_gap"][key], "invalid paired gap")
+    total = sections["all"]
+    for source in ("timing", "mae"):
+        for key, value in total[source].items():
+            sum_slots = sum(sections[s][source][key] for s in SLOTS)
+            if key in ("matched", "matching_end", "matching_width"):
+                check(value == sum_slots, "inconsistent matched group count")
+            else:
+                check(abs(sum_slots / 3 - value) < 0.00002, "inconsistent pooled error")
+    for side in ("generated", "official"):
+        ranks = data["suite_rank"][side]
+        check(set(ranks) == {"BSC_ADV", "BSC_EXT", "ADV_EXT"}, "missing suite rank")
+        check(all(v is None or -1 <= v <= 1 for v in ranks.values()), "invalid suite rank")
 
 
 def seed_row(study):
@@ -197,6 +259,10 @@ def verify(root=ROOT):
         check_study(current)
         if (folder / "figures.json").exists():
             check_figures(current, read(folder / "figures.json"))
+        if (folder / "composition.json").exists():
+            check_composition(current, read(folder / "composition.json"))
+        if (folder / "previous-composition.json").exists():
+            check_composition(previous, read(folder / "previous-composition.json"))
         if (folder / "stability.json").exists():
             check_seeds(current, read(folder / "stability.json"))
         for key in ("seed", "candidates"):
@@ -220,6 +286,16 @@ def verify(root=ROOT):
             check(bench["version"] == folder.name, "benchmark mismatch")
             for track, total in (("tap", 531), ("hold", 144)):
                 item = bench["results"][track]
+                if "capacity" in item:
+                    use = item["capacity"]
+                    n = round(item["generated"]["all"]["mean"]["attacks"] * total)
+                    check(
+                        all(type(v) is int and v >= 0 for v in use.values())
+                        and use["scheduled"] == n + use["unplaced_attacks"]
+                        and use["charts_with_reservations"] <= min(total, use["reserved_attacks"])
+                        and use["charts_with_omissions"] <= min(total, use["unplaced_attacks"]),
+                        "capacity counters",
+                    )
                 check(
                     item["generated"]["all"]["charts"] == item["official"]["all"]["charts"] == total,
                     "benchmark count",

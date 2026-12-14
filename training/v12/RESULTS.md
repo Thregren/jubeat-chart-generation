@@ -2,6 +2,7 @@
 
 | 正式版 | 研究主题 | 数据 |
 | --- | --- | --- |
+| [v1.2.2](../results/v12/v1.2.2/report.md) | 延音、长押组数、共同收尾和起音预留 | [19 档比较](../results/v12/v1.2.2/grades.csv) · [长押](../results/v12/v1.2.2/study.json) · [逐曲误差](../results/v12/v1.2.2/composition.json) · [上版复算](../results/v12/v1.2.2/previous-composition.json) · [乐句](../results/v12/v1.2.2/figures.json) · [三次复核](../results/v12/v1.2.2/stability.json) · [自动定级](../results/v12/v1.2.2/benchmark.json) |
 | [v1.2.1](../results/v12/v1.2.1/report.md) | 长押交替和直线、乐句复现、交叠与箭头方向 | [19 档比较](../results/v12/v1.2.1/grades.csv) · [长押](../results/v12/v1.2.1/study.json) · [乐句](../results/v12/v1.2.1/figures.json) · [三次复核](../results/v12/v1.2.1/stability.json) · [自动定级](../results/v12/v1.2.1/benchmark.json) |
 | [v1.2.0](../results/v12/v1.2.0/report.md) | 同级长押负担、连续分手、低等级同押和普通谱补拍 | [19 档比较](../results/v12/v1.2.0/grades.csv) · [长押](../results/v12/v1.2.0/study.json) · [自动定级](../results/v12/v1.2.0/benchmark.json) |
 
@@ -27,5 +28,10 @@ BSC 有 155 张在整个长押期间都没有其他起音，ADV 有 76 张，EXT
 - `linked_doubles` 只计算同一持有键下、间隔不超过 450 毫秒的两次连续纯双押。中间若有单点或新的长押起点就断开。三个连续双押可构成两对。其他手法从最终事件用[手法库](../../techniques/)重新识别。
 - `figures.json` 单独分析实际成谱的手法。每个三连长押窗口记一次，连续四步可以形成两个窗口。`_charts` 是命中谱数，`_continued` 是承接上一个同类窗口的次数，`_regular` 表示前后间隔差不超过 5 tick，`_uniform` 表示三根箭头的方向与长度完全一致。`nested` 是新长押先于尚未结束的旧长押收尾。`two_sides` 按手法库只查相邻两根长押的左右区交叠，与统计持续期间新起音的 `both_sides` 口径不同。
 - `benchmark.json` 对普通、长押两套分别自动定级，起音指标按 ±20 毫秒一对一匹配。漏拍、停顿、切分与表达性留白仍需试听。学习和比较都用已有的曲族划分。开发集参与过迭代，尚无独立终测或真人试打结论。
+
+- `staggered` 是按起音时间排列的相邻长押键中，起点不同且时间重叠的对数。`shared_cutoff` 表示这两根的结尾相差不超过 3 tick，`shared_cutoff_exact` 要求完全相同。`staggered_inside` 要求共同持续期间、提前松手的 10 毫秒之前还有起音。
+- `composition.json` 将同曲、同档、同等级的长押谱配对，给出每项指标的平均绝对误差（MAE），以及第 10、25、50、75、90 百分位数和零值谱数。`group_rank` 表示同档生成谱与参考谱长押组数的 Spearman 秩相关，`suite_rank` 比较三档之间的相关性。常数序列的相关系数记为空。
+- 长押起点按 ±20 毫秒一对一匹配，先统计长押起音 F1。匹配的两组中至少有一对收尾相差不超过 50 毫秒才计入区间 F1。两个 F1 都先按谱计算再平均，忽略面板位置。`matching_width` 单独统计起音匹配且长押键数相等的组数。
+- `benchmark.json` 的 `capacity` 统计模型和选拍器提出的起音数、从同押中救回的起音数和仍无位置的起音数。它只能发现分配键位时造成的损失，无法衡量听感上的漏拍。
 
 [安装、运行与复核步骤](README.md) · [汇总数据校验](verify_report.py)

@@ -11,9 +11,9 @@ from v11.planning import plan_suite
 from v11.quality import arrow_stats
 from v11.texture import feasible
 from v12 import VERSION
-from v12.budget import chord_room, limit, prepare_holds
+from v12.budget import allocate, chord_room, limit, prepare_holds
 from v12.chains import prepare, variation
-from v12.curve import release_policy
+from v12.expression import policies
 from v12.hands import audit
 from v12.motion import layout, steer
 from v12.phrasing import arrange, group_accents
@@ -22,6 +22,7 @@ from v12.pulse import timing
 
 def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
     scores = {}
+    expression = {}
     plans = plan_suite(
         pred,
         ctx,
@@ -33,13 +34,16 @@ def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
         end,
         seed=seed,
         balance=prepare_holds,
-        policy=release_policy,
+        policy=policies(x, end, expression) if track == "hold" else None,
         scheduler=timing,
         hold_scores=scores,
+        allocate=allocate,
     )
-    for p in plans:
+    for s, p in enumerate(plans):
         p["light"] = character["scores"]["light"]
         p["character_use"] = "accompaniment density and automatic chord widths"
+        if s in expression:
+            p["expression"] = expression[s]
     if track == "hold":
         prepare(plans, pred, x, seed, scores=scores)
     return plans
