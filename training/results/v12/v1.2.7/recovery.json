@@ -1,0 +1,1269 @@
+{
+  "version": "v1.2.7",
+  "runs": [
+    {
+      "version": "v1.2.7",
+      "seed": 1412,
+      "candidates": 3,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 90,
+      "changed_charts": 1,
+      "changed_groups": 2,
+      "changed_heads": 3,
+      "earlier_ticks": 180,
+      "metrics": {
+        "during": {
+          "before": 655,
+          "after": 653,
+          "official": 443,
+          "error_before": 302,
+          "gap_before": 260,
+          "error_after": 300,
+          "gap_after": 262
+        },
+        "same_side": {
+          "before": 180,
+          "after": 177,
+          "official": 112,
+          "error_before": 110,
+          "gap_before": 82,
+          "error_after": 107,
+          "gap_after": 85
+        },
+        "same_hand": {
+          "before": 129,
+          "after": 125,
+          "official": 88,
+          "error_before": 83,
+          "gap_before": 45,
+          "error_after": 79,
+          "gap_after": 43
+        },
+        "rapid_same_hand": {
+          "before": 13,
+          "after": 11,
+          "official": 8,
+          "error_before": 9,
+          "gap_before": 7,
+          "error_after": 7,
+          "gap_after": 7
+        },
+        "release_side": {
+          "before": 110,
+          "after": 112,
+          "official": 104,
+          "error_before": 64,
+          "gap_before": 32,
+          "error_after": 66,
+          "gap_after": 34
+        },
+        "linked_doubles": {
+          "before": 16,
+          "after": 16,
+          "official": 13,
+          "error_before": 19,
+          "gap_before": 11,
+          "error_after": 19,
+          "gap_after": 11
+        },
+        "rapid_charts": {
+          "before": 8,
+          "after": 8,
+          "official": 3,
+          "error_before": 5,
+          "gap_before": 5,
+          "error_after": 5,
+          "gap_after": 5
+        },
+        "rapid_with_margin": {
+          "before": 17,
+          "after": 15,
+          "official": 15,
+          "error_before": 14,
+          "gap_before": 4,
+          "error_after": 12,
+          "gap_after": 4
+        },
+        "charts_with_margin": {
+          "before": 9,
+          "after": 9,
+          "official": 7,
+          "error_before": 8,
+          "gap_before": 2,
+          "error_after": 8,
+          "gap_after": 2
+        },
+        "hand_with_margin": {
+          "before": 211,
+          "after": 209,
+          "official": 167,
+          "error_before": 110,
+          "gap_before": 48,
+          "error_after": 108,
+          "gap_after": 50
+        },
+        "hold_alternate": {
+          "before": 19,
+          "after": 19,
+          "official": 18,
+          "error_before": 25,
+          "gap_before": 3,
+          "error_after": 25,
+          "gap_after": 3
+        },
+        "hold_line": {
+          "before": 5,
+          "after": 5,
+          "official": 1,
+          "error_before": 6,
+          "gap_before": 4,
+          "error_after": 6,
+          "gap_after": 4
+        },
+        "four_h": {
+          "before": 85,
+          "after": 85,
+          "official": 92,
+          "error_before": 93,
+          "gap_before": 27,
+          "error_after": 93,
+          "gap_after": 27
+        },
+        "four_v": {
+          "before": 41,
+          "after": 41,
+          "official": 25,
+          "error_before": 28,
+          "gap_before": 20,
+          "error_after": 28,
+          "gap_after": 20
+        },
+        "holds": {
+          "before": 621,
+          "after": 621,
+          "official": 606,
+          "error_before": 287,
+          "gap_before": 119,
+          "error_after": 287,
+          "gap_after": 119
+        },
+        "heads": {
+          "before": 10593,
+          "after": 10593,
+          "official": 11317,
+          "error_before": 898,
+          "gap_before": 724,
+          "error_after": 898,
+          "gap_after": 724
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 2718,
+      "candidates": 3,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 95,
+      "changed_charts": 1,
+      "changed_groups": 1,
+      "changed_heads": 1,
+      "earlier_ticks": 95,
+      "metrics": {
+        "during": {
+          "before": 733,
+          "after": 731,
+          "official": 443,
+          "error_before": 352,
+          "gap_before": 294,
+          "error_after": 350,
+          "gap_after": 292
+        },
+        "same_side": {
+          "before": 211,
+          "after": 209,
+          "official": 112,
+          "error_before": 121,
+          "gap_before": 101,
+          "error_after": 119,
+          "gap_after": 99
+        },
+        "same_hand": {
+          "before": 141,
+          "after": 139,
+          "official": 88,
+          "error_before": 97,
+          "gap_before": 65,
+          "error_after": 95,
+          "gap_after": 63
+        },
+        "rapid_same_hand": {
+          "before": 13,
+          "after": 12,
+          "official": 8,
+          "error_before": 15,
+          "gap_before": 7,
+          "error_after": 14,
+          "gap_after": 6
+        },
+        "release_side": {
+          "before": 125,
+          "after": 126,
+          "official": 104,
+          "error_before": 59,
+          "gap_before": 25,
+          "error_after": 60,
+          "gap_after": 26
+        },
+        "linked_doubles": {
+          "before": 18,
+          "after": 18,
+          "official": 13,
+          "error_before": 25,
+          "gap_before": 5,
+          "error_after": 25,
+          "gap_after": 5
+        },
+        "rapid_charts": {
+          "before": 9,
+          "after": 8,
+          "official": 3,
+          "error_before": 6,
+          "gap_before": 6,
+          "error_after": 5,
+          "gap_after": 5
+        },
+        "rapid_with_margin": {
+          "before": 19,
+          "after": 18,
+          "official": 15,
+          "error_before": 16,
+          "gap_before": 8,
+          "error_after": 15,
+          "gap_after": 7
+        },
+        "charts_with_margin": {
+          "before": 9,
+          "after": 9,
+          "official": 7,
+          "error_before": 6,
+          "gap_before": 2,
+          "error_after": 6,
+          "gap_after": 2
+        },
+        "hand_with_margin": {
+          "before": 237,
+          "after": 236,
+          "official": 167,
+          "error_before": 106,
+          "gap_before": 72,
+          "error_after": 105,
+          "gap_after": 71
+        },
+        "hold_alternate": {
+          "before": 19,
+          "after": 19,
+          "official": 18,
+          "error_before": 27,
+          "gap_before": 3,
+          "error_after": 27,
+          "gap_after": 3
+        },
+        "hold_line": {
+          "before": 5,
+          "after": 5,
+          "official": 1,
+          "error_before": 4,
+          "gap_before": 4,
+          "error_after": 4,
+          "gap_after": 4
+        },
+        "four_h": {
+          "before": 104,
+          "after": 104,
+          "official": 92,
+          "error_before": 96,
+          "gap_before": 46,
+          "error_after": 96,
+          "gap_after": 46
+        },
+        "four_v": {
+          "before": 47,
+          "after": 47,
+          "official": 25,
+          "error_before": 34,
+          "gap_before": 26,
+          "error_after": 34,
+          "gap_after": 26
+        },
+        "holds": {
+          "before": 618,
+          "after": 618,
+          "official": 606,
+          "error_before": 292,
+          "gap_before": 118,
+          "error_after": 292,
+          "gap_after": 118
+        },
+        "heads": {
+          "before": 10535,
+          "after": 10535,
+          "official": 11317,
+          "error_before": 872,
+          "gap_before": 782,
+          "error_after": 872,
+          "gap_after": 782
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 5099,
+      "candidates": 3,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 97,
+      "changed_charts": 2,
+      "changed_groups": 2,
+      "changed_heads": 4,
+      "earlier_ticks": 187,
+      "metrics": {
+        "during": {
+          "before": 736,
+          "after": 734,
+          "official": 443,
+          "error_before": 373,
+          "gap_before": 313,
+          "error_after": 371,
+          "gap_after": 311
+        },
+        "same_side": {
+          "before": 225,
+          "after": 221,
+          "official": 112,
+          "error_before": 127,
+          "gap_before": 121,
+          "error_after": 123,
+          "gap_after": 117
+        },
+        "same_hand": {
+          "before": 147,
+          "after": 143,
+          "official": 88,
+          "error_before": 79,
+          "gap_before": 69,
+          "error_after": 75,
+          "gap_after": 65
+        },
+        "rapid_same_hand": {
+          "before": 12,
+          "after": 10,
+          "official": 8,
+          "error_before": 12,
+          "gap_before": 8,
+          "error_after": 10,
+          "gap_after": 6
+        },
+        "release_side": {
+          "before": 117,
+          "after": 118,
+          "official": 104,
+          "error_before": 79,
+          "gap_before": 31,
+          "error_after": 80,
+          "gap_after": 32
+        },
+        "linked_doubles": {
+          "before": 12,
+          "after": 12,
+          "official": 13,
+          "error_before": 17,
+          "gap_before": 5,
+          "error_after": 17,
+          "gap_after": 5
+        },
+        "rapid_charts": {
+          "before": 9,
+          "after": 7,
+          "official": 3,
+          "error_before": 6,
+          "gap_before": 6,
+          "error_after": 4,
+          "gap_after": 4
+        },
+        "rapid_with_margin": {
+          "before": 20,
+          "after": 17,
+          "official": 15,
+          "error_before": 19,
+          "gap_before": 9,
+          "error_after": 20,
+          "gap_after": 6
+        },
+        "charts_with_margin": {
+          "before": 9,
+          "after": 8,
+          "official": 7,
+          "error_before": 8,
+          "gap_before": 2,
+          "error_after": 9,
+          "gap_after": 1
+        },
+        "hand_with_margin": {
+          "before": 233,
+          "after": 230,
+          "official": 167,
+          "error_before": 112,
+          "gap_before": 76,
+          "error_after": 113,
+          "gap_after": 73
+        },
+        "hold_alternate": {
+          "before": 21,
+          "after": 21,
+          "official": 18,
+          "error_before": 25,
+          "gap_before": 5,
+          "error_after": 25,
+          "gap_after": 5
+        },
+        "hold_line": {
+          "before": 1,
+          "after": 1,
+          "official": 1,
+          "error_before": 2,
+          "gap_before": 0,
+          "error_after": 2,
+          "gap_after": 0
+        },
+        "four_h": {
+          "before": 94,
+          "after": 94,
+          "official": 92,
+          "error_before": 66,
+          "gap_before": 44,
+          "error_after": 66,
+          "gap_after": 44
+        },
+        "four_v": {
+          "before": 60,
+          "after": 60,
+          "official": 25,
+          "error_before": 57,
+          "gap_before": 35,
+          "error_after": 57,
+          "gap_after": 35
+        },
+        "holds": {
+          "before": 607,
+          "after": 607,
+          "official": 606,
+          "error_before": 283,
+          "gap_before": 99,
+          "error_after": 283,
+          "gap_after": 99
+        },
+        "heads": {
+          "before": 10649,
+          "after": 10649,
+          "official": 11317,
+          "error_before": 834,
+          "gap_before": 682,
+          "error_after": 834,
+          "gap_after": 682
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 8111,
+      "candidates": 3,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 90,
+      "changed_charts": 1,
+      "changed_groups": 1,
+      "changed_heads": 2,
+      "earlier_ticks": 90,
+      "metrics": {
+        "during": {
+          "before": 716,
+          "after": 714,
+          "official": 443,
+          "error_before": 319,
+          "gap_before": 273,
+          "error_after": 317,
+          "gap_after": 271
+        },
+        "same_side": {
+          "before": 216,
+          "after": 214,
+          "official": 112,
+          "error_before": 130,
+          "gap_before": 108,
+          "error_after": 128,
+          "gap_after": 106
+        },
+        "same_hand": {
+          "before": 137,
+          "after": 135,
+          "official": 88,
+          "error_before": 83,
+          "gap_before": 57,
+          "error_after": 81,
+          "gap_after": 55
+        },
+        "rapid_same_hand": {
+          "before": 12,
+          "after": 11,
+          "official": 8,
+          "error_before": 10,
+          "gap_before": 6,
+          "error_after": 9,
+          "gap_after": 5
+        },
+        "release_side": {
+          "before": 119,
+          "after": 119,
+          "official": 104,
+          "error_before": 63,
+          "gap_before": 37,
+          "error_after": 63,
+          "gap_after": 37
+        },
+        "linked_doubles": {
+          "before": 21,
+          "after": 21,
+          "official": 13,
+          "error_before": 22,
+          "gap_before": 10,
+          "error_after": 22,
+          "gap_after": 10
+        },
+        "rapid_charts": {
+          "before": 7,
+          "after": 7,
+          "official": 3,
+          "error_before": 4,
+          "gap_before": 4,
+          "error_after": 4,
+          "gap_after": 4
+        },
+        "rapid_with_margin": {
+          "before": 24,
+          "after": 23,
+          "official": 15,
+          "error_before": 17,
+          "gap_before": 9,
+          "error_after": 16,
+          "gap_after": 8
+        },
+        "charts_with_margin": {
+          "before": 8,
+          "after": 8,
+          "official": 7,
+          "error_before": 7,
+          "gap_before": 1,
+          "error_after": 7,
+          "gap_after": 1
+        },
+        "hand_with_margin": {
+          "before": 229,
+          "after": 227,
+          "official": 167,
+          "error_before": 98,
+          "gap_before": 68,
+          "error_after": 96,
+          "gap_after": 66
+        },
+        "hold_alternate": {
+          "before": 18,
+          "after": 18,
+          "official": 18,
+          "error_before": 24,
+          "gap_before": 2,
+          "error_after": 24,
+          "gap_after": 2
+        },
+        "hold_line": {
+          "before": 3,
+          "after": 3,
+          "official": 1,
+          "error_before": 4,
+          "gap_before": 2,
+          "error_after": 4,
+          "gap_after": 2
+        },
+        "four_h": {
+          "before": 87,
+          "after": 87,
+          "official": 92,
+          "error_before": 77,
+          "gap_before": 47,
+          "error_after": 77,
+          "gap_after": 47
+        },
+        "four_v": {
+          "before": 33,
+          "after": 33,
+          "official": 25,
+          "error_before": 32,
+          "gap_before": 16,
+          "error_after": 32,
+          "gap_after": 16
+        },
+        "holds": {
+          "before": 613,
+          "after": 613,
+          "official": 606,
+          "error_before": 281,
+          "gap_before": 109,
+          "error_after": 281,
+          "gap_after": 109
+        },
+        "heads": {
+          "before": 10650,
+          "after": 10650,
+          "official": 11317,
+          "error_before": 799,
+          "gap_before": 675,
+          "error_after": 799,
+          "gap_after": 675
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 11233,
+      "candidates": 3,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 120,
+      "changed_charts": 1,
+      "changed_groups": 1,
+      "changed_heads": 1,
+      "earlier_ticks": 120,
+      "metrics": {
+        "during": {
+          "before": 742,
+          "after": 738,
+          "official": 443,
+          "error_before": 403,
+          "gap_before": 299,
+          "error_after": 399,
+          "gap_after": 303
+        },
+        "same_side": {
+          "before": 182,
+          "after": 180,
+          "official": 112,
+          "error_before": 142,
+          "gap_before": 80,
+          "error_after": 140,
+          "gap_after": 78
+        },
+        "same_hand": {
+          "before": 134,
+          "after": 132,
+          "official": 88,
+          "error_before": 112,
+          "gap_before": 46,
+          "error_after": 110,
+          "gap_after": 44
+        },
+        "rapid_same_hand": {
+          "before": 8,
+          "after": 7,
+          "official": 8,
+          "error_before": 10,
+          "gap_before": 4,
+          "error_after": 11,
+          "gap_after": 5
+        },
+        "release_side": {
+          "before": 122,
+          "after": 122,
+          "official": 104,
+          "error_before": 68,
+          "gap_before": 28,
+          "error_after": 68,
+          "gap_after": 28
+        },
+        "linked_doubles": {
+          "before": 15,
+          "after": 15,
+          "official": 13,
+          "error_before": 20,
+          "gap_before": 10,
+          "error_after": 20,
+          "gap_after": 10
+        },
+        "rapid_charts": {
+          "before": 5,
+          "after": 5,
+          "official": 3,
+          "error_before": 4,
+          "gap_before": 2,
+          "error_after": 4,
+          "gap_after": 2
+        },
+        "rapid_with_margin": {
+          "before": 16,
+          "after": 15,
+          "official": 15,
+          "error_before": 15,
+          "gap_before": 5,
+          "error_after": 14,
+          "gap_after": 6
+        },
+        "charts_with_margin": {
+          "before": 10,
+          "after": 10,
+          "official": 7,
+          "error_before": 5,
+          "gap_before": 3,
+          "error_after": 5,
+          "gap_after": 3
+        },
+        "hand_with_margin": {
+          "before": 232,
+          "after": 230,
+          "official": 167,
+          "error_before": 135,
+          "gap_before": 69,
+          "error_after": 133,
+          "gap_after": 71
+        },
+        "hold_alternate": {
+          "before": 19,
+          "after": 19,
+          "official": 18,
+          "error_before": 25,
+          "gap_before": 3,
+          "error_after": 25,
+          "gap_after": 3
+        },
+        "hold_line": {
+          "before": 1,
+          "after": 1,
+          "official": 1,
+          "error_before": 2,
+          "gap_before": 0,
+          "error_after": 2,
+          "gap_after": 0
+        },
+        "four_h": {
+          "before": 107,
+          "after": 107,
+          "official": 92,
+          "error_before": 83,
+          "gap_before": 29,
+          "error_after": 83,
+          "gap_after": 29
+        },
+        "four_v": {
+          "before": 50,
+          "after": 50,
+          "official": 25,
+          "error_before": 41,
+          "gap_before": 25,
+          "error_after": 41,
+          "gap_after": 25
+        },
+        "holds": {
+          "before": 618,
+          "after": 618,
+          "official": 606,
+          "error_before": 280,
+          "gap_before": 102,
+          "error_after": 280,
+          "gap_after": 102
+        },
+        "heads": {
+          "before": 10550,
+          "after": 10550,
+          "official": 11317,
+          "error_before": 953,
+          "gap_before": 767,
+          "error_after": 953,
+          "gap_after": 767
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 19937,
+      "candidates": 3,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 95,
+      "changed_charts": 2,
+      "changed_groups": 2,
+      "changed_heads": 3,
+      "earlier_ticks": 185,
+      "metrics": {
+        "during": {
+          "before": 705,
+          "after": 701,
+          "official": 443,
+          "error_before": 370,
+          "gap_before": 262,
+          "error_after": 366,
+          "gap_after": 258
+        },
+        "same_side": {
+          "before": 203,
+          "after": 199,
+          "official": 112,
+          "error_before": 155,
+          "gap_before": 95,
+          "error_after": 151,
+          "gap_after": 91
+        },
+        "same_hand": {
+          "before": 139,
+          "after": 135,
+          "official": 88,
+          "error_before": 115,
+          "gap_before": 57,
+          "error_after": 111,
+          "gap_after": 55
+        },
+        "rapid_same_hand": {
+          "before": 14,
+          "after": 12,
+          "official": 8,
+          "error_before": 20,
+          "gap_before": 8,
+          "error_after": 18,
+          "gap_after": 6
+        },
+        "release_side": {
+          "before": 104,
+          "after": 105,
+          "official": 104,
+          "error_before": 74,
+          "gap_before": 28,
+          "error_after": 73,
+          "gap_after": 27
+        },
+        "linked_doubles": {
+          "before": 16,
+          "after": 16,
+          "official": 13,
+          "error_before": 25,
+          "gap_before": 7,
+          "error_after": 25,
+          "gap_after": 7
+        },
+        "rapid_charts": {
+          "before": 8,
+          "after": 7,
+          "official": 3,
+          "error_before": 9,
+          "gap_before": 5,
+          "error_after": 8,
+          "gap_after": 4
+        },
+        "rapid_with_margin": {
+          "before": 20,
+          "after": 18,
+          "official": 15,
+          "error_before": 25,
+          "gap_before": 7,
+          "error_after": 23,
+          "gap_after": 5
+        },
+        "charts_with_margin": {
+          "before": 10,
+          "after": 9,
+          "official": 7,
+          "error_before": 9,
+          "gap_before": 3,
+          "error_after": 8,
+          "gap_after": 2
+        },
+        "hand_with_margin": {
+          "before": 224,
+          "after": 221,
+          "official": 167,
+          "error_before": 123,
+          "gap_before": 71,
+          "error_after": 120,
+          "gap_after": 72
+        },
+        "hold_alternate": {
+          "before": 17,
+          "after": 17,
+          "official": 18,
+          "error_before": 27,
+          "gap_before": 3,
+          "error_after": 27,
+          "gap_after": 3
+        },
+        "hold_line": {
+          "before": 4,
+          "after": 4,
+          "official": 1,
+          "error_before": 5,
+          "gap_before": 3,
+          "error_after": 5,
+          "gap_after": 3
+        },
+        "four_h": {
+          "before": 77,
+          "after": 77,
+          "official": 92,
+          "error_before": 71,
+          "gap_before": 41,
+          "error_after": 71,
+          "gap_after": 41
+        },
+        "four_v": {
+          "before": 41,
+          "after": 41,
+          "official": 25,
+          "error_before": 32,
+          "gap_before": 22,
+          "error_after": 32,
+          "gap_after": 22
+        },
+        "holds": {
+          "before": 626,
+          "after": 626,
+          "official": 606,
+          "error_before": 292,
+          "gap_before": 128,
+          "error_after": 292,
+          "gap_after": 128
+        },
+        "heads": {
+          "before": 10687,
+          "after": 10687,
+          "official": 11317,
+          "error_before": 872,
+          "gap_before": 660,
+          "error_after": 872,
+          "gap_after": 660
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 1412,
+      "candidates": 8,
+      "split": "dev",
+      "charts": 14,
+      "largest_shift": 97,
+      "changed_charts": 1,
+      "changed_groups": 1,
+      "changed_heads": 2,
+      "earlier_ticks": 97,
+      "metrics": {
+        "during": {
+          "before": 655,
+          "after": 653,
+          "official": 443,
+          "error_before": 302,
+          "gap_before": 260,
+          "error_after": 300,
+          "gap_after": 258
+        },
+        "same_side": {
+          "before": 177,
+          "after": 176,
+          "official": 112,
+          "error_before": 119,
+          "gap_before": 79,
+          "error_after": 118,
+          "gap_after": 78
+        },
+        "same_hand": {
+          "before": 126,
+          "after": 124,
+          "official": 88,
+          "error_before": 82,
+          "gap_before": 56,
+          "error_after": 80,
+          "gap_after": 54
+        },
+        "rapid_same_hand": {
+          "before": 5,
+          "after": 4,
+          "official": 8,
+          "error_before": 9,
+          "gap_before": 7,
+          "error_after": 8,
+          "gap_after": 6
+        },
+        "release_side": {
+          "before": 113,
+          "after": 114,
+          "official": 104,
+          "error_before": 63,
+          "gap_before": 31,
+          "error_after": 64,
+          "gap_after": 30
+        },
+        "linked_doubles": {
+          "before": 16,
+          "after": 16,
+          "official": 13,
+          "error_before": 19,
+          "gap_before": 11,
+          "error_after": 19,
+          "gap_after": 11
+        },
+        "rapid_charts": {
+          "before": 5,
+          "after": 4,
+          "official": 3,
+          "error_before": 4,
+          "gap_before": 2,
+          "error_after": 3,
+          "gap_after": 1
+        },
+        "rapid_with_margin": {
+          "before": 15,
+          "after": 14,
+          "official": 15,
+          "error_before": 16,
+          "gap_before": 4,
+          "error_after": 15,
+          "gap_after": 3
+        },
+        "charts_with_margin": {
+          "before": 8,
+          "after": 7,
+          "official": 7,
+          "error_before": 7,
+          "gap_before": 1,
+          "error_after": 6,
+          "gap_after": 0
+        },
+        "hand_with_margin": {
+          "before": 212,
+          "after": 210,
+          "official": 167,
+          "error_before": 103,
+          "gap_before": 53,
+          "error_after": 101,
+          "gap_after": 51
+        },
+        "hold_alternate": {
+          "before": 18,
+          "after": 18,
+          "official": 18,
+          "error_before": 26,
+          "gap_before": 4,
+          "error_after": 26,
+          "gap_after": 4
+        },
+        "hold_line": {
+          "before": 5,
+          "after": 5,
+          "official": 1,
+          "error_before": 6,
+          "gap_before": 4,
+          "error_after": 6,
+          "gap_after": 4
+        },
+        "four_h": {
+          "before": 79,
+          "after": 79,
+          "official": 92,
+          "error_before": 69,
+          "gap_before": 25,
+          "error_after": 69,
+          "gap_after": 25
+        },
+        "four_v": {
+          "before": 44,
+          "after": 44,
+          "official": 25,
+          "error_before": 33,
+          "gap_before": 23,
+          "error_after": 33,
+          "gap_after": 23
+        },
+        "holds": {
+          "before": 621,
+          "after": 621,
+          "official": 606,
+          "error_before": 287,
+          "gap_before": 119,
+          "error_after": 287,
+          "gap_after": 119
+        },
+        "heads": {
+          "before": 10530,
+          "after": 10530,
+          "official": 11317,
+          "error_before": 929,
+          "gap_before": 787,
+          "error_after": 929,
+          "gap_after": 787
+        }
+      }
+    },
+    {
+      "version": "v1.2.7",
+      "seed": 1412,
+      "candidates": 3,
+      "split": "fit",
+      "charts": 47,
+      "largest_shift": 120,
+      "changed_charts": 3,
+      "changed_groups": 3,
+      "changed_heads": 5,
+      "earlier_ticks": 309,
+      "metrics": {
+        "during": {
+          "before": 2819,
+          "after": 2813,
+          "official": 2677,
+          "error_before": 1326,
+          "gap_before": 244,
+          "error_after": 1322,
+          "gap_after": 238
+        },
+        "same_side": {
+          "before": 804,
+          "after": 799,
+          "official": 820,
+          "error_before": 552,
+          "gap_before": 210,
+          "error_after": 549,
+          "gap_after": 207
+        },
+        "same_hand": {
+          "before": 569,
+          "after": 564,
+          "official": 409,
+          "error_before": 420,
+          "gap_before": 160,
+          "error_after": 415,
+          "gap_after": 157
+        },
+        "rapid_same_hand": {
+          "before": 56,
+          "after": 53,
+          "official": 34,
+          "error_before": 68,
+          "gap_before": 22,
+          "error_after": 65,
+          "gap_after": 19
+        },
+        "release_side": {
+          "before": 593,
+          "after": 593,
+          "official": 540,
+          "error_before": 265,
+          "gap_before": 83,
+          "error_after": 265,
+          "gap_after": 83
+        },
+        "linked_doubles": {
+          "before": 47,
+          "after": 47,
+          "official": 77,
+          "error_before": 98,
+          "gap_before": 58,
+          "error_after": 98,
+          "gap_after": 58
+        },
+        "rapid_charts": {
+          "before": 26,
+          "after": 25,
+          "official": 13,
+          "error_before": 25,
+          "gap_before": 13,
+          "error_after": 24,
+          "gap_after": 12
+        },
+        "rapid_with_margin": {
+          "before": 75,
+          "after": 72,
+          "official": 51,
+          "error_before": 94,
+          "gap_before": 26,
+          "error_after": 91,
+          "gap_after": 23
+        },
+        "charts_with_margin": {
+          "before": 31,
+          "after": 30,
+          "official": 16,
+          "error_before": 25,
+          "gap_before": 15,
+          "error_after": 24,
+          "gap_after": 14
+        },
+        "hand_with_margin": {
+          "before": 1013,
+          "after": 1009,
+          "official": 801,
+          "error_before": 528,
+          "gap_before": 214,
+          "error_after": 524,
+          "gap_after": 212
+        },
+        "hold_alternate": {
+          "before": 107,
+          "after": 107,
+          "official": 70,
+          "error_before": 113,
+          "gap_before": 43,
+          "error_after": 113,
+          "gap_after": 43
+        },
+        "hold_line": {
+          "before": 23,
+          "after": 23,
+          "official": 38,
+          "error_before": 55,
+          "gap_before": 35,
+          "error_after": 55,
+          "gap_after": 35
+        },
+        "four_h": {
+          "before": 273,
+          "after": 273,
+          "official": 210,
+          "error_before": 235,
+          "gap_before": 87,
+          "error_after": 235,
+          "gap_after": 87
+        },
+        "four_v": {
+          "before": 98,
+          "after": 98,
+          "official": 90,
+          "error_before": 100,
+          "gap_before": 42,
+          "error_after": 100,
+          "gap_after": 42
+        },
+        "holds": {
+          "before": 2355,
+          "after": 2355,
+          "official": 2274,
+          "error_before": 727,
+          "gap_before": 331,
+          "error_after": 727,
+          "gap_after": 331
+        },
+        "heads": {
+          "before": 35305,
+          "after": 35305,
+          "official": 35822,
+          "error_before": 2171,
+          "gap_before": 1401,
+          "error_after": 2171,
+          "gap_after": 1401
+        }
+      }
+    }
+  ]
+}

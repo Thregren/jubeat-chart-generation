@@ -370,13 +370,24 @@ def finish(chart, plan):
         arrows = sum(a[3] != b[3] for a, b in zip(notes, directed, strict=True))
         notes = directed
     new = dict(chart, notes=notes)
-    playback_checks(new)
-    stats = contacts(notes)
+    stats = {}
     stats["panel_changes"] = sum(
         p != row[1] for p, row in zip(layout.colors, layout.notes, strict=True)
     )
     stats["arrow_changes"] = arrows
     stats["soft_landings"] = layout.soft_landings
+    if chart["track"] == "hold":
+        stats["release_handoffs"] = layout.release_handoffs
+        stats["shared_taps"] = shared - layout.pivots
+        stats["pivoted_doubles"] = layout.pivots
+    return new, recheck(new, stats)
+
+
+def recheck(chart, stats):
+    """Rebuild all contact and load diagnostics for the current notes."""
+    playback_checks(chart)
+    notes = chart["notes"]
+    stats = dict(stats, **contacts(notes))
     if chart["track"] == "hold":
         stats.update(arrow_stats(notes))
         if stats["tip_blocked"]:
@@ -384,12 +395,9 @@ def finish(chart, plan):
     faults, poses = audit(notes)
     if chart["track"] == "hold":
         stats.update(load(notes, poses))
-        stats["release_handoffs"] = layout.release_handoffs
-        stats["shared_taps"] = shared - layout.pivots
-        stats["pivoted_doubles"] = layout.pivots
     stats["path_faults"] = len(faults)
     if faults:
         stats["imperfect"] = True
     stats["high_effort"] = sum(d >= 1.25 for _, _, _, d in poses)
     stats["hand_cost"] = sum(strain_cost(d) for _, _, _, d in poses)
-    return new, dict(stats)
+    return stats

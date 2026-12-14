@@ -229,6 +229,11 @@ def hold_pressure(plan, checks):
 
 def layout(chart, plan):
     result, checks = finish(chart, plan)
+    return assess(result, plan, checks)
+
+
+def assess(result, plan, checks):
+    """Score the actual notes without routing them a second time."""
     fast, extreme, total = transitions(result["notes"], plan["slot"])
     checks.update(fast_travel=fast, rapid_travel=extreme, rapid_sections=total)
     checks["grouped_accents"] = plan.get("grouped_accents", 0)

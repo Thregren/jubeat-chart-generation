@@ -19,11 +19,19 @@ from v12.hands import audit
 from v12.motion import layout, steer
 from v12.phrasing import arrange, group_accents
 from v12.pulse import timing
+from v12.recovery import eligible, finalize
 
 
 def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
     scores = {}
     expression = {}
+    endings = {}
+
+    def balance(p, trace):
+        if eligible(p):
+            endings.update(trace)
+        return prepare_holds(p, trace)
+
     plans = plan_suite(
         pred,
         ctx,
@@ -34,7 +42,7 @@ def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
         uid,
         end,
         seed=seed,
-        balance=prepare_holds,
+        balance=balance,
         policy=policies(x, end, expression) if track == "hold" else None,
         scheduler=timing,
         hold_scores=scores,
@@ -46,6 +54,8 @@ def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
         if s in expression:
             p["expression"] = expression[s]
     if track == "hold":
+        if endings:
+            plans[2]["endings"] = endings
         prepare(plans, pred, x, seed, scores=scores)
     return plans
 
@@ -86,7 +96,7 @@ def option(plan, candidate, key, seed, decorate):
 
 
 PIPELINE = base.Pipeline(
-    VERSION, prepare_holds, arrange, group_accents, steer, layout, verify, plan, option
+    VERSION, prepare_holds, arrange, group_accents, steer, layout, verify, plan, option, finalize
 )
 
 

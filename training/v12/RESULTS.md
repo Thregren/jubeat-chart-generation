@@ -2,6 +2,7 @@
 
 | 正式版 | 研究主题 | 数据 |
 | --- | --- | --- |
+| [v1.2.7](../results/v12/v1.2.7/report.md) | 松手余量与快速接键，保护已选手法 | [收尾前后对照](../results/v12/v1.2.7/recovery.json) · [19 档比较](../results/v12/v1.2.7/grades.csv) · [长押](../results/v12/v1.2.7/study.json) · [上版分级](../results/v12/v1.2.7/previous-study.json) · [逐曲误差](../results/v12/v1.2.7/composition.json) · [上版误差](../results/v12/v1.2.7/previous-composition.json) · [乐句](../results/v12/v1.2.7/figures.json) · [上版乐句](../results/v12/v1.2.7/previous-figures.json) · [三次复核](../results/v12/v1.2.7/stability.json) · [自动定级](../results/v12/v1.2.7/benchmark.json) |
 | [v1.2.6](../results/v12/v1.2.6/report.md) | 按本曲收尾预测调整伴奏，保护长押乐句 | [19 档比较](../results/v12/v1.2.6/grades.csv) · [长押](../results/v12/v1.2.6/study.json) · [上版分级](../results/v12/v1.2.6/previous-study.json) · [逐曲误差](../results/v12/v1.2.6/composition.json) · [上版误差](../results/v12/v1.2.6/previous-composition.json) · [乐句](../results/v12/v1.2.6/figures.json) · [上版乐句](../results/v12/v1.2.6/previous-figures.json) · [三次复核](../results/v12/v1.2.6/stability.json) · [自动定级](../results/v12/v1.2.6/benchmark.json) |
 | [v1.2.5](../results/v12/v1.2.5/report.md) | 高等级长押强度、每级的分布差与逐曲误差 | [19 档比较](../results/v12/v1.2.5/grades.csv) · [长押](../results/v12/v1.2.5/study.json) · [上版分级复算](../results/v12/v1.2.5/previous-study.json) · [逐曲误差](../results/v12/v1.2.5/composition.json) · [上版误差](../results/v12/v1.2.5/previous-composition.json) · [乐句](../results/v12/v1.2.5/figures.json) · [上版乐句](../results/v12/v1.2.5/previous-figures.json) · [三次复核](../results/v12/v1.2.5/stability.json) · [自动定级](../results/v12/v1.2.5/benchmark.json) |
 | [v1.2.4](../results/v12/v1.2.4/report.md) | 按旋律延续长押交替和直线，复核半拍短句 | [19 档比较](../results/v12/v1.2.4/grades.csv) · [长押](../results/v12/v1.2.4/study.json) · [逐曲误差](../results/v12/v1.2.4/composition.json) · [上版误差](../results/v12/v1.2.4/previous-composition.json) · [乐句](../results/v12/v1.2.4/figures.json) · [上版乐句](../results/v12/v1.2.4/previous-figures.json) · [三次复核](../results/v12/v1.2.4/stability.json) · [自动定级](../results/v12/v1.2.4/benchmark.json) |
@@ -9,6 +10,24 @@
 | [v1.2.2](../results/v12/v1.2.2/report.md) | 延音、长押组数、共同收尾和起音预留 | [19 档比较](../results/v12/v1.2.2/grades.csv) · [长押](../results/v12/v1.2.2/study.json) · [逐曲误差](../results/v12/v1.2.2/composition.json) · [上版复算](../results/v12/v1.2.2/previous-composition.json) · [乐句](../results/v12/v1.2.2/figures.json) · [三次复核](../results/v12/v1.2.2/stability.json) · [自动定级](../results/v12/v1.2.2/benchmark.json) |
 | [v1.2.1](../results/v12/v1.2.1/report.md) | 长押交替和直线、乐句复现、交叠与箭头方向 | [19 档比较](../results/v12/v1.2.1/grades.csv) · [长押](../results/v12/v1.2.1/study.json) · [乐句](../results/v12/v1.2.1/figures.json) · [三次复核](../results/v12/v1.2.1/stability.json) · [自动定级](../results/v12/v1.2.1/benchmark.json) |
 | [v1.2.0](../results/v12/v1.2.0/report.md) | 同级长押负担、连续分手、低等级同押和普通谱补拍 | [19 档比较](../results/v12/v1.2.0/grades.csv) · [长押](../results/v12/v1.2.0/study.json) · [自动定级](../results/v12/v1.2.0/benchmark.json) |
+
+## 全部标签的时点复核
+
+[v1.2.7 手法对照表](../results/v12/v1.2.7/techniques.csv)覆盖[手法库的全部 200 个标签](../../techniques/results/catalog.csv)。这些标签包含可直接观察的图形、节奏、乐句结构和依赖手距假设的候选动作。一次演奏可能命中多项。三轮都用同一批 48 首歌的 144 张长押谱。表内没有单曲标识、事件时刻和按键列表。
+
+- `seed` 为随机种子，`candidates` 为每档候选数，`charts` 是本轮谱面数，`edited` 为实际调整收尾的谱面数，`heads` 为整轮点按与长押键数之和。每个标签都列出这些整轮数据，不能跨行累加。
+- `tag`、`name` 对应标签标识与名称。`control` 为 1 表示可以手动指定这类手法。三轮都用全自动生成，未强制加入任何指定动作。
+- `before`、`after`、`official` 是复核前、复核后、同曲官方的检出次数。`covered_*` 是至少出现一次的谱面张数。`error_*` 是每张谱与相应官方谱的次数绝对差之和，除以谱面数即平均绝对误差。
+- `lost`、`added` 是同一张生成谱在复核前后无法配对的旧、新窗口数量，`changed` 是存在这种变化的谱面张数。匹配要求同一标签、相同开始和结束时间，保留同一时间多次命中的重数。仅改变结束时间也会同时计一次消失和一次新增。这里不拿生成窗口与官方窗口按时刻配对。
+
+## 松手前后的快速接键
+
+v1.2.7 的[收尾对照](../results/v12/v1.2.7/recovery.json)只包含 EXT 10.0～10.4。每次先选完三档，把 EXT 同一份排键在收尾调整前后的数据和同曲官方谱配对。调整条件见[已选谱面里的松手时机](README.md#已选谱面里的松手时机)。
+
+- `rapid_same_hand` 按音乐时点统计，收尾前后 10 毫秒内算交接。`rapid_with_margin` 计入收尾及之后 40 毫秒。两种口径都按同一条连续分手路径计算。新长押由新的起点重新计数。每个起音时点最多计一次。
+- `rapid_charts` 和 `charts_with_margin` 是至少出现一次对应动作的谱面张数。`same_hand` 和 `hand_with_margin` 包括较慢的接键。`four_h`、`four_v` 是从成谱识别出的横扫和纵扫四连次数。
+- `before`、`after`、`official` 为总数。`error_*` 是逐曲绝对误差之和，`gap_*` 是两组各自排序后计算的绝对差之和。除以该轮的 `charts` 得到每谱误差或分布差。调整时间均用 300 Hz 的 tick 表示，一组多指长押只算一次。
+- 三个常用种子与两版各自的整组结果交叉核对。另三个种子检验随机性，八候选组检验候选数量的影响。同一首歌换种子仍是同一个样本。
 
 ## 官方长押谱的参照范围
 

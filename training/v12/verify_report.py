@@ -466,6 +466,196 @@ def check_response(previous, current, result):
             )
 
 
+def check_recovery(folder, old, new):
+    """Check the paired release experiment against both published seed sweeps."""
+    data = read(folder / "recovery.json")
+    check(data["version"] == new["version"], "incorrect release study version")
+    level = "EXT 10.0–10.4"
+    expected = {("dev", seed, 3) for seed in (1412, 2718, 5099, 8111, 11233, 19937)}
+    expected.update({("dev", 1412, 8), ("fit", 1412, 3)})
+    repeats = {}
+    for name, study in (("before", old), ("after", new)):
+        rows = read(folder.parent / study["version"] / "stability.json")["runs"]
+        repeats[name] = {r["seed"]: r["bands"][level] for r in rows}
+    check(repeats["before"].keys() == repeats["after"].keys(), "different paired seeds")
+    frozen = {"holds", "heads", "linked_doubles", "hold_alternate", "hold_line", "four_h", "four_v"}
+    rapid = {"rapid_same_hand", "rapid_with_margin"}
+    coverage = {"rapid_charts", "charts_with_margin"}
+    inside = {"during", "same_side"}
+    monitored = rapid | coverage | inside | {"same_hand", "hand_with_margin"}
+    fields = frozen | monitored | {"release_side"}
+    truth = {}
+    for run in data["runs"]:
+        split, seed, c = run["split"], run["seed"], run["candidates"]
+        key = (split, seed, c)
+        check(key in expected and run["version"] == new["version"], "unexpected release run")
+        expected.remove(key)
+        n = run["charts"]
+        check(n == (14 if split == "dev" else 47), "different expert sample")
+        values = [
+            run[k]
+            for k in (
+                "changed_charts",
+                "changed_groups",
+                "changed_heads",
+                "largest_shift",
+                "earlier_ticks",
+            )
+        ]
+        check(all(type(x) is int and x >= 0 for x in values), "invalid release counts")
+        changed, groups, heads, largest, total = values
+        check(changed <= n and changed <= groups <= 2 * changed, "too many changed groups")
+        check(groups <= heads <= 4 * groups, "incorrect changed fingers")
+        check(
+            (not groups and largest == total == 0)
+            or (groups and largest > 0 and largest + groups - 1 <= total <= groups * largest),
+            "incorrect release shift",
+        )
+        metrics = run["metrics"]
+        check(metrics.keys() == fields, "missing recovery metric")
+        reference = {k: r["official"] for k, r in metrics.items()}
+        check(reference == truth.setdefault(split, reference), "different recovery reference")
+        for k, r in metrics.items():
+            check(all(type(x) is int and x >= 0 for x in r.values()), "invalid recovery value")
+            for mode in ("before", "after"):
+                a, b = r[mode], r["official"]
+                gap, error = r["gap_" + mode], r["error_" + mode]
+                check(abs(a - b) <= gap <= error <= a + b, "inconsistent recovery error")
+                check((a - b - gap) % 2 == (a - b - error) % 2 == 0, "recovery error parity")
+                if split == "dev" and c == 3 and seed in repeats[mode]:
+                    match = repeats[mode][seed]
+                    if k in match["mean"]:
+                        check(
+                            a == round(n * match["mean"][k])
+                            and gap == round(n * match["gap"][k])
+                            and error == round(n * match["paired_mae"][k])
+                            and b == round(n * new["bands"][level]["official"]["mean"][k]),
+                            "inconsistent recovery ablation",
+                        )
+            if k in frozen or not changed:
+                check(
+                    all(r[p + "before"] == r[p + "after"] for p in ("", "gap_", "error_")),
+                    "lost protected figure or changed head",
+                )
+            if k in monitored:
+                # Each of these counters can only decrease, song by song.
+                # Both L1 distances to a fixed reference are 1-Lipschitz.
+                delta = r["before"] - r["after"]
+                check(delta >= 0, "increased contact count")
+                for prefix in ("gap_", "error_"):
+                    check(
+                        abs(r[prefix + "before"] - r[prefix + "after"]) <= delta,
+                        "error changed by more than the contact count",
+                    )
+                if k in rapid:
+                    check(delta >= groups, "no benefit in one timing window")
+                if k in coverage:
+                    check(delta <= changed, "too many charts lost rapid contacts")
+                    for mode in ("before", "after"):
+                        a, b = r[mode], r["official"]
+                        check(
+                            r["gap_" + mode] == abs(a - b) and r["error_" + mode] <= 2 * n - a - b,
+                            "impossible binary coverage",
+                        )
+                if k in inside:
+                    check(delta <= 4 * groups, "too many attacks affected by a release")
+        for mode in ("before", "after", "official"):
+            m = metrics
+            check(m["rapid_charts"][mode] <= m["charts_with_margin"][mode] <= n, "invalid coverage")
+            check(
+                m["rapid_charts"][mode] <= m["rapid_same_hand"][mode] <= m["same_hand"][mode],
+                "incorrect musical contact count",
+            )
+            check(
+                m["charts_with_margin"][mode]
+                <= m["rapid_with_margin"][mode]
+                <= m["hand_with_margin"][mode],
+                "incorrect release contact count",
+            )
+            check(
+                m["rapid_same_hand"][mode] <= m["rapid_with_margin"][mode]
+                and m["same_hand"][mode] <= m["hand_with_margin"][mode],
+                "incorrect margin",
+            )
+    check(not expected, "missing paired release run")
+
+
+def check_windows(row):
+    """A relocated window counts as both a loss and an addition in one song."""
+    before, after, target = row["before"], row["after"], row["official"]
+    lost, added = row["lost"], row["added"]
+    n, edited, changed = row["charts"], row["edited"], row["changed"]
+    check(all(type(x) is int and x >= 0 for x in row.values()), "invalid tag statistic")
+    check(lost <= before and before - lost + added == after, "inconsistent window counts")
+    check(
+        bool(changed) == bool(lost + added) and changed <= min(edited, lost + added) and edited <= n,
+        "inconsistent number of affected charts",
+    )
+    for k in ("before", "after", "official"):
+        c = row["covered_" + k]
+        check(c <= min(n, row[k]) and bool(c) == bool(row[k]), "impossible tag coverage")
+        if k != "official":
+            error = row["error_" + k]
+            check(
+                abs(row[k] - target) <= error <= row[k] + target and (row[k] + target - error) % 2 == 0,
+                "impossible paired tag error",
+            )
+    delta = row["covered_after"] - row["covered_before"]
+    check(-lost <= delta <= added and abs(delta) <= changed, "incorrect tag coverage change")
+    check(abs(row["error_before"] - row["error_after"]) <= lost + added, "tag error change")
+
+
+def check_tags(folder, old, new):
+    catalog = Path(__file__).resolve().parents[2] / "techniques/results/catalog.csv"
+    with catalog.open(encoding="utf-8-sig", newline="") as f:
+        names = {r["ID"]: r["名称"] for r in csv.DictReader(f)}
+    check(len(names) == 200, "unexpected tag catalog")
+    runs = {}
+    for mode, data in (("before", old), ("after", new)):
+        repeats = read(folder.parent / data["version"] / "stability.json")["runs"]
+        runs[mode] = {r["seed"]: r for r in repeats}
+    edits = {
+        r["seed"]: r["changed_charts"]
+        for r in read(folder / "recovery.json")["runs"]
+        if r["split"] == "dev" and r["candidates"] == 3
+    }
+    tables = {seed: {} for seed in runs["after"]}
+    reference = {}
+    with (folder / "techniques.csv").open(encoding="utf-8", newline="") as f:
+        for item in csv.DictReader(f):
+            k, name = item.pop("tag"), item.pop("name")
+            row = {field: int(x) for field, x in item.items()}
+            seed = row["seed"]
+            check(seed in tables and k not in tables[seed] and names.get(k) == name, "unexpected tag")
+            check(
+                row["candidates"] == 3
+                and row["charts"] == 144
+                and row["edited"] == edits[seed]
+                and row["control"] in (0, 1),
+                "incorrect tag sample",
+            )
+            check_windows(row)
+            identity = row["official"], row["covered_official"], row["control"]
+            check(reference.setdefault(k, identity) == identity, "inconsistent reference tag")
+            tables[seed][k] = row
+    for seed, table in tables.items():
+        check(table.keys() == names.keys(), "incomplete tag study")
+        check(sum(r["control"] for r in table.values()) == 74, "incorrect number of controls")
+        check(len({r["heads"] for r in table.values()}) == 1, "inconsistent head count")
+        for mode in ("before", "after", "official"):
+            source = new["overall"]["official"] if mode == "official" else runs[mode][seed]
+            for k, count in source["present"].items():
+                check(
+                    table[k][mode] == round(144 * source["mean"][k])
+                    and table[k]["covered_" + mode] == count,
+                    "inconsistent sustained tag count",
+                )
+            check(table["hold"][mode] == round(144 * source["mean"]["holds"]), "hold count")
+            covered = sum(r["covered_" + mode] for r in table.values() if r["control"])
+            variety = sum(round(144 * source["mean"][k]) for k in ("variety", "long_variety"))
+            check(covered == variety, "inconsistent technique variety")
+
+
 def verify(root=ROOT):
     previous = read(root / "v1.2.0/baseline.json")
     check(previous["version"] == "v1.2-dev.2", "missing development baseline")
@@ -509,6 +699,9 @@ def verify(root=ROOT):
             check_seeds(current, read(folder / "stability.json"))
         if folder.name == "v1.2.6":
             check_response(previous, current, read(folder / "release-response.json"))
+        if folder.name == "v1.2.7":
+            check_recovery(folder, previous, current)
+            check_tags(folder, previous, current)
         for key in ("seed", "candidates"):
             check(current[key] == previous[key], "incompatible comparisons")
         check(current["bands"].keys() == previous["bands"].keys(), "incompatible grades")

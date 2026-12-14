@@ -46,6 +46,7 @@ class Pipeline:
     verify: Callable
     plan: Callable | None = None
     variation: Callable | None = None
+    finalize: Callable | None = None
 
 
 def requests(tokens):
@@ -109,6 +110,10 @@ def select_controls(plans, count, controls, seed, route, pred, x, strict, pipeli
     }
     debug["extra_candidates"] = 0
     if not missing:
+        # Refinement of an automatic suite must not affect a directed request
+        # or feed a revised score back into the three-slot selection.
+        if not controls and pipeline and pipeline.finalize:
+            pipeline.finalize(options, rows, first)
         return options, rows, first, debug
     changed = [p for p in prepare(plans, missing, pred, x) if "hold_intent" in p]
     if not changed:

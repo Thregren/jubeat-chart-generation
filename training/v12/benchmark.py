@@ -92,7 +92,17 @@ def plans(record, features, models, track, seed, match_levels=False):
     return result
 
 
-def predict(track, sources, count, seed, match_levels=False, *, reservations=None, expressions=None):
+def predict(
+    track,
+    sources,
+    count,
+    seed,
+    match_levels=False,
+    *,
+    reservations=None,
+    expressions=None,
+    before_recovery=None,
+):
     features = records()
     models = read_models(track, "cpu")
     for batch in batched(sources, 6):
@@ -104,6 +114,14 @@ def predict(track, sources, count, seed, match_levels=False, *, reservations=Non
             indices = [k * len(flat) + 3 * i + s for k in range(count) for s in range(3)]
             chosen = choose([options[j] for j in indices], [proposals[j] for j in indices])
             selected = [indices[j] for j in chosen]
+            if before_recovery is not None:
+                # Both runs use exactly the same winning route. Finalization
+                # replaces a row rather than editing the source chart in place.
+                for j in selected:
+                    chart = proposals[j]["chart"]
+                    key = record["sid"], chart["slot"]
+                    before_recovery[key] = dict(chart, notes=[list(n) for n in chart["notes"]])
+            PIPELINE.finalize(options, proposals, selected)
             order = set_consistency([options[j] for j in selected])
             if not (order["event_ordered"] and order["head_ordered"]):
                 raise ValueError("unordered generated suite")

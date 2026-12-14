@@ -1,13 +1,13 @@
-# jubeat v1.2.6 谱面生成
+# jubeat v1.2.7 谱面生成
 
-[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.6) · [研究报告](../results/v12/v1.2.6/report.md) · [分级数据](../results/v12/v1.2.6/grades.csv)
+[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.7) · [研究报告](../results/v12/v1.2.7/report.md) · [分级数据](../results/v12/v1.2.7/grades.csv)
 
 ## 安装与生成
 
 从空目录开始。已检出对应版本源码时只需下载并校验推理权重，解压到包含 `training/` 的项目根目录。现有 v1.1 权重通过下面的文件清单校验后可以直接沿用。研究检查点用于复现，不参与新曲生成。
 
 ```bash
-version=v1.2.6
+version=v1.2.7
 base=https://github.com/Thregren/jubeat-chart-generation/releases/download/$version
 curl -fLO "$base/SHA256SUMS.txt" &&
   curl -fLO "$base/Jubeat-Algorithms-$version.zip" &&
@@ -105,6 +105,15 @@ python -B -m v12.generate "/path/to/music.wav" "../new-set" --track both
 - **重复乐句**　用本曲的音频特征、相对时序和长押结构寻找复现位置。在添加装饰、复现和应答时重新检查可用手位与同格冷却。严格指定的手法须能从最终事件中检出。
 - **验收**　导出前复核时间、和弦大小、长押起止、箭头冲突、同键间隔、三档顺序和连续分手。生成器只使用输入音频、本地模型和已有统计。
 
+### 已选谱面里的松手时机
+
+v1.2.7 在三档都选好后，单独复核全自动生成的长押 EXT 10.0～10.4。这个等级段在拟合组和开发组中都有较多按住手快速接键。10.5 以上的拟合组原本就少于官方，保留原策略。只要这套谱有明确指定的手法，就跳过这次松手调整。
+
+1. 先用完整的双手分配找出快速接键时点。只考虑模型给过评分的合法收尾。新收尾须比原收尾早不超过一拍，容许 3 tick 对齐误差，且至少保留原时长的一半和 85 tick。新收尾的相对代价最多增加 1.0。评分含模型预测、编排偏好和本次采样扰动。
+2. 新收尾与需要快速接键的时点要相隔超过 12 tick，收尾变化范围内至多有四个起音。保护三档共用的起止区间、自动长押乐句和应答、前后进入但一起收尾的长押、接到下一个长押的交接。若同一时刻多指一起按住，同组一起松开。
+3. 用原键位和新收尾重算整段分手。按音乐时点统计一次，再把手指一直算到松手后 40 毫秒（含边界）统计一次。两个口径的快速接键时点都必须减少，且都不得出现新的快速接键时点。检查按住手动作数、整谱手位代价、峰值和高负担时点数均未增加。
+4. 要求长押交替、直线、交接、滑动、对侧接键和长押中的同押仍在相同位置检出，长押中的连续双押对数保持不变。每谱最多调整两组。原有按键位置、起音、长押头、同押大小和箭头全部保留，重新估计难度但不重选候选。
+
 ## 检查
 
 在 `training` 下运行。单元测试使用合成片段，不要求曲库或已训练权重。
@@ -126,7 +135,9 @@ python -B -m v12.benchmark --track hold --match-levels --candidates 3 --seed 141
 python -B -m v12.study --candidates 3 --seed 1412
 python -B -m v12.figures --candidates 3 --seed 1412
 python -B -m v12.composition --candidates 3 --seed 1412
-python -B -m v12.release_study --candidates 3 --seed 1412
+python -B -m v12.recovery_study --candidates 3 --seed 1412
+python -B -m v12.recovery_study --candidates 3 --seed 1412 --fitting
+python -B -m v12.tag_study --candidates 3 --seed 1412 2718 5099
 ```
 
 从 v1.2.2 起，`composition.json` 报告逐曲误差。使用上一版源码和相同的本地数据复算对照时，在本版 `training` 下运行 `PYTHONPATH="/previous-source/training:." python -B -P v12/composition.py`，替换为真实路径。模块搜索顺序保证使用上版生成器。
@@ -135,7 +146,11 @@ python -B -m v12.release_study --candidates 3 --seed 1412
 
 从 v1.2.5 起，`study.json` 保存每档每级的分布差和逐曲误差。执行 `PYTHONPATH="/previous-source/training:." python -B -P v12/study.py` 可用相同口径复算 `previous-study.json`。分布差只比较各自排好序的值，逐曲误差保留歌曲之间的对应关系。
 
-v1.2.6 的 `release_study` 在独立的离线进程中生成两轮，第一轮只将按曲调整收尾的幅度设为零，第二轮完整启用。按同一录音配对，统计 EXT 长押强度和逐曲误差。输出对应 `release-response.json`。核验器还会用两个正式版本的分级数据分别核对两轮结果。
+复现 [v1.2.6 的收尾策略对照](../results/v12/v1.2.6/release-response.json)时，请在对应版本下运行 `python -B -m v12.release_study --candidates 3 --seed 1412`。程序在独立的离线进程中生成两轮，第一轮只将按曲调整收尾的幅度设为零，第二轮完整启用。
+
+v1.2.7 的 `recovery_study` 在同一条排键路径上比较调整前、调整后和同曲官方谱。默认读取开发组，加 `--fitting` 读取拟合组。每次输出 [recovery.json](../results/v12/v1.2.7/recovery.json) 中的一项。用三个候选跑开发组种子 1412、2718、5099、8111、11233、19937 和拟合组种子 1412，再用八个候选跑开发组种子 1412，即可复核全部八组。没有导出逐曲数据。
+
+`tag_study` 用同一批 48 套长押谱检查[全部 200 个标签](../results/v12/v1.2.7/techniques.csv)，每个种子输出 200 行 CSV。先在每张谱内按手法和起止时刻配对，再汇总消失、新增、覆盖张数和逐曲误差。定义见[全部标签的时点复核](RESULTS.md#全部标签的时点复核)。
 
 从 v1.2.1 起，`stability.json` 用三个种子复核同一批开发曲。以下命令在临时目录写入本地汇总文件。每次都是 144 张，三次包含相同的歌曲。
 
@@ -166,6 +181,8 @@ python -B v12/verify_report.py --combine-seeds "$out/1412.json" "$out/2718.json"
 | `linked_doubles`、`shared_taps` | 同一持续键下相隔不超过 450 毫秒的连续两次纯双押，以及整段分手复核后由另一只手接走的点按数，后者包括双押中移走的一键 |
 | `pivoted_doubles`、`revoiced_doubles` | 保持指距调整手位的双押数，以及为三至四组连续双押调动的点按数。重新安排长押时沿用先前的调动计数 |
 | `rapid_allowance`、`rapid_excess` | 候选评分中按住手快速接键的容许量和超出次数 |
+| `recovery_groups`、`recovery_heads`、`recovery_ticks` | 选定后提前松开的组数、长押键数、每组只算一次的提前量之和（tick）。有调整时记录 |
+| `recovery_rapid`、`recovery_through` | 选定后减少的快速接键时点数，分别按长押持续期间和计入松手余量统计。有调整时记录 |
 | `recovered_attacks`、`chord_reduction` | 补拍新增的单点时刻数、按等级和风格收敛同押时去掉的额外键数 |
 | `expected_groups`、`effective_heads`、`target_groups` | 等级先验给出的长押组数、模型概率的有效起音数、音乐调整后的目标组数 |
 | `grade_budget_factor`、`grade_tail_shift` | 按等级与长押密度调整的组数预算乘数，以及长押时长倾向的评分增量 |
