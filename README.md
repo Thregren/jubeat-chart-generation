@@ -1,16 +1,16 @@
 # Jubeat 谱面生成研究
 
-从一首音乐生成普通、长押两套谱面，每套包含 BSC、ADV、EXT 三档。**v1.2.0** 沿用 v1.1 权重，按标称等级和曲风安排同押，补全普通谱中的节奏短句，并用 507 张官方长押谱的统计校准长押负担。可按难度指定 74 种手法。生成时只需自备音频和预训练权重，无需访问原曲库或重新训练。
+从一首音乐生成普通、长押两套谱面，每套包含 BSC、ADV、EXT 三档。**v1.2.1** 沿用 v1.1 权重，按标称等级和曲风安排同押，补全普通谱中的节奏短句，并用 507 张官方长押谱的统计校准长押负担。现在可以随乐句安排长押交替、直线和呼应，也可按难度指定 74 种手法。生成时只需自备音频和预训练权重，无需访问原曲库或重新训练。
 
-**[下载 v1.2.0](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.0)** · [安装与复现](training/v12/README.md) · [生成参数与 74 种手法](training/v11/USAGE.md) · [优化报告](training/results/v12/v1.2.0/report.md) · [汇总数据](training/results/v12/v1.2.0/)
+**[下载 v1.2.1](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.1)** · [安装与复现](training/v12/README.md) · [生成参数与 74 种手法](training/v11/USAGE.md) · [优化报告](training/results/v12/v1.2.1/report.md) · [汇总数据](training/results/v12/v1.2.1/)
 
 ## 使用 v1.2 生成新谱
 
 | 下载 | 用途 |
 |---|---|
-| [算法包](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.2.0/Jubeat-Algorithms-v1.2.0.zip) | 完整训练、生成、手法识别与评估代码，含测试和研究报告。已检出 `v1.2.0` 的用户可跳过 |
-| [推理权重 · 24.38 MB](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.2.0/Jubeat-Weights-v1.2.0.zip) | 一次取得普通和长押所需的全部 18 个模型及配套文件，内含沿用的 v1 主干 |
-| [可选研究权重 · 19.83 MB](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.2.0/Jubeat-Checkpoints-v1.2.0.zip) | 长押五折独立检查点、难度倾向基线，以及 v1 的五个早期阶段模型 |
+| [算法包](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.2.1/Jubeat-Algorithms-v1.2.1.zip) | 完整训练、生成、手法识别与评估代码，含测试和研究报告。已检出 `v1.2.1` 的用户可跳过 |
+| [推理权重 · 24.38 MB](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.2.1/Jubeat-Weights-v1.2.1.zip) | 一次取得普通和长押所需的全部 18 个模型及配套文件，内含沿用的 v1 主干 |
+| [可选研究权重 · 19.83 MB](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.2.1/Jubeat-Checkpoints-v1.2.1.zip) | 长押五折独立检查点、难度倾向基线，以及 v1 的五个早期阶段模型 |
 
 先解压算法包，再把推理权重解压到含 `training/` 的项目根目录。[按安装说明](training/v12/README.md)核对摘要，准备 Python 3.13、FFmpeg 和音频依赖。随后从项目根目录运行以下命令。请替换音频路径，输出目录应尚不存在。
 
@@ -20,13 +20,13 @@ unset JUBEAT_V1_RUN
 ../.venv-training/bin/python -B -m v12.generate "/path/to/song.wav" "../my-first-set" --track both
 ```
 
-输出位于 `my-first-set/tap/` 和 `my-first-set/hold/`。普通套三档均无长押，长押套三档均有长押。每套包含三个 300 Hz 事件谱和一份记录定级、手法与时间位置的 `set.json`。模型版本字段为 `v1.2.0`。
+输出位于 `my-first-set/tap/` 和 `my-first-set/hold/`。普通套三档均无长押，长押套三档均有长押。每套包含三个 300 Hz 事件谱和一份记录定级、手法与时间位置的 `set.json`。模型版本字段为 `v1.2.1`。
 
 ## v1.2 的验证范围
 
-[查看同级对照和局限](training/v12/RESULTS.md) · [逐级 CSV](training/results/v12/v1.2.0/grades.csv) · [汇总核验脚本](training/v12/verify_report.py)
+[查看同级对照和局限](training/v12/RESULTS.md) · [逐级 CSV](training/results/v12/v1.2.1/grades.csv) · [汇总核验脚本](training/v12/verify_report.py)
 
-同曲同档的 144 张长押谱用于内部回归。占手侧与占手手指分开统计，每次生成还检查能否让同一只手完成整根长押。分手路径是模型推算，尚未完成真人试打。
+同曲同档的 144 张长押谱用于内部回归。按住侧和实际分配到按住手的新动作分开统计，每次生成还检查能否让同一只手完成整根长押。分手路径是模型推算，尚未完成真人试打。
 
 ## v1.1 内部开发验证
 

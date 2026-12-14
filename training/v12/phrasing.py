@@ -289,6 +289,8 @@ def shape_chords(plan, prior):
 
 
 def arrange(plan):
+    if "chain_option" in plan and not plan.get("requested"):
+        plan = dict(plan, chain_option=arrange(plan["chain_option"]))
     p = spread_accents(plan)
     if p["track"] == "tap":
         room = chord_room(p["times"], p["slot"])

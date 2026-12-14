@@ -7,6 +7,7 @@ from math import log2
 
 import numpy as np
 
+from v12 import GRACE
 from v12.curve import curve
 from v12.hands import SIDE
 
@@ -176,6 +177,120 @@ def connect(plan, traces):
     return dict(plan, releases=ends, linked_groups=linked)
 
 
+def untangle(plan, traces):
+    """Give surplus nested heads a clear handoff or a musical rest.
+
+    Keep the grade's allowance for independent overlapping parts. Prefer
+    preserving a pair that actually plays together, especially if the two
+    voices resolve on the same beat. Never change simultaneous start groups
+    into staggered releases, or extend an interval into a new attack.
+    """
+    if not traces or plan["slot"] == "BSC":
+        return plan
+    t, source = plan["times"], plan["releases"]
+    ids = [i for i, row in enumerate(source) if row]
+    pairs = [(i, j) for i, j in zip(ids, ids[1:]) if source[i][0] > t[j]]
+    goal = curve(plan["slot"], plan["level"])
+    extra = len(pairs) - round(len(ids) * goal["overlap_ratio"])
+    if extra <= 0:
+        return plan
+    per = plan["grid"]["period"]
+    attacks = {t[i] for i in ids}
+    options = []
+    for i, j in pairs:
+        a, b = t[i], t[j]
+        old, other = source[i][0], source[j][0]
+        stop = min(old, other)
+        inside = j + 1 < len(t) and t[j + 1] < stop - SYNC
+        nested = old > other + SYNC
+        short = stop - b < min(55, 0.55 * per)
+        if not (nested or short) and (inside or old == other):
+            continue
+        possible = traces.get(a, {})
+        if old not in possible:
+            continue
+        for e, loss in possible.items():
+            if not a + max(42, 0.45 * per) <= e <= b:
+                continue
+            if e < b and (b - e < min(45, 0.35 * per) or old in attacks):
+                continue
+            ratio = (e - a) / (old - a)
+            if ratio < 0.26:
+                continue
+            cost = loss - possible[old] - 0.55 * log2(ratio)
+            cost += 0.7 * inside + 0.25 * (e == b) - 1.1 * nested - 1.3 * short
+            if cost <= 1.5:
+                options.append((float(cost), i, e))
+    ends = source.copy()
+    changed = 0
+    for _, i, e in sorted(options):
+        if ends[i] != source[i]:
+            continue
+        ends[i] = [e] * len(source[i])
+        changed += 1
+        if changed == extra:
+            break
+    return dict(plan, releases=ends, untangled_groups=changed)
+
+
+def space_relays(plan, original, traces):
+    """Break isolated ties into rests when a song offers few linked phrases.
+
+    A global per-grade mean can scatter the same gesture across nearly
+    every chart. Estimate the opportunity to sustain a phrase from the
+    present recording's supported endpoints and spacing. Protect runs,
+    and keep exactly the same number of attacks under the held finger.
+    """
+    if not traces:
+        return plan
+    t, rel = plan["times"], plan["releases"]
+    ids = [i for i, row in enumerate(rel) if row]
+    if len(ids) < 8:
+        return plan
+    per = plan["grid"]["period"]
+    starts = {t[i] for i in ids}
+    ends = {rel[i][0] for i in ids}
+    tied = sum(rel[i][0] in starts for i in ids)
+    supported = regular = 0
+    choices = []
+    for i, j in zip(ids, ids[1:]):
+        a, b = t[i], t[j]
+        scores = traces.get(a, {})
+        proposed = original[i][0]
+        beats = (b - a) / per
+        regular += abs(beats - round(beats)) <= 0.05 and beats <= 4.05
+        supported += b in scores and proposed in scores and scores[b] - scores[proposed] < 1.5
+        if rel[i][0] != b or b not in scores or a in ends or rel[j][0] in starts:
+            continue
+        for e, loss in scores.items():
+            ratio = (e - a) / (b - a)
+            if ratio < 0.5 or e <= t[j - 1] + GRACE:
+                continue
+            if not a + max(50, 0.5 * per) <= e <= b - min(55, 0.45 * per):
+                continue
+            length = (e - a) / per
+            cost = loss - scores[b] - 0.42 * log2(ratio) + 0.6 * abs(length - round(length))
+            if cost <= 1.7:
+                choices.append((cost, i, e))
+    if not choices:
+        return plan
+    # More long heads lie close to one another on the denser slots.
+    slot = plan["slot"]
+    middle = {"BSC": 0.20, "ADV": 0.26, "EXT": 0.32}[slot]
+    strength = (0.70 * supported + 0.30 * regular) / len(ids)
+    weight = min(2.3, max(0.0, 0.60 + 6 * (strength - middle)))
+    target = round(len(ids) * curve(slot, plan["level"])["relay_ratio"] * weight)
+    result = rel.copy()
+    count = 0
+    for _, i, e in sorted(choices):
+        if tied - count <= target:
+            break
+        if result[i] == rel[i]:
+            result[i] = [e] * len(rel[i])
+            count += 1
+    return dict(plan, releases=result, spaced_relays=count)
+
+
 def ease(plan, traces):
     """Shorten only overloaded groups, using the network's valid release times.
 
@@ -208,7 +323,10 @@ def ease(plan, traces):
         # passage. A release on the next long attack remains possible.
         for j in range(i + 1, stop):
             if source[j]:
-                allowance = min(allowance, j - i - 1 + paired_run)
+                # The second head itself is not accompaniment. At upper ADV
+                # grades leave room for a single response under the duet.
+                reply = int(slot == "ADV" and level >= 7 and len(row) == len(source[j]) == 1)
+                allowance = min(allowance, j - i - 1 + paired_run + reply)
                 break
         possible = traces.get(t, {}) if traces else {}
         paired = len(row) > 1

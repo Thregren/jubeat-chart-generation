@@ -65,9 +65,19 @@ def opportunities(plan, key):
 def shape(key, m, rng):
     sign = int(rng.integers(2))
     if key == "hold_line":
+        if m == 4:
+            step = 5 if rng.random() < 0.20 else 1
+            return place_form(tuple(range(0, m * step, step)), rng, sequence=True)
         return place_form([(0, 1, 2), (0, 5, 10)][int(rng.random() < 0.20)], rng, sequence=True)
     if key in ("hold_alternate", "two_sides", "relay_lr"):
+        if m > 4 and key == "hold_alternate":
+            # A longer call and response still uses each panel at most once.
+            a, b = (rng.permutation(SIDES[k]) for k in (sign, 1 - sign))
+            return [int((a, b)[i % 2][i // 2]) for i in range(m)]
         a, b = rng.choice(SIDES[sign], 2, replace=False)
+        if m == 4 and key == "hold_alternate":
+            c, d = rng.choice(SIDES[1 - sign], 2, replace=False)
+            return [int(a), int(c), int(b), int(d)]
         c = int(rng.choice(SIDES[1 - sign]))
         return [int(a), c, int(b)][:m]
     if key == "hold_slide":
@@ -83,7 +93,7 @@ def shape(key, m, rng):
     raise ValueError(key)
 
 
-def guide(plan, key, seed):
+def guide(plan, key, seed, *, frames=None, pattern=None):
     if key not in LONG_CONTROLS or plan["track"] != "hold":
         raise ValueError("long-note control expected")
     if key in ARROW_CONTROLS:
@@ -94,26 +104,28 @@ def guide(plan, key, seed):
     for move in plan["returns"] + plan["replies"]:
         a, b, m = move[:3]
         occupied.update(range(int(first[b]), int(first[b + m])))
-    possible = [v for v in opportunities(plan, key) if all(first[i] not in occupied for i in v)]
+    windows = opportunities(plan, key) if frames is None else (tuple(frames),)
+    possible = [v for v in windows if all(first[i] not in occupied for i in v)]
     rng.shuffle(possible)
     mapping = dict(plan["guide"])
     for ix in possible:
-        for _ in range(12):
-            panels = shape(key, len(ix), rng)
+        for _ in range(12 if pattern is None else 1):
+            panels = shape(key, len(ix), rng) if pattern is None else pattern
             if len(panels) != len(set(panels)) or len(panels) != len(ix):
                 raise ValueError("invalid long-note guide")
             # Check known motif reservations, including a sustained head
             # across taps that would have cleared the regular cooldown.
             conflict = False
+            grace = max(0, plan.get("release_grace", 0))
             for i, p in zip(ix, panels, strict=True):
                 t = plan["times"][i]
-                end = max([t + 308, *plan["releases"][i]])
+                end = max([t + 308, *(e + grace for e in plan["releases"][i])])
                 for j, q in mapping.items():
                     if p != q:
                         continue
                     frame = bisect_right(first, j) - 1
                     a = plan["times"][frame]
-                    if a <= end and max([a + 308, *plan["releases"][frame]]) >= t:
+                    if a <= end and max([a + 308, *(e + grace for e in plan["releases"][frame])]) >= t:
                         conflict = True
                         break
                 if conflict:

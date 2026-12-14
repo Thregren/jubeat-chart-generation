@@ -336,6 +336,9 @@ def decorate(plan, request=None, seed=SEED, reinforce=None):
     free = ~locked
     if request:
         free[:] = True
+    reserved = plan.get("reserved_frames", ())
+    if reserved:
+        free[list(reserved)] = False
     hits = draft(plan, k, free, h, settings, rng, request=request)
     if reinforce is None:
         adjacent(plan, k, h, ~free, rng)
@@ -343,6 +346,8 @@ def decorate(plan, request=None, seed=SEED, reinforce=None):
         plan = dict(plan, grouped_accents=reinforce(plan, k, h, ~free, settings))
     accepted = []
     for i, j, n, sim in pairs:
+        if any(j <= index < j + n for index in reserved):
+            continue
         if request and not free[j : j + n].all():
             continue
         test = k.copy()

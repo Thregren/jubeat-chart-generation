@@ -97,7 +97,9 @@ def plan_holds(
     return out
 
 
-def infer(t, ff, n, pred, x, pr, grid, s, levels, max_tick, rng, models=None, **opts):
-    head, pairs, _, valid = build(pred, x, s, levels[s], grid, ff, t, max_tick)
+def infer(t, ff, n, pred, x, pr, grid, s, levels, max_tick, rng, models=None, *, scores=None, **opts):
+    head, pairs, ends, valid = build(pred, x, s, levels[s], grid, ff, t, max_tick)
     h, d = predict(models or load_heads(), head, pairs, valid)
+    if scores is not None:
+        scores[s] = (h[:, 0], d, ends, valid)
     return plan_holds(t, n, grid, s, levels[s], len(x) / 50, max_tick, pr, h, d, rng, **opts)

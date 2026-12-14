@@ -7,7 +7,7 @@ import numpy as np
 
 from v11.hold_features import candidates
 from v12 import COOLDOWN, GRACE
-from v12.intensity import connect, ease, inner_room
+from v12.intensity import connect, ease, inner_room, space_relays, untangle
 
 
 def validate(plan):
@@ -27,12 +27,18 @@ def prepare_holds(plan, traces=None):
         return plan
     validate(plan)
     retry = "hold_intent" in plan
-    p = balance(plan if retry else ease(connect(plan, traces), traces), traces)
+    timed = plan
+    if not retry:
+        timed = ease(connect(plan, traces), traces)
+        timed = space_relays(untangle(timed, traces), plan["releases"], traces)
+    p = balance(timed, traces)
     room, paired = inner_room(p, p["hand_room"])
     counts = np.minimum(room, p["counts"]).tolist()
     edits = Counter(p["hand_edits"])
     if not retry:
         edits["linked_groups"] = p.get("linked_groups", 0)
+        edits["untangled_groups"] = p.get("untangled_groups", 0)
+        edits["spaced_relays"] = p.get("spaced_relays", 0)
         edits["eased_groups"] = p["eased_groups"]
         edits["converted_to_tap"] += p["freed_fingers"]
     edits["trimmed_taps"] += sum(p["counts"]) - sum(counts)

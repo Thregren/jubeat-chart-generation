@@ -1,5 +1,6 @@
 """Check the published aggregate tables using the Python standard library."""
 
+import argparse
 import csv
 import io
 import json
@@ -81,6 +82,111 @@ def grade_csv(previous, current):
     return target.getvalue()
 
 
+def check_figures(study, figures):
+    """Recompose independent gesture counts and compare with the grade study."""
+    for k in ("version", "seed", "candidates"):
+        check(study[k] == figures[k], "incompatible figure comparison")
+    for side in ("generated", "official", "fitting"):
+        data = figures[side]
+        overall = data["all"]
+        check(set(data) == {*SLOTS, "all"}, "incomplete gesture slots")
+        for k, count in overall.items():
+            check(sum(data[s][k] for s in SLOTS) == count, "inconsistent figure total " + k)
+        for slot, row in data.items():
+            check(all(type(v) is int and v >= 0 for v in row.values()), "invalid count")
+            check(
+                row["charts"] == (169 if side == "fitting" else 48) * (3 if slot == "all" else 1),
+                "missing gesture samples",
+            )
+            for key in ("hold_alternate", "hold_line"):
+                for suffix in ("_regular", "_continued", "_uniform"):
+                    check(row[key + suffix] <= row[key], "invalid group count")
+                check(
+                    row[key + "_continued"] <= row[key] - row[key + "_charts"], "invalid continuation"
+                )
+            for subset, total in (
+                ("two_sides_work", "two_sides"),
+                ("two_sides_short", "two_sides"),
+                ("horizontal_parallel", "horizontal_pair"),
+                ("corner_opposite", "corner_pair"),
+                ("nested", "overlap"),
+                ("near_tip", "tip_reuse"),
+            ):
+                check(row[subset] <= row[total], "impossible count " + subset)
+            if side == "generated":
+                check(row["tip_blocked"] == 0, "blocked generated arrow")
+            if side == "fitting":
+                continue
+            summary = (study["overall"] if slot == "all" else study["slots"][slot])[side]
+            for key in (
+                "hold_alternate",
+                "hold_line",
+                "relay",
+                "two_sides",
+                "arrow_parallel",
+                "arrow_opposite",
+            ):
+                check(row[key] == round(summary["mean"][key] * row["charts"]), "different hits " + key)
+                check(row[key + "_charts"] == summary["present"][key], "different coverage " + key)
+
+
+def seed_row(study):
+    """Keep all metrics, without repeating reference distributions for each seed."""
+    row = study["overall"]["generated"]
+    return dict(
+        seed=study["seed"],
+        mean=row["mean"],
+        present=row["present"],
+        within_grade_gap=study["within_grade_gap"],
+    )
+
+
+def check_seeds(study, repeated):
+    for k in ("version", "candidates"):
+        check(repeated[k] == study[k], "seed experiment version or candidates changed")
+    n = study["overall"]["charts"]
+    check(repeated["charts_per_seed"] == n, "seed experiment sample changed")
+    samples = repeated["runs"]
+    check(len(samples) >= 2 and samples[0] == seed_row(study), "missing primary seed")
+    check(len({row["seed"] for row in samples}) == len(samples), "duplicate seed")
+    for row in samples:
+        check(type(row["seed"]) is int and row["seed"] >= 0, "invalid seed")
+        for key in ("mean", "present", "within_grade_gap"):
+            check(row[key].keys() == samples[0][key].keys(), "seed metrics differ")
+            check(all(math.isfinite(v) and v >= 0 for v in row[key].values()), "invalid seed metric")
+        for key, count in row["present"].items():
+            check(
+                type(count) is int and count <= min(n, round(n * row["mean"][key])), "invalid coverage"
+            )
+        for key, gap in row["within_grade_gap"].items():
+            lower = abs(row["mean"][key] - study["overall"]["official"]["mean"][key])
+            check(gap + 0.00002 >= lower, "inconsistent seed gap")
+
+
+def combine_seeds(studies):
+    check(len(studies) >= 2, "need multiple seed studies")
+    first = studies[0]
+    for study in studies:
+        check_study(study)
+        for k in ("version", "candidates"):
+            check(study[k] == first[k], "incompatible repeated runs")
+        check(study["bands"].keys() == first["bands"].keys(), "different grade bands")
+        for band, row in study["bands"].items():
+            baseline = first["bands"][band]
+            check(
+                row["official"] == baseline["official"] and row["charts"] == baseline["charts"],
+                "inconsistent seed reference",
+            )
+    result = dict(
+        version=first["version"],
+        candidates=first["candidates"],
+        charts_per_seed=first["overall"]["charts"],
+        runs=[seed_row(s) for s in studies],
+    )
+    check_seeds(first, result)
+    return result
+
+
 def verify(root=ROOT):
     previous = read(root / "v1.2.0/baseline.json")
     check(previous["version"] == "v1.2-dev.2", "missing development baseline")
@@ -89,6 +195,10 @@ def verify(root=ROOT):
         current = read(folder / "study.json")
         check(current["version"] == folder.name, "version mismatch")
         check_study(current)
+        if (folder / "figures.json").exists():
+            check_figures(current, read(folder / "figures.json"))
+        if (folder / "stability.json").exists():
+            check_seeds(current, read(folder / "stability.json"))
         for key in ("seed", "candidates"):
             check(current[key] == previous[key], "incompatible comparisons")
         check(current["bands"].keys() == previous["bands"].keys(), "incompatible grades")
@@ -129,4 +239,11 @@ def verify(root=ROOT):
 
 
 if __name__ == "__main__":
-    verify()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--combine-seeds", type=Path, nargs="+", metavar="STUDY")
+    args = cli.parse_args()
+    if args.combine_seeds:
+        data = combine_seeds([read(p) for p in args.combine_seeds])
+        print(json.dumps(data, indent=2, allow_nan=False))
+    else:
+        verify()

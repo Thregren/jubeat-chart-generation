@@ -1,4 +1,4 @@
-"""Generate three difficulty levels using the v1.2 development policy and v1.1 weights."""
+"""Generate three difficulty levels using the v1.2 policy and v1.1 weights."""
 
 import numpy as np
 
@@ -12,6 +12,7 @@ from v11.quality import arrow_stats
 from v11.texture import feasible
 from v12 import VERSION
 from v12.budget import chord_room, limit, prepare_holds
+from v12.chains import prepare, variation
 from v12.curve import release_policy
 from v12.hands import audit
 from v12.motion import layout, steer
@@ -20,6 +21,7 @@ from v12.pulse import timing
 
 
 def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
+    scores = {}
     plans = plan_suite(
         pred,
         ctx,
@@ -33,10 +35,13 @@ def plan(pred, ctx, x, flux, levels, track, uid, end, *, character, seed=SEED):
         balance=prepare_holds,
         policy=release_policy,
         scheduler=timing,
+        hold_scores=scores,
     )
     for p in plans:
         p["light"] = character["scores"]["light"]
         p["character_use"] = "accompaniment density and automatic chord widths"
+    if track == "hold":
+        prepare(plans, pred, x, seed, scores=scores)
     return plans
 
 
@@ -70,7 +75,9 @@ def verify(plan, chart):
             active.extend(row)
 
 
-PIPELINE = base.Pipeline(VERSION, prepare_holds, arrange, group_accents, steer, layout, verify, plan)
+PIPELINE = base.Pipeline(
+    VERSION, prepare_holds, arrange, group_accents, steer, layout, verify, plan, variation
+)
 
 
 def generate(audio, output, track, **kwargs):

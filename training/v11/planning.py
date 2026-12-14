@@ -31,6 +31,7 @@ def plan_suite(
     policy=None,
     balance=None,
     scheduler=None,
+    hold_scores=None,
 ):
     if track not in ("tap", "hold") or len(levels) != 3 or not all(1 <= v <= 10.9 for v in levels):
         raise ValueError("invalid track or difficulty range")
@@ -67,10 +68,15 @@ def plan_suite(
                 max_tick,
                 rng,
                 models,
+                scores=hold_scores,
                 trace=traces[s],
                 **(RELEASE_POLICY if settings is None else settings),
             )
         time, counts, ends, keep = budget_capacity(t, k, releases)
+        if hold_scores is not None and len(time) != len(t):
+            # The endpoint grid was computed on all proposed attacks.
+            # Recompute if capacity changed that grid.
+            hold_scores.pop(s, None)
         if not time or (track == "hold") != any(ends):
             raise ValueError("lost required events")
         ids = ff[keep]

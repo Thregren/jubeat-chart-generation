@@ -132,7 +132,7 @@ def angle_prior(slot):
     return np.log(freq / freq.sum(1, keepdims=True))
 
 
-def assign_tips(notes, slot):
+def assign_tips(notes, slot, *, pair_bias=None, full_span_cost=0.0):
     """Optimize a chord of arrows jointly, with all current and ongoing heads known."""
     pressed = defaultdict(list)
     for t, p, e, q in notes:
@@ -160,10 +160,15 @@ def assign_tips(notes, slot):
                 i = bisect_right(seq, t)
                 conflict = i < len(seq) and seq[i] < e
                 cost = 1.15 * (q != q0) - 0.55 * freq[p, q]
+                if full_span_cost and max(map(abs, vector(p, q))) == 3:
+                    cost += full_span_cost
                 cost += 3.1 * conflict + 2.0 * (conflict and seq[i] - t < 150)
                 cost += 0.8 * (q in drawn) + 1.8 * len(interior(p, q) & unavailable)
                 opts[q] = float(cost)
             tables.append(opts)
+        together, opposed = 2.9, 2.4
+        if pair_bias is not None and len(heads) == 2:
+            together, opposed = pair_bias(heads[0][0], heads[1][0])
         best = None
         for tips in product(*tables):
             if len(tips) != len(set(tips)):
@@ -173,7 +178,7 @@ def assign_tips(notes, slot):
                 vs = [vector(p, q) for (p, e, _), q in zip(heads, tips)]
                 same = len(set(vs)) == 1
                 opposite = any((-a, -b) in vs for a, b in vs)
-                cost -= 2.9 * same + 2.4 * opposite
+                cost -= together * same + opposed * opposite
                 cost += 1.5 * sum(bool(interior(p, q) & set(tips)) for (p, e, _), q in zip(heads, tips))
             if best is None or cost < best[0]:
                 best = (cost, tips)

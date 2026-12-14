@@ -45,6 +45,7 @@ class Pipeline:
     layout: Callable
     verify: Callable
     plan: Callable | None = None
+    variation: Callable | None = None
 
 
 def requests(tokens):
@@ -76,6 +77,9 @@ def optional_controls(plans, count, controls, seed, route, pipeline=None):
     for k in range(count):
         for p in plans:
             key = controls.get(p["slot"])
+            if pipeline and pipeline.variation:
+                options.append(pipeline.variation(p, k, key, seed, propose))
+                continue
             v = propose(dict(p, candidate=k), request=key if key in CONTROLLED else None, seed=seed)
             options.append(guide(v, key, seed) if key in LONG_CONTROLS else v)
     charts, debug = batched(options, route, seed=seed, steer=pipeline.steer if pipeline else None)

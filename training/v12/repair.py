@@ -7,6 +7,7 @@ from assessment import playback_checks
 from v11.ergonomics import assign_tips, contacts
 from v11.quality import arrow_stats
 from v12 import COOLDOWN, GRACE, RAPID, TRAVEL_WINDOW
+from v12.arrows import line_tips, pair_bias
 from v12.curve import curve
 from v12.hands import DISTANCE, audit, mask, partitions, passages, solve
 from v12.intensity import SYNC, load, sides
@@ -354,7 +355,10 @@ def finish(chart, plan):
     notes = layout.output()
     arrows = 0
     if chart["track"] == "hold":
-        notes, arrows = assign_tips(notes, chart["slot"])
+        routed, _ = assign_tips(notes, chart["slot"], pair_bias=pair_bias, full_span_cost=0.30)
+        directed = line_tips(routed, plan)
+        arrows = sum(a[3] != b[3] for a, b in zip(notes, directed, strict=True))
+        notes = directed
     new = dict(chart, notes=notes)
     playback_checks(new)
     stats = contacts(notes)

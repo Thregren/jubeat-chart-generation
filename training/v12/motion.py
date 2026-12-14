@@ -6,6 +6,7 @@ from itertools import groupby
 import numpy as np
 
 from v12 import RAPID, TRAVEL_WINDOW
+from v12.chains import realized
 from v12.curve import curve
 from v12.hands import DISTANCE, effort, partitions
 from v12.intensity import SYNC, TWO_HITS
@@ -149,6 +150,7 @@ def hold_pressure(plan, checks):
     peak = max(0, checks["peak_same_side"] - goal["peak_side"])
     release = max(0, checks["release_side"] - goal["release"] * units)
     checks.update(
+        rapid_excess=quick,
         side_target=round(target, 2),
         hand_target=round(hand, 2),
         peak_side_reference=round(goal["peak_side"], 2),
@@ -184,4 +186,15 @@ def layout(chart, plan):
         checks["relocated_accents"] = plan.get("relocated_accents", 0)
         checks["trimmed_taps"] = plan.get("trimmed_taps", 0)
     checks["motion_penalty"] = pressure * 340 / length
+    if plan.get("hold_intent", {}).get("automatic"):
+        count = realized(result, plan)
+        checks["chain_hits"] = count
+        # The bonus is independent of the nonnegative hand cost. A partial
+        # chain can earn at most the fraction actually played as intended.
+        intent = plan["hold_intent"]
+        length = (len(intent["frames"]) - 2) * (2 if "answer" in intent else 1)
+        credit = min(0.60, 0.48 + 0.08 * (count - 1)) * count / length
+        checks["phrase_credit"] = credit / (1 + 2 * checks["rapid_excess"])
+        if not count:
+            checks["motion_penalty"] += 0.28
     return result, checks

@@ -76,7 +76,7 @@ def objective(p, row):
     excess = max(0.0, repeats - 0.28)
     # Only reward broad motion families when there is a budget for them.
     # Do not require every section or song to feature every gesture.
-    merit = 0.0
+    merit = checks.get("phrase_credit", 0.0)
     for key in TAGS:
         rate = expected[key][0] * n / 1000
         count = row["stats"][key]
