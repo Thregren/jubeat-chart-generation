@@ -1,8 +1,10 @@
 # Jubeat 谱面生成研究
 
-研究如何从一首音乐生成一套 BSC、ADV、EXT 谱面，兼顾整套定级、特色手法与长押可玩性。v1.0.0 已公开训练与生成算法、测试、报告和汇总数据。原曲、官方谱面、训练权重和私人配置保留在本地。
+研究如何从一首音乐生成一套 BSC、ADV、EXT 谱面，兼顾整套定级、特色手法与长押可玩性。v1.0.0 已公开训练与生成算法、模型权重、测试、报告和汇总数据。原曲、官方谱面和私人配置保留在本地。
 
-**[v1.0.0 算法与报告](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.0.0)** · [训练入口](training/README.md) · [训练报告](training/results/v1/REPORT.md) · [生成参数](training/USAGE.md)
+**[v1.0.0 完整发布](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.0.0)** · [权重安装](training/WEIGHTS.md) · [训练入口](training/README.md) · [训练报告](training/results/v1/REPORT.md) · [生成参数](training/USAGE.md)
+
+生成新谱只需下载[算法包](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.0.0/Jubeat-Algorithms-v1.0.0.zip)和[推理权重](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.0.0/Jubeat-Weights-v1.0.0.zip)，合计 **23.25 MB**，另需安装运行依赖。已克隆仓库可只下载权重。研究分阶段训练时可另下[其余五阶段权重](https://github.com/Thregren/jubeat-chart-generation/releases/download/v1.0.0/Jubeat-Checkpoints-v1.0.0.zip)，三个压缩包合计 **41.58 MB**。
 
 ## 从音乐生成三档谱面
 
