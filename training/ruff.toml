@@ -1,0 +1,19 @@
+line-length = 104
+target-version = "py313"
+extend-exclude = ["local"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.isort]
+# core puts the standalone v0.2 technique modules on the search path.
+section-order = ["future", "standard-library", "third-party", "bootstrap", "first-party", "local-folder"]
+known-first-party = [
+    "alignment", "arrange", "assessment", "audit_techniques", "compound", "descriptors",
+    "difficulty", "evaluate_controls", "evaluate_music", "evaluate_route", "features", "generate",
+    "geometry", "make_review", "music_data", "networks", "package_v1", "phrase_control", "prepare",
+    "profiles", "rhythm", "routing", "rules", "runtime", "symbolic", "taxonomy", "transcribe",
+]
+
+[lint.isort.sections]
+bootstrap = ["core"]

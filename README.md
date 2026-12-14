@@ -1,6 +1,19 @@
 # Jubeat 谱面生成研究
 
-研究如何从一首音乐生成一套 BSC、ADV、EXT 谱面，兼顾整套定级、特色手法与长押可玩性。目前处于算法选型阶段，尚未发布生成器或模型权重。
+研究如何从一首音乐生成一套 BSC、ADV、EXT 谱面，兼顾整套定级、特色手法与长押可玩性。v1.0.0 已公开训练与生成算法、测试、报告和汇总数据。原曲、官方谱面、训练权重和私人配置保留在本地。
+
+**[v1.0.0 算法与报告](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.0.0)** · [训练入口](training/README.md) · [训练报告](training/results/v1/REPORT.md) · [生成参数](training/USAGE.md)
+
+## 从音乐生成三档谱面
+
+[v1](training/README.md) 先按音频特征估计整套等级，再共享一条音乐时间轴，逐档预测起音、同押数量和长押。因果 Transformer 负责走位，解码器处理长押占用、面板冷却和同曲乐句复用。
+
+| 训练区内部验证 | 套数 | 起音 F1 ±50 ms | 起音 F1 ±20 ms | 三档等级均在 ±1 内 |
+|---|---:|---:|---:|---:|
+| 普通 | 177 | 0.747 | 0.720 | 64.4% |
+| 长押 | 48 | 0.706 | 0.668 | 66.7% |
+
+每张长押谱都包含长押。完整长押起止的 F1 仅 0.043，同曲走位的重复率也偏低。结果用于模型开发，未做独立终测或玩家评审。[分项指标](training/results/v1/metrics.json) · [手法复核](training/results/v1/techniques.csv)
 
 **[特色手法研究](techniques/README.md)** · [下载离线图鉴](https://github.com/Thregren/jubeat-chart-generation/releases/download/v0.2.0/Jubeat-Atlas-v0.2.0.html) · [下载手法库与报告](https://github.com/Thregren/jubeat-chart-generation/releases/download/v0.2.0/Jubeat-Techniques-v0.2.0.zip) · [初版算法选型](research_20261214/README.md)
 
@@ -27,6 +40,7 @@
 
 ```sh
 python3 research_20261214/verify.py
+python3 -B training/verify_public.py
 python3 -B techniques/verify.py
 python3 -B -m unittest discover -s techniques
 ```

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src file: blob:; img-src data:">
+<title>jubeat · 第一版试听</title>
+<style>
+:root{color-scheme:light dark;--base:light-dark(#f9faf9,#141719);--fg:light-dark(#152226,#edf1f2);--soft:light-dark(#57666a,#a5b4b8);--line:light-dark(#d4dede,#394447);--key:light-dark(#e6eeee,#243033);--tap:light-dark(#086e65,#56d9bd);--hold:light-dark(#98440c,#ffbb75);--paper:light-dark(#fff,#202627)}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--fg);margin:0;font:16px/1.5 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(920px,94%);margin:auto;padding:clamp(16px,4vw,46px) 0}
+header,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+h1,h2,p{font-weight:500;margin:0}
+h1{font-size:1.45rem;letter-spacing:-.03em}h2{font-size:1.12rem}
+small,.muted{color:var(--soft);font-size:.88rem}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+button,select,input{font:inherit;max-width:100%;color:inherit;accent-color:var(--tap)}
+button,select{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:43px}
+button[aria-pressed="true"]{background:var(--fg);color:var(--base);border-color:var(--fg)}
+button:disabled{opacity:.6}
+button:not(:disabled):hover,select:hover{border-color:var(--soft)}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+#choose{max-width:min(100%,520px)}
+#summary{margin-top:8px;min-height:24px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,5vw,54px);margin:24px auto;align-items:center}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,.75vw,9px);aspect-ratio:1;width:100%;max-width:410px;margin:auto}
+.pad{display:grid;place-items:center;border-radius:13%;position:relative;background:var(--key);font-weight:500;color:var(--soft);border:2px solid transparent}
+.pad[data-mode=next]{background:color-mix(in srgb,var(--tap) 11%,var(--key));color:var(--fg);border-color:var(--tap)}
+.pad[data-mode=tap]{background:var(--tap);color:var(--base)}
+.pad[data-mode=hold]{background:var(--hold);color:var(--base)}
+.pad meter{position:absolute;bottom:8%;height:6px;left:10%;width:80%}
+.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:.86rem}
+.dot{display:inline-block;vertical-align:baseline;background:var(--tap);width:.76em;height:.76em;border-radius:3px;margin-right:5px}
+.dot.open{border:2px solid var(--tap);background:none}.dot.long{background:var(--hold)}
+aside{display:grid;gap:13px;min-width:0}
+#chords{display:grid;align-content:start;gap:2px}
+.chord{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;align-items:center;min-height:40px;padding:4px 8px;border-bottom:1px solid var(--line)}
+.chord span:first-child{font-size:.88rem;color:var(--soft)}
+.chord strong{font-weight:500}
+.chord.active{background:color-mix(in srgb,var(--tap) 10%,var(--paper));border-radius:6px}
+#passages{display:flex;flex-wrap:wrap;gap:7px;min-height:42px}
+#passages button{font-size:.91rem}
+#extended{display:flex;gap:6px;align-items:center;min-width:0}#other{min-width:0;width:0;flex:1 1 0%}#again{flex-shrink:0}
+.transport{padding-top:15px;border-top:1px solid var(--line);display:grid;gap:10px}
+audio{width:100%;height:42px}input[type=range]{width:100%;margin:0}
+#timeline{position:relative;display:grid;gap:3px}
+aside,.transport,#timeline{grid-template-columns:minmax(0,1fr);min-width:0}
+aside>*,.transport>*,#timeline>*{min-width:0}
+#overview{width:100%;height:48px;display:block}
+#time{font-variant-numeric:tabular-nums}
+#fail{color:var(--hold);overflow-wrap:anywhere}
+footer{margin-top:14px;color:var(--soft);font-size:.86rem}
+[hidden]{display:none!important}
+@media(max-width:665px){.work{grid-template-columns:minmax(0,1fr);gap:15px;margin:16px auto}header{gap:10px}.group button{padding:7px 10px}#board{max-width:320px}.chord{min-height:33px}audio{height:46px}#choose{width:100%}.legend{margin-top:8px}}
+</style>
+<main id="review">
+  <header>
+    <div><h1>jubeat · 第一版试听</h1><small>内部验证曲目　/　自动定级与排键</small></div>
+    <select id="choose" aria-label="选择曲目和套型"></select>
+  </header>
+  <div class="row" style="margin-top:16px">
+    <div class="group" id="slots" role="group" aria-label="难度"></div>
+    <span id="details" class="muted"></span>
+  </div>
+  <div id="summary" aria-live="polite"></div>
+  <section class="work" aria-label="实际生成的格位和乐句">
+    <div>
+      <div id="board" role="img" aria-label="面板按从左到右、从上到下编号 1 至 16"></div>
+      <div class="legend"><span><i class="dot open"></i>即将按下</span><span><i class="dot"></i>短按</span><span><i class="dot long"></i>长押及尾格</span></div>
+    </div>
+    <aside>
+      <div class="row"><h2>起音序列</h2><span id="num" class="muted"></span></div>
+      <div id="chords"></div>
+      <div class="row"><h2>定位手法</h2><button id="nextHold">下一处长押</button></div>
+      <div id="passages" role="group" aria-label="已识别手法，重复点击查看下一处"></div>
+      <div id="extended"><select id="other" aria-label="手法库其他命中"></select><button id="again" disabled>下一处</button></div>
+      <small id="focus" aria-live="polite">点击手法可以跳到对应的起音。</small>
+    </aside>
+  </section>
+  <section class="transport" aria-label="试听与时间轴">
+    <div class="row">
+      <div class="group"><button id="back">上一组</button><button id="forward">下一组</button></div>
+      <output id="time"></output>
+      <label>速度<select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option></select></label>
+    </div>
+    <div id="timeline">
+      <canvas id="overview" role="img" aria-label="全曲按键密度，深色竖线为当前时刻"></canvas>
+      <input id="seek" type="range" min="0" max="1" value="0" step="0.001" aria-label="谱面时间轴">
+    </div>
+    <audio id="music" preload="metadata" controls></audio>
+    <div id="fallback" hidden>
+      <p id="fail" role="alert">无法读取原曲。请连接曲库硬盘，或选择对应录音。仍可拖动时间轴查看谱面。</p>
+      <label>本地音频<input type="file" id="manual" accept="audio/*"></label>
+    </div>
+  </section>
+  <footer>时间轴按每秒 300 刻解码。长押标记显示头格 → 尾格。手法按实际生成的格位重新检测。“候选”表示可能的手法，需实际试玩确认。</footer>
+</main>
+<script type="application/json" id="example-data">REVIEW_DATA_HERE</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('example-data').textContent);
+const labels={knight:'桂马押',four_h:'横扫',four_v:'纵扫',lr_alt:'左右交互',double_four:'同步双线',weave4:'交织双线',ring8:'八格回转',ring12:'外圈回转'};
+const audio=$('music'),seek=$('seek'),canvas=$('overview'),ctx=canvas.getContext('2d');
+const clock=s=>{const cs=Math.round(s*100);return Math.floor(cs/6000)+':'+((cs%6000)/100).toFixed(2).padStart(5,'0')};
+function element(type,text,cls){const el=document.createElement(type);el.textContent=text;if(cls)el.className=cls;return el}
+function button(text,action){const el=element('button',text);el.addEventListener('click',action);return el}
+const pads=Array.from({length:16},(_,i)=>element('div',i+1,'pad'));
+$('board').replaceChildren(...pads);
+for(let i=0;i<data.length;i++){
+  const s=data[i];$('choose').add(new Option((s.track==='tap'?'普通':'长押')+'　'+s.title,i));
+}
+let set,chart,slot=2,tick=0,groups=[],peaks=[],holds=[],lastIndex=-1,raf=0,manualUrl='',intent=0;
+function find(t){
+  let a=0,b=groups.length;
+  while(a<b){const m=(a+b)>>1;if(groups[m][0]<=t)a=m+1;else b=m}
+  return a-1;
+}
+function markOverview(){
+  if(!chart)return;
+  const scale=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+  if(canvas.width!==Math.round(w*scale))canvas.width=Math.round(w*scale);
+  if(canvas.height!==Math.round(h*scale))canvas.height=Math.round(h*scale);
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+  const style=getComputedStyle(document.body);
+  const tap=getComputedStyle(document.querySelector('.dot:not(.open)')).backgroundColor;
+  const hold=getComputedStyle(document.querySelector('.dot.long')).backgroundColor;
+  const max=Math.max(1,...peaks.map(p=>p[0])),dx=w/peaks.length;
+  peaks.forEach(([n,l],i)=>{
+    ctx.fillStyle=tap;ctx.globalAlpha=.62;ctx.fillRect(i*dx,h,Math.max(1,dx-1),-n*h/max);
+    ctx.fillStyle=hold;ctx.globalAlpha=1;if(l)ctx.fillRect(i*dx,h,Math.max(1,dx-1),-l*h/max);
+  });
+  ctx.fillStyle=style.color;ctx.fillRect(Math.min(w-2,w*(tick/300)/set.seconds),0,2,h);
+}
+function draw(seconds,force=false){
+  // Audio players round seeks to sample boundaries. Display the closest 300 Hz tick.
+  tick=Math.round(Math.max(0,Math.min(set.seconds,seconds))*300);
+  const i=find(tick);
+  if(force||i!==lastIndex){
+    lastIndex=i;
+    $('num').textContent=(i+1)+' / '+groups.length;
+    const a=Math.max(0,Math.min(i,groups.length-5));
+    $('chords').replaceChildren(...groups.slice(a,a+5).map(([t,notes],k)=>{
+      const line=element('div','','chord'+(a+k===i?' active':''));
+      const txt=notes.map(([p,e,q])=>e?(p+1)+' → '+(q+1):p+1).join(' ＋ ');
+      line.append(element('span',clock(t/300)),element('strong',txt));return line
+    }));
+  }
+  const state=Array(16).fill(''),text=pads.map((_,k)=>String(k+1));
+  for(let j=Math.max(0,i-4);j<Math.min(groups.length,i+7);j++){
+    const [t,ps]=groups[j],delta=t-tick;
+    if(delta>105||delta< -35)continue;
+    for(const [p,e,q] of ps)state[p]=delta>0?'next':'tap';
+  }
+  for(const [t,p,e,q] of holds)if(t<=tick&&tick<e){state[p]='hold';text[p]=(p+1)+'→'+(q+1)}
+  pads.forEach((p,k)=>{if(p.dataset.mode!==state[k])p.dataset.mode=state[k];if(p.textContent!==text[k])p.textContent=text[k]});
+  seek.value=tick/300;
+  $('time').textContent=clock(tick/300)+' / '+clock(set.seconds);
+  markOverview();
+}
+function go(seconds){
+  intent=Math.min(set.seconds,Math.max(0,seconds));draw(intent);
+  if(audio.readyState>=1)audio.currentTime=intent;
+}
+function focus(events,name){
+  let i=events.findIndex(t=>t>tick+1);if(i<0)i=0;
+  const t=events[i];go(t/300);
+  $('focus').textContent=name+'　'+(i+1)+' / '+events.length+'　'+clock(t/300);
+}
+function switchSlot(s){
+  slot=s;chart=set.slots[s];groups=[];holds=[];lastIndex=-2;
+  peaks=Array.from({length:Math.ceil(set.seconds*2)},()=>[0,0]);
+  for(const [t,p,e,q] of chart.notes){
+    if(!groups.length||groups.at(-1)[0]!==t)groups.push([t,[]]);
+    groups.at(-1)[1].push([p,e,q]);peaks[Math.floor(t/150)][0]++;
+    if(e){holds.push([t,p,e,q]);peaks[Math.floor(t/150)][1]++}
+  }
+  $('slots').replaceChildren(...set.slots.map((c,k)=>{
+    const b=button(c.slot+'　'+c.level,()=>switchSlot(k));
+    b.setAttribute('aria-pressed',String(s===k));return b;
+  }));
+  $('summary').textContent=chart.events+' 次起音　'+chart.heads+' 个按键　'+chart.holds+' 个长押';
+  $('details').textContent='难度估计 '+chart.estimate.toFixed(1)+'　·　约 '+Math.round(set.bpm)+' BPM';
+  $('focus').textContent='点击手法可以跳到对应的起音。';
+  $('nextHold').hidden=holds.length===0;
+  $('passages').replaceChildren();
+  for(const [id,name] of Object.entries(labels)){
+    const times=chart.tags.filter(t=>t[1]===id).map(t=>t[0]);
+    if(times.length)$('passages').append(button(name+' '+times.length,()=>focus(times,name)));
+  }
+  if(!chart.tags.length)$('passages').append(element('span','这张谱未检出八项重点手法。','muted'));
+  $('other').replaceChildren(new Option('手法库其他命中 · '+chart.other.length+' 项',''));
+  $('again').disabled=true;
+  const grouped=new Map();
+  chart.other.forEach((item,n)=>{
+    if(!grouped.has(item.group)){
+      const group=document.createElement('optgroup');group.label=item.group;
+      $('other').append(group);grouped.set(item.group,group);
+    }
+    const label=(item.grade==='候选'?'候选 · ':'')+item.label+'  '+item.at.length;
+    grouped.get(item.group).append(new Option(label,String(n)));
+  });
+  draw(tick/300,true);
+}
+function openSong(i){
+  const same=set&&set.audio===data[i].audio;
+  set=data[i];seek.max=set.seconds;
+  if(!same){
+    audio.pause();
+    if(manualUrl){URL.revokeObjectURL(manualUrl);manualUrl=''}
+    $('fallback').hidden=true;intent=0;tick=0;
+    audio.src=set.audio;audio.load();
+  }
+  switchSlot(slot);
+  if(!same)go(groups[0][0]/300);
+}
+function frame(){if(!audio.paused){draw(audio.currentTime);raf=requestAnimationFrame(frame)}}
+audio.onloadedmetadata=()=>{audio.playbackRate=Number($('speed').value);if(intent>0)audio.currentTime=intent};
+audio.onplay=()=>{cancelAnimationFrame(raf);frame()};
+audio.onpause=()=>{cancelAnimationFrame(raf);if(audio.readyState)draw(audio.currentTime)};
+audio.onseeked=()=>{if(audio.readyState)draw(audio.currentTime)};
+audio.onerror=()=>{$('fallback').hidden=false};
+$('manual').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(manualUrl)URL.revokeObjectURL(manualUrl);
+  manualUrl=URL.createObjectURL(file);intent=tick/300;audio.src=manualUrl;audio.load();
+};
+$('speed').onchange=e=>audio.playbackRate=Number(e.target.value);
+$('choose').onchange=e=>openSong(Number(e.target.value));
+$('nextHold').onclick=()=>focus(Array.from(new Set(holds.map(h=>h[0]))),'长押');
+function jumpOther(){
+  const n=$('other').value;$('again').disabled=n==='';
+  if(n==='')return;
+  const o=chart.other[Number(n)];focus(o.at,o.label+' · '+o.grade);
+}
+$('other').onchange=jumpOther;
+$('again').onclick=jumpOther;
+$('back').onclick=()=>{audio.pause();const i=find(tick-1);go(i<0?0:groups[i][0]/300)};
+$('forward').onclick=()=>{audio.pause();go(groups[Math.min(groups.length-1,find(tick+1)+1)][0]/300)};
+seek.oninput=()=>go(Number(seek.value));
+window.addEventListener('resize',markOverview);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',markOverview);
+openSong(0);
+})();
+</script>
+</html>
