@@ -1,0 +1,562 @@
+{
+  "version": "v1.2.6",
+  "seed": 1412,
+  "candidates": 3,
+  "overall": {
+    "charts": 48,
+    "metrics": {
+      "groups": {
+        "disabled": 1784,
+        "enabled": 1784,
+        "official": 1917,
+        "error_disabled": 937,
+        "error_enabled": 937,
+        "increased": 0,
+        "decreased": 0,
+        "closer": 0,
+        "farther": 0,
+        "omit_one_delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "mean_hold_ms": {
+        "disabled": 40399,
+        "enabled": 39845,
+        "official": 42646,
+        "error_disabled": 19647,
+        "error_enabled": 18845,
+        "increased": 11,
+        "decreased": 12,
+        "closer": 14,
+        "farther": 9,
+        "omit_one_delta": [
+          -19.2766,
+          -10.19149
+        ]
+      },
+      "during": {
+        "disabled": 2284,
+        "enabled": 2222,
+        "official": 2200,
+        "error_disabled": 1754,
+        "error_enabled": 1576,
+        "increased": 10,
+        "decreased": 12,
+        "closer": 16,
+        "farther": 6,
+        "omit_one_delta": [
+          -4.23404,
+          -2.65957
+        ]
+      },
+      "same_side": {
+        "disabled": 663,
+        "enabled": 616,
+        "official": 791,
+        "error_disabled": 750,
+        "error_enabled": 705,
+        "increased": 9,
+        "decreased": 11,
+        "closer": 13,
+        "farther": 6,
+        "omit_one_delta": [
+          -1.29787,
+          -0.40426
+        ]
+      },
+      "same_hand": {
+        "disabled": 462,
+        "enabled": 431,
+        "official": 482,
+        "error_disabled": 504,
+        "error_enabled": 469,
+        "increased": 10,
+        "decreased": 10,
+        "closer": 13,
+        "farther": 7,
+        "omit_one_delta": [
+          -0.91489,
+          -0.40426
+        ]
+      },
+      "rapid_same_hand": {
+        "disabled": 29,
+        "enabled": 36,
+        "official": 33,
+        "error_disabled": 44,
+        "error_enabled": 47,
+        "increased": 8,
+        "decreased": 5,
+        "closer": 6,
+        "farther": 7,
+        "omit_one_delta": [
+          0.0,
+          0.12766
+        ]
+      },
+      "peak_inside_keys": {
+        "disabled": 841,
+        "enabled": 849,
+        "official": 941,
+        "error_disabled": 630,
+        "error_enabled": 594,
+        "increased": 10,
+        "decreased": 6,
+        "closer": 11,
+        "farther": 5,
+        "omit_one_delta": [
+          -0.89362,
+          -0.53191
+        ]
+      }
+    }
+  },
+  "directions": {
+    "earlier": 15,
+    "later": 16,
+    "neutral": 17
+  },
+  "by_concentration": {
+    "high": {
+      "charts": 5,
+      "metrics": {
+        "groups": {
+          "disabled": 229,
+          "enabled": 229,
+          "official": 288,
+          "error_disabled": 73,
+          "error_enabled": 73,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_hold_ms": {
+          "disabled": 2675,
+          "enabled": 2972,
+          "official": 3386,
+          "error_disabled": 1215,
+          "error_enabled": 1142,
+          "increased": 4,
+          "decreased": 0,
+          "closer": 2,
+          "farther": 2,
+          "omit_one_delta": [
+            -33.5,
+            8.25
+          ]
+        },
+        "during": {
+          "disabled": 88,
+          "enabled": 148,
+          "official": 318,
+          "error_disabled": 230,
+          "error_enabled": 182,
+          "increased": 4,
+          "decreased": 0,
+          "closer": 3,
+          "farther": 1,
+          "omit_one_delta": [
+            -13.0,
+            -3.75
+          ]
+        },
+        "same_side": {
+          "disabled": 28,
+          "enabled": 40,
+          "official": 151,
+          "error_disabled": 129,
+          "error_enabled": 113,
+          "increased": 2,
+          "decreased": 2,
+          "closer": 3,
+          "farther": 0,
+          "omit_one_delta": [
+            -4.0,
+            -1.5
+          ]
+        },
+        "same_hand": {
+          "disabled": 21,
+          "enabled": 36,
+          "official": 117,
+          "error_disabled": 110,
+          "error_enabled": 97,
+          "increased": 2,
+          "decreased": 2,
+          "closer": 4,
+          "farther": 0,
+          "omit_one_delta": [
+            -3.25,
+            -1.0
+          ]
+        },
+        "rapid_same_hand": {
+          "disabled": 0,
+          "enabled": 7,
+          "official": 6,
+          "error_disabled": 6,
+          "error_enabled": 7,
+          "increased": 3,
+          "decreased": 0,
+          "closer": 1,
+          "farther": 2,
+          "omit_one_delta": [
+            -0.5,
+            1.0
+          ]
+        },
+        "peak_inside_keys": {
+          "disabled": 34,
+          "enabled": 48,
+          "official": 95,
+          "error_disabled": 63,
+          "error_enabled": 51,
+          "increased": 4,
+          "decreased": 0,
+          "closer": 3,
+          "farther": 1,
+          "omit_one_delta": [
+            -3.25,
+            -0.5
+          ]
+        }
+      }
+    },
+    "inactive": {
+      "charts": 2,
+      "metrics": {
+        "groups": {
+          "disabled": 91,
+          "enabled": 91,
+          "official": 65,
+          "error_disabled": 26,
+          "error_enabled": 26,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_hold_ms": {
+          "disabled": 1518,
+          "enabled": 1518,
+          "official": 2329,
+          "error_disabled": 811,
+          "error_enabled": 811,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "during": {
+          "disabled": 86,
+          "enabled": 86,
+          "official": 29,
+          "error_disabled": 57,
+          "error_enabled": 57,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_side": {
+          "disabled": 21,
+          "enabled": 21,
+          "official": 14,
+          "error_disabled": 29,
+          "error_enabled": 29,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_hand": {
+          "disabled": 16,
+          "enabled": 16,
+          "official": 14,
+          "error_disabled": 24,
+          "error_enabled": 24,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "rapid_same_hand": {
+          "disabled": 0,
+          "enabled": 0,
+          "official": 0,
+          "error_disabled": 0,
+          "error_enabled": 0,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "peak_inside_keys": {
+          "disabled": 18,
+          "enabled": 18,
+          "official": 23,
+          "error_disabled": 15,
+          "error_enabled": 15,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "low": {
+      "charts": 10,
+      "metrics": {
+        "groups": {
+          "disabled": 320,
+          "enabled": 320,
+          "official": 454,
+          "error_disabled": 218,
+          "error_enabled": 218,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_hold_ms": {
+          "disabled": 12008,
+          "enabled": 10863,
+          "official": 8311,
+          "error_disabled": 4487,
+          "error_enabled": 3756,
+          "increased": 0,
+          "decreased": 9,
+          "closer": 7,
+          "farther": 2,
+          "omit_one_delta": [
+            -88.0,
+            -45.33333
+          ]
+        },
+        "during": {
+          "disabled": 845,
+          "enabled": 664,
+          "official": 405,
+          "error_disabled": 492,
+          "error_enabled": 329,
+          "increased": 0,
+          "decreased": 9,
+          "closer": 8,
+          "farther": 1,
+          "omit_one_delta": [
+            -18.44444,
+            -12.22222
+          ]
+        },
+        "same_side": {
+          "disabled": 274,
+          "enabled": 186,
+          "official": 161,
+          "error_disabled": 201,
+          "error_enabled": 151,
+          "increased": 1,
+          "decreased": 8,
+          "closer": 6,
+          "farther": 3,
+          "omit_one_delta": [
+            -6.11111,
+            -2.66667
+          ]
+        },
+        "same_hand": {
+          "disabled": 200,
+          "enabled": 132,
+          "official": 75,
+          "error_disabled": 137,
+          "error_enabled": 101,
+          "increased": 1,
+          "decreased": 8,
+          "closer": 7,
+          "farther": 2,
+          "omit_one_delta": [
+            -4.77778,
+            -2.22222
+          ]
+        },
+        "rapid_same_hand": {
+          "disabled": 17,
+          "enabled": 10,
+          "official": 10,
+          "error_disabled": 17,
+          "error_enabled": 16,
+          "increased": 0,
+          "decreased": 5,
+          "closer": 3,
+          "farther": 2,
+          "omit_one_delta": [
+            -0.33333,
+            0.11111
+          ]
+        },
+        "peak_inside_keys": {
+          "disabled": 265,
+          "enabled": 237,
+          "official": 204,
+          "error_disabled": 163,
+          "error_enabled": 151,
+          "increased": 1,
+          "decreased": 5,
+          "closer": 3,
+          "farther": 3,
+          "omit_one_delta": [
+            -1.88889,
+            -0.11111
+          ]
+        }
+      }
+    },
+    "middle": {
+      "charts": 31,
+      "metrics": {
+        "groups": {
+          "disabled": 1144,
+          "enabled": 1144,
+          "official": 1110,
+          "error_disabled": 620,
+          "error_enabled": 620,
+          "increased": 0,
+          "decreased": 0,
+          "closer": 0,
+          "farther": 0,
+          "omit_one_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_hold_ms": {
+          "disabled": 24198,
+          "enabled": 24492,
+          "official": 28620,
+          "error_disabled": 13134,
+          "error_enabled": 13136,
+          "increased": 7,
+          "decreased": 3,
+          "closer": 5,
+          "farther": 5,
+          "omit_one_delta": [
+            -3.4,
+            3.03333
+          ]
+        },
+        "during": {
+          "disabled": 1265,
+          "enabled": 1324,
+          "official": 1448,
+          "error_disabled": 975,
+          "error_enabled": 1008,
+          "increased": 6,
+          "decreased": 3,
+          "closer": 5,
+          "farther": 4,
+          "omit_one_delta": [
+            0.4,
+            1.26667
+          ]
+        },
+        "same_side": {
+          "disabled": 340,
+          "enabled": 369,
+          "official": 465,
+          "error_disabled": 391,
+          "error_enabled": 412,
+          "increased": 6,
+          "decreased": 1,
+          "closer": 4,
+          "farther": 3,
+          "omit_one_delta": [
+            0.16667,
+            0.76667
+          ]
+        },
+        "same_hand": {
+          "disabled": 225,
+          "enabled": 247,
+          "official": 276,
+          "error_disabled": 233,
+          "error_enabled": 247,
+          "increased": 7,
+          "decreased": 0,
+          "closer": 2,
+          "farther": 5,
+          "omit_one_delta": [
+            0.2,
+            0.56667
+          ]
+        },
+        "rapid_same_hand": {
+          "disabled": 12,
+          "enabled": 19,
+          "official": 17,
+          "error_disabled": 21,
+          "error_enabled": 24,
+          "increased": 5,
+          "decreased": 0,
+          "closer": 2,
+          "farther": 3,
+          "omit_one_delta": [
+            0.0,
+            0.13333
+          ]
+        },
+        "peak_inside_keys": {
+          "disabled": 524,
+          "enabled": 546,
+          "official": 619,
+          "error_disabled": 389,
+          "error_enabled": 377,
+          "increased": 5,
+          "decreased": 1,
+          "closer": 5,
+          "farther": 1,
+          "omit_one_delta": [
+            -0.6,
+            -0.13333
+          ]
+        }
+      }
+    }
+  }
+}

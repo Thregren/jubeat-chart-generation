@@ -9,6 +9,7 @@ from core import SLOTS
 
 from v11.hold_features import BEATS
 from v12.accompaniment import expert_adjustment, potential, preference
+from v12.articulation import refine
 from v12.curve import release_policy
 from v12.resolution import coordinate
 from v12.sequences import HALF, emphasize, select
@@ -118,12 +119,19 @@ def adapt(voices, details, end, t, grid, s, seconds, prior, h, d, ends, valid, s
     activity = potential(t, h[:, 0], d, ends, valid, groups + extra)
     base_cost = max(0.25, settings["crush_cost"] + crossing)
     cost = preference(SLOTS[s], level, activity, seconds, groups + extra, base_cost)
+    concentration, adjustment = None, 0.0
+    if s == 2:
+        concentration, adjustment = refine(
+            t, end, h[:, 0], d, tails, ends, valid, expected, level, parts, cost
+        )
     details[s] = dict(
         expected_groups=round(float(expected), 2),
         effective_heads=round(effective, 2),
         target_groups=groups + extra,
         grade_budget_factor=round(float(factor), 4),
         grade_tail_shift=round(float(duration_shift), 4),
+        release_concentration=round(concentration, 5) if concentration is not None else None,
+        release_adjustment=round(float(adjustment), 5),
         expected_accompaniment=round(activity, 3),
         accompaniment_shift=round(float(cost - settings["crush_cost"]), 3),
         measured_phrases=len(parts),

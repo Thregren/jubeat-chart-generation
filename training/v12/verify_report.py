@@ -392,6 +392,80 @@ def check_extension(original, replay, path="replay"):
         check(original == replay, "changed " + path)
 
 
+def check_response(previous, current, result):
+    """Compare an isolated release ablation to two independent, full EXT runs."""
+    for key in ("version", "seed", "candidates"):
+        check(current[key] == result[key], "different release study settings")
+    overall = result["overall"]
+    parts = result["by_concentration"]
+    n = current["slots"]["EXT"]["charts"]
+    check(parts.keys() <= {"low", "middle", "high", "inactive"}, "unknown concentration band")
+    check(overall["charts"] == n == sum(r["charts"] for r in parts.values()), "EXT sample size")
+    directions = result["directions"]
+    check(
+        directions.keys() <= {"earlier", "later", "neutral"}
+        and all(type(i) is int and i >= 0 for i in directions.values())
+        and sum(directions.values()) == n,
+        "release directions",
+    )
+    fields = {
+        "groups",
+        "mean_hold_ms",
+        "during",
+        "same_side",
+        "same_hand",
+        "rapid_same_hand",
+        "peak_inside_keys",
+    }
+    counts = {
+        "disabled",
+        "enabled",
+        "official",
+        "error_disabled",
+        "error_enabled",
+        "increased",
+        "decreased",
+        "closer",
+        "farther",
+    }
+    for row in (overall, *parts.values()):
+        num = row["charts"]
+        check(type(num) is int and num >= 1 and fields == row["metrics"].keys(), "release measures")
+        for item in row["metrics"].values():
+            check(
+                counts <= item.keys() and all(type(item[k]) is int and item[k] >= 0 for k in counts),
+                "invalid release totals",
+            )
+            check(
+                item["closer"] + item["farther"] <= item["increased"] + item["decreased"] <= num,
+                "invalid release changes",
+            )
+            for mode in ("enabled", "disabled"):
+                x, y, d = item[mode], item["official"], item["error_" + mode]
+                check(abs(x - y) <= d <= x + y and (x - y - d) % 2 == 0, "release error")
+            if num > 1:
+                lo, hi = item["omit_one_delta"]
+                delta = (item["error_enabled"] - item["error_disabled"]) / num
+                check(
+                    math.isfinite(lo) and math.isfinite(hi) and lo <= round(delta, 5) <= hi,
+                    "invalid sensitivity range",
+                )
+    for k, item in overall["metrics"].items():
+        for key in counts:
+            check(sum(r["metrics"][k][key] for r in parts.values()) == item[key], "release strata")
+        for mode, study in (("disabled", previous), ("enabled", current)):
+            bands = [r for name, r in study["bands"].items() if name.startswith("EXT ")]
+            errors = sum(round(r["charts"] * r["paired_mae"][k]) for r in bands)
+            ext = study["slots"]["EXT"]
+            check(
+                ext["charts"] == n
+                and item[mode] == round(n * ext["generated"]["mean"][k])
+                and item["official"] == round(n * ext["official"]["mean"][k])
+                and item["error_" + mode] == errors,
+                "release ablation disagrees with full run",
+            )
+
+
 def verify(root=ROOT):
     previous = read(root / "v1.2.0/baseline.json")
     check(previous["version"] == "v1.2-dev.2", "missing development baseline")
@@ -433,6 +507,8 @@ def verify(root=ROOT):
             check_composition(previous, read(folder / "previous-composition.json"))
         if (folder / "stability.json").exists():
             check_seeds(current, read(folder / "stability.json"))
+        if folder.name == "v1.2.6":
+            check_response(previous, current, read(folder / "release-response.json"))
         for key in ("seed", "candidates"):
             check(current[key] == previous[key], "incompatible comparisons")
         check(current["bands"].keys() == previous["bands"].keys(), "incompatible grades")

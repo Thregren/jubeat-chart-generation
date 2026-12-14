@@ -2,6 +2,7 @@
 
 | 正式版 | 研究主题 | 数据 |
 | --- | --- | --- |
+| [v1.2.6](../results/v12/v1.2.6/report.md) | 按本曲收尾预测调整伴奏，保护长押乐句 | [19 档比较](../results/v12/v1.2.6/grades.csv) · [长押](../results/v12/v1.2.6/study.json) · [上版分级](../results/v12/v1.2.6/previous-study.json) · [逐曲误差](../results/v12/v1.2.6/composition.json) · [上版误差](../results/v12/v1.2.6/previous-composition.json) · [乐句](../results/v12/v1.2.6/figures.json) · [上版乐句](../results/v12/v1.2.6/previous-figures.json) · [三次复核](../results/v12/v1.2.6/stability.json) · [自动定级](../results/v12/v1.2.6/benchmark.json) |
 | [v1.2.5](../results/v12/v1.2.5/report.md) | 高等级长押强度、每级的分布差与逐曲误差 | [19 档比较](../results/v12/v1.2.5/grades.csv) · [长押](../results/v12/v1.2.5/study.json) · [上版分级复算](../results/v12/v1.2.5/previous-study.json) · [逐曲误差](../results/v12/v1.2.5/composition.json) · [上版误差](../results/v12/v1.2.5/previous-composition.json) · [乐句](../results/v12/v1.2.5/figures.json) · [上版乐句](../results/v12/v1.2.5/previous-figures.json) · [三次复核](../results/v12/v1.2.5/stability.json) · [自动定级](../results/v12/v1.2.5/benchmark.json) |
 | [v1.2.4](../results/v12/v1.2.4/report.md) | 按旋律延续长押交替和直线，复核半拍短句 | [19 档比较](../results/v12/v1.2.4/grades.csv) · [长押](../results/v12/v1.2.4/study.json) · [逐曲误差](../results/v12/v1.2.4/composition.json) · [上版误差](../results/v12/v1.2.4/previous-composition.json) · [乐句](../results/v12/v1.2.4/figures.json) · [上版乐句](../results/v12/v1.2.4/previous-figures.json) · [三次复核](../results/v12/v1.2.4/stability.json) · [自动定级](../results/v12/v1.2.4/benchmark.json) |
 | [v1.2.3](../results/v12/v1.2.3/report.md) | 长押里的双押乐句和空闲手应答 | [19 档比较](../results/v12/v1.2.3/grades.csv) · [长押](../results/v12/v1.2.3/study.json) · [逐曲误差](../results/v12/v1.2.3/composition.json) · [上版误差](../results/v12/v1.2.3/previous-composition.json) · [乐句](../results/v12/v1.2.3/figures.json) · [上版乐句](../results/v12/v1.2.3/previous-figures.json) · [三次复核](../results/v12/v1.2.3/stability.json) · [自动定级](../results/v12/v1.2.3/benchmark.json) |
@@ -29,6 +30,9 @@ BSC 有 155 张在整个长押期间都没有其他起音，ADV 有 76 张，EXT
 - `study.json` 的 `within_grade_gap` 在每个档位和等级组内对两边的值分别排序，按排名求绝对差，再按谱面数求总平均。结果单位与原指标相同，越小表示该指标的分布越接近。它不要求相同时间落同一键，也不表达歌曲之间的配对准确率。
 - 从 v1.2.5 起，`bands` 下的 `gap` 给出每个等级组的排序差，`paired_mae` 先按同曲同档配对再求绝对差平均值。例如两首歌的官方长押组数分别为 10 和 30，生成结果为 30 和 10，排序差是 0，逐曲误差仍有 20 组。分级表添加两列分布差和两列逐曲误差，均可对照前后版本。`previous-study.json` 复算上版数据，原有数值必须完全一致。
 - `stability.json` 中每个种子的 `bands` 也保留均值、分布差和逐曲误差。三轮共用相同的官方参考。核验时按组内张数还原总量和绝对差，逐曲误差与独立计算的 `composition.json` 交叉检查。
+- v1.2.6 的收尾集中度比较按本曲时长模型的概率分组。每个可选起点只取最可能的一个收尾概率，再对优先起点求平均。它描述预测的集中程度，不能解释为与官方一致的概率。见[计算方法与适用等级](README.md#同级的歌曲怎样区别对待)。
+- [收尾策略对照](../results/v12/v1.2.6/release-response.json)中的 `directions` 按评分倾向计数。为观察两端，`by_concentration` 将有证据的 EXT 按保留五位小数的集中度划为低于 0.40、0.40 到不足 0.60、至少 0.60 三组。未启用的低等级谱和整曲都没有足够收尾选择的谱单列为 `inactive`。分组边界只用于统计。
+- 每组 `metrics` 中的 `disabled`、`enabled`、`official` 是关闭调整、开启调整和官方谱各自的总量。前缀 `error_` 记录逐曲绝对误差之和。计算均值时需除以该组的 `charts`。`increased`、`decreased` 统计数值增加、减少的张数，`closer`、`farther` 统计更接近或更偏离同曲参考的张数。每次排除一首曲目重新计算开启减关闭的平均绝对误差，`omit_one_delta` 记录最小值和最大值。
 - `same_side` 记录按住侧又出现起音。按下期间可能由另一只手越过中线，所以另算 `same_hand`。同一持续键的持有手在 200 毫秒内接第二次，或在 450 毫秒内接第三次，计一次 `rapid_same_hand`。每个时点最多计一次。手位取自连贯可行的低代价路径，没有真实玩家的指法记录。
 - `linked_doubles` 只计算同一持有键下、间隔不超过 450 毫秒的两次连续纯双押。中间若有单点或新的长押起点就断开。三个连续双押可构成两对。其他手法从最终事件用[手法库](../../techniques/)重新识别。
 - `figures.json` 中的 `pure_doubles` 是长押持续中的纯双押次数。`linked_charts` 记录至少有一对连续双押的谱数。`double_runs` 计连续两组及以上的段落数，`double_runs_three` 要求至少三组，`double_runs_regular` 还要求各间隔相差不超过 5 tick。

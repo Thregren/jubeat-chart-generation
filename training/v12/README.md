@@ -1,13 +1,13 @@
-# jubeat v1.2.5 谱面生成
+# jubeat v1.2.6 谱面生成
 
-[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.5) · [研究报告](../results/v12/v1.2.5/report.md) · [分级数据](../results/v12/v1.2.5/grades.csv)
+[下载正式版](https://github.com/Thregren/jubeat-chart-generation/releases/tag/v1.2.6) · [研究报告](../results/v12/v1.2.6/report.md) · [分级数据](../results/v12/v1.2.6/grades.csv)
 
 ## 安装与生成
 
 从空目录开始。已检出对应版本源码时只需下载并校验推理权重，解压到包含 `training/` 的项目根目录。现有 v1.1 权重通过下面的文件清单校验后可以直接沿用。研究检查点用于复现，不参与新曲生成。
 
 ```bash
-version=v1.2.5
+version=v1.2.6
 base=https://github.com/Thregren/jubeat-chart-generation/releases/download/$version
 curl -fLO "$base/SHA256SUMS.txt" &&
   curl -fLO "$base/Jubeat-Algorithms-$version.zip" &&
@@ -70,6 +70,14 @@ python -B -m v12.generate "/path/to/music.wav" "../new-set" --track both
 
 以上密度均将短于 45 秒的片段按 45 秒折算。调整发生在选长押乐句之前，不移动起音或合法收尾位置。诊断字段 `grade_budget_factor` 是组数预算乘数，`grade_tail_shift` 是时长评分增量，`accompaniment_shift` 是跨过后续起音的代价变化。最终选了几根、覆盖多少起音仍看成谱。
 
+### 同级的歌曲怎样区别对待
+
+在 7.5 级以上的 EXT 中，观察本曲最有可能成为长押的起点。每个起点至少要有两个合法收尾。将其时长预测归一化为概率，取最高的一项，再对这些起点求平均，得到全曲的收尾集中度。样本数量按等级先验给出的组数取整，至少取一个。只使用原始预测，避免让已经加强的乐句影响判断。
+
+拟合组中，收尾预测分散的歌曲容易在长音下安排过多起音，收尾集中的歌曲则容易只剩短音。集中度在 0.44～0.52 时沿用原编排，低于这个区间时倾向提前松手，高于时在适合的起点给其他声部留出空间。偏离区间 0.14 时调整幅度达到上限。7.5 到 9.6 级之间逐步启用。
+
+调整只作用于收尾评分。单个起点最优收尾的概率达到 0.90 时，完全保留该处的原始评分。0.60 到 0.90 之间线性减小调整幅度。选中的长押乐句从第一步到倒数第二步都受保护，最后一根可随音乐延续。长押起点、合法收尾集合和候选组数都不由这条规则改写。最终成谱仍受手位、跨档协调和候选选择影响。
+
 ## 长押乐句
 
 **先找出一段可以延续的旋律。** 从 4 级起，在已选的起音中找连续 4～8 步，每步一拍或半拍。每次交接都要有合法的收尾候选，音频模型和音高跟踪都参与评分。BSC 只看一拍一步的连续起音。ADV 和 EXT 从 6 级起允许各步间穿插一个起音，EXT 9 级起最多三个。BSC、ADV、EXT 每一步最短分别为 85、60、42 tick。
@@ -109,7 +117,7 @@ python -B v12/verify_report.py
 
 本地配好权重和音频依赖后，可运行 `python -B -m v12.smoke`。它在临时目录里合成音频、生成两套六张谱并重新读取导出的事件，检查三档顺序、指定手法和双手分配。完成后会自动清理临时文件。
 
-配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，后四条只把同曲官方三档等级作为难度输入。官方键位仅用于评估。各命令只向标准输出写汇总统计。具体口径见[本轮对照](RESULTS.md)。
+配置好本地曲库、特征缓存和内部划分后，可以运行以下离线对照。第一条只读取官方谱，第二条根据开发集音频自动定级，其余只把同曲官方三档等级作为难度输入。官方键位仅用于评估。各命令只向标准输出写汇总统计。具体口径见[本轮对照](RESULTS.md)。
 
 ```bash
 python -B -m v12.benchmark --official --track hold
@@ -118,6 +126,7 @@ python -B -m v12.benchmark --track hold --match-levels --candidates 3 --seed 141
 python -B -m v12.study --candidates 3 --seed 1412
 python -B -m v12.figures --candidates 3 --seed 1412
 python -B -m v12.composition --candidates 3 --seed 1412
+python -B -m v12.release_study --candidates 3 --seed 1412
 ```
 
 从 v1.2.2 起，`composition.json` 报告逐曲误差。使用上一版源码和相同的本地数据复算对照时，在本版 `training` 下运行 `PYTHONPATH="/previous-source/training:." python -B -P v12/composition.py`，替换为真实路径。模块搜索顺序保证使用上版生成器。
@@ -125,6 +134,8 @@ python -B -m v12.composition --candidates 3 --seed 1412
 从 v1.2.3 起，`figures.json` 还报告长押下连续双押的形状和分手。按照相同方法执行 `PYTHONPATH="/previous-source/training:." python -B -P v12/figures.py` 可复算 `previous-figures.json`。
 
 从 v1.2.5 起，`study.json` 保存每档每级的分布差和逐曲误差。执行 `PYTHONPATH="/previous-source/training:." python -B -P v12/study.py` 可用相同口径复算 `previous-study.json`。分布差只比较各自排好序的值，逐曲误差保留歌曲之间的对应关系。
+
+v1.2.6 的 `release_study` 在独立的离线进程中生成两轮，第一轮只将按曲调整收尾的幅度设为零，第二轮完整启用。按同一录音配对，统计 EXT 长押强度和逐曲误差。输出对应 `release-response.json`。核验器还会用两个正式版本的分级数据分别核对两轮结果。
 
 从 v1.2.1 起，`stability.json` 用三个种子复核同一批开发曲。以下命令在临时目录写入本地汇总文件。每次都是 144 张，三次包含相同的歌曲。
 
@@ -158,6 +169,7 @@ python -B v12/verify_report.py --combine-seeds "$out/1412.json" "$out/2718.json"
 | `recovered_attacks`、`chord_reduction` | 补拍新增的单点时刻数、按等级和风格收敛同押时去掉的额外键数 |
 | `expected_groups`、`effective_heads`、`target_groups` | 等级先验给出的长押组数、模型概率的有效起音数、音乐调整后的目标组数 |
 | `grade_budget_factor`、`grade_tail_shift` | 按等级与长押密度调整的组数预算乘数，以及长押时长倾向的评分增量 |
+| `release_concentration`、`release_adjustment` | 全曲收尾集中度和有方向的调整幅度。未启用时分别为空和 0。负值偏向提早松手，正值偏向延音，局部仍可保留原评分 |
 | `expected_accompaniment`、`accompaniment_shift` | 长押候选可能覆盖的起音次数之和，以及跨过下一次起音的额外代价。正值偏向提早收尾，负值偏向保留伴奏 |
 | `measured_phrases`、`half_beat_phrases` | 按键分配前选中的等间隔乐句数，其中每半拍一步的乐句数 |
 | `phrase_heads`、`additional_groups` | 这些乐句总计建议的长押起点数，以及为此增加的组数目标。成谱中的数量由时间和手位约束决定 |

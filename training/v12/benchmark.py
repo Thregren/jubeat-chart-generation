@@ -92,7 +92,7 @@ def plans(record, features, models, track, seed, match_levels=False):
     return result
 
 
-def predict(track, sources, count, seed, match_levels=False, *, reservations=None):
+def predict(track, sources, count, seed, match_levels=False, *, reservations=None, expressions=None):
     features = records()
     models = read_models(track, "cpu")
     for batch in batched(sources, 6):
@@ -110,6 +110,8 @@ def predict(track, sources, count, seed, match_levels=False, *, reservations=Non
             for j in selected:
                 chart = proposals[j]["chart"]
                 PIPELINE.verify(options[j], chart)
+                if expressions is not None:
+                    expressions[record["sid"], chart["slot"]] = dict(options[j].get("expression", {}))
                 if reservations is not None:
                     info = options[j]["reservation"]
                     reservations.update(info)

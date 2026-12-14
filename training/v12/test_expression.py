@@ -119,10 +119,14 @@ class GroupBudgetTests(unittest.TestCase):
                 if s == 0:
                     self.assertEqual(delta, 0)
                 if s == 2:
+                    self.assertGreater(details[s]["release_concentration"], 0.90)
+                    self.assertEqual(details[s]["release_adjustment"], 1.0)
                     self.assertAlmostEqual(delta, 0.25)
                     self.assertEqual(details[s]["grade_budget_factor"] < 1, dense)
                     self.assertAlmostEqual(details[s]["grade_tail_shift"], 0.07)
                 else:
+                    self.assertIsNone(details[s]["release_concentration"])
+                    self.assertEqual(details[s]["release_adjustment"], 0)
                     self.assertEqual(details[s]["grade_budget_factor"], 1)
                     self.assertEqual(details[s]["grade_tail_shift"], 0)
                 notes = plan_holds(
